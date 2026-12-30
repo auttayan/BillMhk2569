@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>ระบบขออนุมัติบิลน้ำมัน E-Sign | สวจ.มหาสารคาม</title>
 
-  <!-- Bootstrap 5, Font Awesome 6, Google Fonts Prompt -->
+  <!-- Bootstrap 5, Font Awesome 6, Google Fonts Prompt, Animate.css -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
@@ -29,10 +30,27 @@
       color: var(--brand-dark);
       margin: 0;
       min-height: 100vh;
-      padding-bottom: 90px;
+      padding-bottom: 92px;
     }
 
-    /* App Container Responsive */
+    /* SweetAlert2 Custom Theme */
+    .swal2-popup {
+      font-family: 'Prompt', sans-serif !important;
+      border-radius: 24px !important;
+      padding: 1.5rem !important;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2) !important;
+    }
+    .swal2-styled.swal2-confirm {
+      border-radius: 14px !important;
+      font-weight: 600 !important;
+      padding: 10px 24px !important;
+    }
+    .swal2-styled.swal2-cancel {
+      border-radius: 14px !important;
+      font-weight: 500 !important;
+      padding: 10px 22px !important;
+    }
+
     .app-shell {
       max-width: 960px;
       margin: 0 auto;
@@ -42,7 +60,7 @@
       box-shadow: 0 0 40px rgba(15, 23, 42, 0.08);
     }
 
-    /* Top Yellow Hero Header (QuickDrop Style) */
+    /* Top Yellow Hero Header */
     .hero-header {
       background: linear-gradient(135deg, #FFD54F 0%, #FFC107 55%, #FFB300 100%);
       border-bottom-left-radius: 30px;
@@ -85,7 +103,7 @@
       font-size: 0.88rem;
     }
 
-    /* Quick Action Category Cards */
+    /* Quick Action Cards */
     .quick-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -124,7 +142,6 @@
       line-height: 1.2;
     }
 
-    /* Content Cards */
     .app-card {
       background: #fff;
       border-radius: var(--card-radius);
@@ -134,7 +151,6 @@
       margin-bottom: 16px;
     }
 
-    /* Promo / Summary Banner */
     .summary-banner {
       background: linear-gradient(135deg, #FFC107 0%, #FF9800 100%);
       border-radius: 20px;
@@ -155,7 +171,16 @@
       opacity: 0.14;
     }
 
-    /* Stepper / Timeline (Like QuickDrop Order Tracker) */
+    /* Legal Card Accent */
+    .legal-card {
+      border-left: 4px solid var(--brand-amber);
+      background: #FFFDF5;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    /* Timeline */
     .step-timeline {
       display: flex;
       justify-content: space-between;
@@ -193,24 +218,10 @@
       border: 3px solid #fff;
       box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
-    .step-node.done .step-dot {
-      background: var(--brand-yellow);
-      color: var(--brand-dark);
-    }
-    .step-node.rejected .step-dot {
-      background: #EF4444;
-      color: #fff;
-    }
-    .step-text {
-      font-size: 0.68rem;
-      color: var(--brand-muted);
-      margin-top: 4px;
-      display: block;
-    }
-    .step-node.done .step-text {
-      color: var(--brand-dark);
-      font-weight: 600;
-    }
+    .step-node.done .step-dot { background: var(--brand-yellow); color: var(--brand-dark); }
+    .step-node.rejected .step-dot { background: #EF4444; color: #fff; }
+    .step-text { font-size: 0.68rem; color: var(--brand-muted); margin-top: 4px; display: block; }
+    .step-node.done .step-text { color: var(--brand-dark); font-weight: 600; }
 
     /* Buttons */
     .btn-brand {
@@ -222,11 +233,7 @@
       font-weight: 500;
       transition: all 0.2s;
     }
-    .btn-brand:hover {
-      background: #0F172A;
-      color: var(--brand-yellow);
-      transform: translateY(-1px);
-    }
+    .btn-brand:hover { background: #0F172A; color: var(--brand-yellow); transform: translateY(-1px); }
     .btn-yellow {
       background: linear-gradient(135deg, #FFD54F, #FFB300);
       color: var(--brand-dark);
@@ -236,12 +243,8 @@
       font-weight: 600;
       box-shadow: 0 4px 12px rgba(255, 179, 0, 0.3);
     }
-    .btn-yellow:hover {
-      background: linear-gradient(135deg, #FFC107, #FFA000);
-      color: #000;
-    }
+    .btn-yellow:hover { background: linear-gradient(135deg, #FFC107, #FFA000); color: #000; }
 
-    /* Form Controls */
     .form-control, .form-select {
       border-radius: 14px;
       padding: 11px 14px;
@@ -253,7 +256,7 @@
       box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.18);
     }
 
-    /* Face Camera Box */
+    /* Camera Box */
     .camera-wrapper {
       position: relative;
       width: 100%;
@@ -280,7 +283,7 @@
       box-shadow: 0 0 0 999px rgba(15, 23, 42, 0.35);
     }
 
-    /* Signature Canvas */
+    /* Signature Pad */
     .sig-box {
       border: 2px dashed #CBD5E1;
       border-radius: 16px;
@@ -296,7 +299,7 @@
       cursor: crosshair;
     }
 
-    /* Bottom Navigation Bar */
+    /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -310,7 +313,7 @@
       border-top-right-radius: 22px;
       display: flex;
       justify-content: space-around;
-      padding: 10px 8px 12px;
+      padding: 10px 6px 12px;
       box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.07);
       z-index: 1030;
     }
@@ -321,14 +324,14 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 500;
       gap: 3px;
-      padding: 4px 12px;
+      padding: 4px 10px;
       border-radius: 12px;
       transition: all 0.2s;
     }
-    .nav-tab i { font-size: 1.2rem; }
+    .nav-tab i { font-size: 1.15rem; }
     .nav-tab.active {
       color: var(--brand-dark);
       background: var(--brand-yellow-soft);
@@ -336,45 +339,39 @@
     }
     .nav-tab.active i { color: #D97706; }
 
-    /* Auth Screen */
     .auth-screen {
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background: linear-gradient(180deg, #FFD54F 0%, #FFC107 38%, #F8FAFC 38%, #F8FAFC 100%);
-      padding: 24px 18px 30px;
+      background: linear-gradient(180deg, #FFD54F 0%, #FFC107 36%, #F8FAFC 36%, #F8FAFC 100%);
+      padding: 20px 16px 30px;
     }
 
-    .badge-status {
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 600;
-    }
+    .badge-status { padding: 5px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; }
     .st-wait-dir { background: #FEF3C7; color: #B45309; }
     .st-wait-boss { background: #DBEAFE; color: #1D4ED8; }
     .st-approved { background: #DCFCE7; color: #15803D; }
     .st-rejected { background: #FEE2E2; color: #B91C1C; }
-
-    .d-none-important { display: none !important; }
   </style>
 </head>
 <body>
 
 <div class="app-shell">
 
-  <!-- ==================== 1. AUTH SCREEN (LOGIN / REGISTER) ==================== -->
+  <!-- ==================== 1. AUTH SCREEN ==================== -->
   <div id="authScreen" class="auth-screen">
     <div class="text-center pt-2 pb-3">
       <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Seal_of_the_Ministry_of_Culture_of_Thailand.svg/1920px-Seal_of_the_Ministry_of_Culture_of_Thailand.svg.png?utm_source=th.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
-           alt="ตราประจำกระทรวงวัฒนธรรม" style="height: 78px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.18));" />
+           alt="ตราประจำกระทรวงวัฒนธรรม" style="height: 76px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.18));" />
       <h4 class="fw-bold mt-2 mb-0">Fuel E-Sign สวจ.มหาสารคาม</h4>
-      <p class="small mb-0 opacity-75">ระบบขออนุมัติบิลน้ำมันและลงนามอิเล็กทรอนิกส์</p>
+      <p class="small mb-2 opacity-75">ระบบขออนุมัติบิลน้ำมันและลงนามอิเล็กทรอนิกส์</p>
+      <button type="button" class="btn btn-sm btn-dark rounded-pill px-3" onclick="showLegalModal()">
+        <i class="fas fa-scale-balanced text-warning me-1"></i>ข้อกฎหมายและระเบียบที่เกี่ยวข้อง
+      </button>
     </div>
 
-    <div class="app-card mx-auto w-100" style="max-width: 480px;">
-      <!-- Mode Tabs -->
+    <div class="app-card mx-auto w-100" style="max-width: 500px;">
       <div class="d-flex gap-2 mb-3 p-1 rounded-4" style="background: #F1F5F9;">
         <button class="btn flex-fill rounded-4 fw-semibold btn-yellow py-2" id="tabLoginBtn" onclick="switchAuthTab('login')">
           <i class="fas fa-right-to-bracket me-1"></i> เข้าสู่ระบบ
@@ -391,7 +388,7 @@
             <video id="loginVideo" autoplay muted playsinline></video>
             <div class="face-guide"></div>
           </div>
-          <button type="button" class="btn btn-yellow w-100 mb-2" id="btnStartFaceLogin" onclick="startFaceLogin()">
+          <button type="button" class="btn btn-yellow w-100 mb-2" onclick="startFaceLogin()">
             <i class="fas fa-face-smile me-2"></i>เข้าสู่ระบบด้วยการสแกนใบหน้า
           </button>
           <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill d-none" id="btnStopFaceLogin" onclick="stopAllCameras()">
@@ -429,20 +426,24 @@
               <div class="face-guide"></div>
             </div>
             <div class="d-flex gap-2 justify-content-center">
-              <button type="button" class="btn btn-yellow btn-sm rounded-pill px-3" id="btnOpenRegCam" onclick="startRegCamera()">
+              <button type="button" class="btn btn-yellow btn-sm rounded-pill px-3" onclick="startRegCamera()">
                 <i class="fas fa-camera me-1"></i>เปิดกล้องสแกนใบหน้า
               </button>
               <button type="button" class="btn btn-brand btn-sm rounded-pill px-3 d-none" id="btnCaptureFace" onclick="captureFaceDescriptor()">
                 <i class="fas fa-check-circle me-1"></i>บันทึกใบหน้า
               </button>
             </div>
-            <div id="regFaceStatus" class="small text-muted mt-1">แนะนำให้สแกนใบหน้าเพื่อความสะดวกรวดเร็วในการใช้งาน</div>
+            <div id="regFaceStatus" class="small text-muted mt-1">ระบบแปลงใบหน้าเป็นค่าคณิตศาสตร์ (ไม่เก็บรูปถ่ายใบหน้า)</div>
           </div>
 
           <div class="row g-2 mb-2">
             <div class="col-12">
               <label class="form-label small fw-medium mb-1">ชื่อ-สกุล <span class="text-danger">*</span></label>
               <input type="text" class="form-control" id="regFullName" placeholder="เช่น นายสมชาย ใจดี" required />
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-medium mb-1">อีเมลสำหรับรับการแจ้งเตือน <span class="text-danger">*</span></label>
+              <input type="email" class="form-control" id="regEmail" placeholder="example@gmail.com" required />
             </div>
             <div class="col-12">
               <label class="form-label small fw-medium mb-1">ตำแหน่ง <span class="text-danger">*</span></label>
@@ -478,7 +479,15 @@
             </div>
           </div>
 
-          <button type="submit" class="btn btn-brand w-100 mt-2">
+          <!-- PDPA Explicit Consent -->
+          <div class="form-check bg-light rounded-3 p-2 ps-4 mb-2 small">
+            <input class="form-check-input" type="checkbox" id="pdpaConsent" required />
+            <label class="form-check-label text-muted" for="pdpaConsent">
+              ข้าพเจ้ายินยอมให้จัดเก็บข้อมูลส่วนบุคคล อีเมล และข้อมูลชีวภาพ (Face Descriptor) เพื่อใช้ยืนยันตัวตนและลงนามอิเล็กทรอนิกส์ตาม <a href="javascript:void(0)" class="text-warning fw-semibold" onclick="showLegalModal()">พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (PDPA)</a>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-brand w-100 mt-1">
             <i class="fas fa-user-check me-1"></i>ยืนยันการลงทะเบียน
           </button>
         </form>
@@ -486,14 +495,13 @@
     </div>
 
     <div class="text-center small text-muted mt-3">
-      สำนักงานวัฒนธรรมจังหวัดมหาสารคาม • พัฒนาโดย อุทยาน ไพรวัลย์
+      สำนักงานวัฒนธรรมจังหวัดมหาสารคาม • พัฒนาโดย นายอุทยาน ไพรวัลย์
     </div>
   </div>
 
-  <!-- ==================== 2. MAIN APPLICATION SCREEN ==================== -->
+  <!-- ==================== 2. MAIN APP ==================== -->
   <div id="mainApp" class="d-none">
 
-    <!-- Top Yellow Hero Header -->
     <header class="hero-header">
       <div class="d-flex align-items-center justify-content-between">
         <div class="d-flex align-items-center gap-2">
@@ -504,23 +512,26 @@
             <div class="small opacity-75" id="hdrUserRole">-</div>
           </div>
         </div>
-        <div class="avatar-pill" onclick="switchView('profile')" title="โปรไฟล์ผู้ใช้">
-          <i class="fas fa-user"></i>
+        <div class="d-flex gap-2">
+          <div class="avatar-pill" onclick="showLegalModal()" title="ข้อกฎหมายที่เกี่ยวข้อง">
+            <i class="fas fa-scale-balanced text-warning"></i>
+          </div>
+          <div class="avatar-pill" onclick="switchView('profile')" title="โปรไฟล์ผู้ใช้">
+            <i class="fas fa-user"></i>
+          </div>
         </div>
       </div>
 
-      <!-- Location / Department Pill -->
       <div class="location-bar">
         <div class="d-flex align-items-center gap-2 text-truncate">
           <i class="fas fa-building text-warning"></i>
           <span class="text-truncate fw-medium" id="hdrWorkgroup">สำนักงานวัฒนธรรมจังหวัดมหาสารคาม</span>
         </div>
-        <button class="btn btn-sm btn-light rounded-pill px-2 py-0 text-muted" onclick="refreshAllData()" title="รีเฟรชข้อมูล">
+        <button class="btn btn-sm btn-light rounded-pill px-2 py-0 text-muted" onclick="refreshAllData(true)" title="รีเฟรชข้อมูล">
           <i class="fas fa-rotate-right"></i>
         </button>
       </div>
 
-      <!-- Quick Category Shortcuts -->
       <div class="quick-grid">
         <div class="quick-item active" id="qa-home" onclick="switchView('home')">
           <div class="quick-icon" style="background: #FEF3C7; color: #D97706;"><i class="fas fa-house"></i></div>
@@ -534,17 +545,16 @@
           <div class="quick-icon" style="background: #DBEAFE; color: #2563EB;"><i class="fas fa-file-signature"></i></div>
           <div class="quick-label">รอลงนาม <span id="badgePendingCount" class="badge bg-danger rounded-pill">0</span></div>
         </div>
-        <div class="quick-item" id="qa-history" onclick="switchView('history')">
-          <div class="quick-icon" style="background: #FCE7F3; color: #DB2777;"><i class="fas fa-clock-rotate-left"></i></div>
-          <div class="quick-label">เอกสารทั้งหมด</div>
+        <div class="quick-item" id="qa-legal" onclick="switchView('legal')">
+          <div class="quick-icon" style="background: #F3E8FF; color: #7C3AED;"><i class="fas fa-scale-balanced"></i></div>
+          <div class="quick-label">ข้อกฎหมาย</div>
         </div>
       </div>
     </header>
 
-    <!-- Main Dynamic Content -->
     <main class="p-3">
 
-      <!-- VIEW 1: HOME / DASHBOARD -->
+      <!-- VIEW 1: HOME -->
       <section id="view-home">
         <div class="summary-banner">
           <div class="d-flex justify-content-between align-items-center">
@@ -569,11 +579,11 @@
         <div id="homeRecentList"></div>
       </section>
 
-      <!-- VIEW 2: CREATE FUEL REQUEST + E-SIGN -->
+      <!-- VIEW 2: CREATE REQUEST -->
       <section id="view-create" class="d-none">
         <div class="app-card">
           <h5 class="fw-bold mb-1"><i class="fas fa-gas-pump text-warning me-2"></i>แบบฟอร์มขออนุมัติบิลน้ำมัน</h5>
-          <p class="small text-muted mb-3">กรอกรายละเอียดให้ครบถ้วนและลงลายมือชื่ออิเล็กทรอนิกส์ด้านล่าง</p>
+          <p class="small text-muted mb-3">กรอกรายละเอียดให้ครบถ้วนและลงลายมือชื่ออิเล็กทรอนิกส์ (ระบบแจ้งเตือนอีเมลอัตโนมัติ)</p>
 
           <form id="fuelRequestForm">
             <div class="row g-3">
@@ -623,7 +633,6 @@
                 <textarea class="form-control" id="reqWorkDetail" rows="3" placeholder="ระบุภารกิจ สถานที่ปฏิบัติงาน..." required></textarea>
               </div>
 
-              <!-- Signature Pad for Requester -->
               <div class="col-12">
                 <div class="d-flex justify-content-between align-items-center mb-1">
                   <label class="form-label small fw-semibold mb-0">
@@ -636,17 +645,20 @@
                 <div class="sig-box">
                   <canvas id="reqSigPad" class="sig-canvas"></canvas>
                 </div>
+                <div class="small text-muted mt-1">
+                  <i class="fas fa-shield-halved text-warning me-1"></i>การลงลายมือชื่ออิเล็กทรอนิกส์นี้มีผลผูกพันตาม พ.ร.บ. ธุรกรรมทางอิเล็กทรอนิกส์ พ.ศ. 2544 และต้องแนบใบเสร็จรับเงินฉบับจริงประกอบการเบิกจ่าย
+                </div>
               </div>
             </div>
 
             <button type="submit" class="btn btn-yellow w-100 mt-4 py-3">
-              <i class="fas fa-paper-plane me-2"></i>บันทึกคำขอและสร้างแบบฟอร์ม PDF
+              <i class="fas fa-paper-plane me-2"></i>บันทึกคำขอ สร้าง PDF และแจ้งเตือนอีเมล
             </button>
           </form>
         </div>
       </section>
 
-      <!-- VIEW 3: PENDING SIGNATURES (FOR ผอ.กลุ่ม & ผู้บังคับบัญชา) -->
+      <!-- VIEW 3: PENDING SIGNATURES -->
       <section id="view-sign" class="d-none">
         <div class="d-flex justify-content-between align-items-center mb-2">
           <h6 class="fw-bold mb-0"><i class="fas fa-file-signature text-primary me-2"></i>รายการรอลงนามอิเล็กทรอนิกส์</h6>
@@ -655,7 +667,7 @@
         <div id="pendingSignList"></div>
       </section>
 
-      <!-- VIEW 4: ALL HISTORY & ARCHIVED FORMS -->
+      <!-- VIEW 4: HISTORY & ARCHIVED FORMS -->
       <section id="view-history" class="d-none">
         <div class="app-card p-3 mb-3">
           <div class="row g-2">
@@ -677,7 +689,46 @@
         <div id="allHistoryList"></div>
       </section>
 
-      <!-- VIEW 5: PROFILE -->
+      <!-- VIEW 5: LEGAL & REGULATIONS -->
+      <section id="view-legal" class="d-none">
+        <div class="app-card">
+          <h5 class="fw-bold mb-1"><i class="fas fa-scale-balanced text-warning me-2"></i>คำแนะนำด้านข้อกฎหมายและระเบียบที่เกี่ยวข้อง</h5>
+          <p class="small text-muted mb-3">แนวทางปฏิบัติเพื่อให้การใช้งานระบบลงนามอิเล็กทรอนิกส์และการเบิกจ่ายค่าน้ำมันเชื้อเพลิงถูกต้องสมบูรณ์ตามกฎหมาย</p>
+
+          <div class="legal-card">
+            <div class="fw-bold text-dark mb-1">1. พ.ร.บ. ว่าด้วยธุรกรรมทางอิเล็กทรอนิกส์ พ.ศ. 2544 และที่แก้ไขเพิ่มเติม</div>
+            <div class="small text-muted">
+              • <b>มาตรา 9 (ลายมือชื่ออิเล็กทรอนิกส์):</b> ลายมือชื่อที่วาดบนหน้าจอพร้อมระบบยืนยันตัวตน (Face Recognition / รหัสผ่าน) และการประทับเวลา (Timestamp) มีผลทางกฎหมายเทียบเท่าลายมือชื่อบนกระดาษ<br/>
+              • <b>ข้อควรระวัง:</b> ห้ามมิให้ผู้อื่นใช้บัญชีหรือลงนามแทนโดยเด็ดขาด เพื่อรักษาความน่าเชื่อถือและผลผูกพันของเอกสาร
+            </div>
+          </div>
+
+          <div class="legal-card">
+            <div class="fw-bold text-dark mb-1">2. พ.ร.บ. การปฏิบัติราชการทางอิเล็กทรอนิกส์ พ.ศ. 2565</div>
+            <div class="small text-muted">
+              • รองรับให้หน่วยงานของรัฐสามารถจัดทำ ส่ง รับ และเก็บรักษาเอกสารทางราชการรวมถึงการอนุมัติสั่งการในรูปแบบอิเล็กทรอนิกส์ (PDF Archive ใน Google Drive) ได้โดยชอบด้วยกฎหมาย
+            </div>
+          </div>
+
+          <div class="legal-card">
+            <div class="fw-bold text-dark mb-1">3. พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)</div>
+            <div class="small text-muted">
+              • <b>มาตรา 26 (ข้อมูลชีวภาพ/Biometric Data):</b> การสแกนใบหน้าถือเป็นข้อมูลส่วนบุคคลอ่อนไหว ต้องได้รับความยินยอมโดยชัดแจ้ง (Explicit Consent) ก่อนบันทึก<br/>
+              • <b>การคุ้มครองข้อมูล:</b> ระบบจัดเก็บเฉพาะค่าเวกเตอร์ทางคณิตศาสตร์ (Face Descriptor) เพื่อเทียบยืนยันตัวตนเท่านั้น ไม่ได้บันทึกรูปภาพใบหน้าลงในฐานข้อมูล และผู้ใช้งานมีสิทธิขอถอนความยินยอมหรือลบข้อมูลได้ทุกเมื่อ
+            </div>
+          </div>
+
+          <div class="legal-card">
+            <div class="fw-bold text-dark mb-1">4. ระเบียบกระทรวงการคลังฯ พ.ศ. 2562 และระเบียบสำนักนายกรัฐมนตรีว่าด้วยรถราชการ</div>
+            <div class="small text-muted">
+              • การเบิกจ่ายค่าน้ำมันเชื้อเพลิงรถราชการ ต้องระบุ <b>ทะเบียนรถ เลขไมล์ ระยะทาง และภารกิจราชการ</b> ตามความเป็นจริง<br/>
+              • แบบฟอร์ม PDF ที่ได้รับการอนุมัติจากผู้บังคับบัญชาแล้ว <b>ต้องพิมพ์หรือส่งแนบคู่กับใบเสร็จรับเงิน/ใบกำกับภาษี (บิลน้ำมันฉบับจริง)</b> ส่งฝ่ายการเงินเพื่อประกอบการเบิกจ่ายงบประมาณและรองรับการตรวจสอบจาก สตง.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: PROFILE -->
       <section id="view-profile" class="d-none">
         <div class="app-card text-center">
           <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle"
@@ -689,6 +740,10 @@
           <span class="badge bg-warning text-dark rounded-pill px-3 py-2 mb-3" id="profRole">-</span>
 
           <div class="text-start bg-light rounded-4 p-3 small mb-3">
+            <div class="d-flex justify-content-between py-1 border-bottom">
+              <span class="text-muted">อีเมลแจ้งเตือน</span>
+              <span class="fw-medium" id="profEmail">-</span>
+            </div>
             <div class="d-flex justify-content-between py-1 border-bottom">
               <span class="text-muted">กลุ่มงาน</span>
               <span class="fw-medium" id="profWorkgroup">-</span>
@@ -711,7 +766,7 @@
 
     </main>
 
-    <!-- Bottom Navigation Bar -->
+    <!-- Bottom Navigation -->
     <nav class="bottom-nav">
       <button class="nav-tab active" id="nav-home" onclick="switchView('home')">
         <i class="fas fa-house"></i><span>หน้าหลัก</span>
@@ -725,14 +780,14 @@
       <button class="nav-tab" id="nav-history" onclick="switchView('history')">
         <i class="fas fa-folder-open"></i><span>แบบฟอร์ม</span>
       </button>
-      <button class="nav-tab" id="nav-profile" onclick="switchView('profile')">
-        <i class="fas fa-user"></i><span>โปรไฟล์</span>
+      <button class="nav-tab" id="nav-legal" onclick="switchView('legal')">
+        <i class="fas fa-scale-balanced"></i><span>กฎหมาย</span>
       </button>
     </nav>
   </div>
 </div>
 
-<!-- MODAL: E-SIGNATURE APPROVAL -->
+<!-- MODAL: E-SIGNATURE -->
 <div class="modal fade" id="signModal" tabindex="-1">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content rounded-4 border-0">
@@ -773,22 +828,113 @@
       <div class="modal-footer border-0 pt-0">
         <button type="button" class="btn btn-light rounded-3" data-bs-dismiss="modal">ยกเลิก</button>
         <button type="button" class="btn btn-yellow rounded-3 px-4" onclick="confirmSignRequest()">
-          <i class="fas fa-check-double me-1"></i>ยืนยันการลงนาม
+          <i class="fas fa-check-double me-1"></i>ยืนยันและส่งอีเมลแจ้งเตือน
         </button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Scripts: Bootstrap, SweetAlert2, Face-api.js -->
+<!-- Scripts: Bootstrap, SweetAlert2, Canvas-Confetti, Face-api.js -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
 
 <script>
   // ================= CONFIG =================
-  const GAS_URL = 'YOUR_GAS_WEBAPP_URL_HERE'; // <-- นำ URL ที่ได้จาก Deploy Google Apps Script มาใส่ที่นี่
+  const GAS_URL = 'https://script.google.com/macros/s/AKfycbyFig7OqVOe9kL1RYQXnnhzAv6cblxhKoqnbtbCQVLeQ4jyYIrJdyUXTMwuQ-pFwd7z/exec';
   const FACE_MODEL_URL = 'https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@0.22.2/weights';
+
+  // ================= SWEETALERT2 ENHANCED HELPERS =================
+  const Toast = Swal.mixin({
+    toast: true,
+    position: 'top-end',
+    showConfirmButton: false,
+    timer: 2600,
+    timerProgressBar: true,
+    showClass: { popup: 'animate__animated animate__fadeInRight animate__faster' },
+    hideClass: { popup: 'animate__animated animate__fadeOutRight animate__faster' },
+    didOpen: (toast) => {
+      toast.addEventListener('mouseenter', Swal.stopTimer);
+      toast.addEventListener('mouseleave', Swal.resumeTimer);
+    }
+  });
+
+  function showLoadingSwal(title, htmlText = 'กรุณารอสักครู่ ระบบกำลังดำเนินการ...') {
+    Swal.fire({
+      title: title,
+      html: `<div class="small text-muted mt-1">${htmlText}</div>`,
+      allowOutsideClick: false,
+      allowEscapeKey: false,
+      backdrop: 'rgba(15, 23, 42, 0.55)',
+      showClass: { popup: 'animate__animated animate__zoomIn animate__faster' },
+      didOpen: () => Swal.showLoading()
+    });
+  }
+
+  function showErrorSwal(title, text) {
+    Swal.fire({
+      icon: 'error',
+      title: title,
+      text: text,
+      confirmButtonText: 'รับทราบ',
+      confirmButtonColor: '#1E293B',
+      showClass: { popup: 'animate__animated animate__headShake' }
+    });
+  }
+
+  function showWarnSwal(title, text) {
+    Swal.fire({
+      icon: 'warning',
+      title: title,
+      text: text,
+      confirmButtonText: 'ตกลง',
+      confirmButtonColor: '#FFB300',
+      showClass: { popup: 'animate__animated animate__bounceIn' }
+    });
+  }
+
+  function fireConfetti() {
+    if (typeof confetti === 'function') {
+      confetti({
+        particleCount: 75,
+        spread: 65,
+        origin: { y: 0.6 },
+        colors: ['#FFC107', '#FF9800', '#1E293B', '#16A34A']
+      });
+    }
+  }
+
+  function showLegalModal() {
+    Swal.fire({
+      title: '<i class="fas fa-scale-balanced text-warning me-2"></i>ข้อกฎหมายและระเบียบที่เกี่ยวข้อง',
+      width: 620,
+      html: `
+        <div class="text-start small" style="max-height: 58vh; overflow-y: auto; padding-right: 4px;">
+          <div class="p-2 mb-2 rounded-3" style="background:#FFFDF5; border-left:4px solid #FFB300;">
+            <strong>1. พ.ร.บ. ธุรกรรมทางอิเล็กทรอนิกส์ พ.ศ. 2544 (มาตรา 9)</strong><br/>
+            ลายมือชื่ออิเล็กทรอนิกส์พร้อมระบบยืนยันตัวตนและประทับเวลา มีผลสมบูรณ์ตามกฎหมายเทียบเท่าลายมือชื่อบนกระดาษ ห้ามให้ผู้อื่นลงนามแทน
+          </div>
+          <div class="p-2 mb-2 rounded-3" style="background:#FFFDF5; border-left:4px solid #FFB300;">
+            <strong>2. พ.ร.บ. ปฏิบัติราชการทางอิเล็กทรอนิกส์ พ.ศ. 2565</strong><br/>
+            รองรับการอนุมัติสั่งการและการจัดเก็บแบบฟอร์มเอกสารราชการในรูปแบบ PDF อิเล็กทรอนิกส์
+          </div>
+          <div class="p-2 mb-2 rounded-3" style="background:#FFFDF5; border-left:4px solid #FFB300;">
+            <strong>3. พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA มาตรา 26)</strong><br/>
+            ข้อมูลชีวภาพ (ใบหน้า) เก็บเฉพาะค่าคณิตศาสตร์ (Face Descriptor) โดยได้รับความยินยอมโดยชัดแจ้ง เพื่อใช้ยืนยันตัวตนในหน่วยงานเท่านั้น
+          </div>
+          <div class="p-2 rounded-3" style="background:#FFFDF5; border-left:4px solid #FFB300;">
+            <strong>4. ระเบียบกระทรวงการคลังฯ พ.ศ. 2562 & ระเบียบรถราชการ</strong><br/>
+            การเบิกจ่ายงบประมาณค่าน้ำมัน ต้องระบุเลขไมล์และภารกิจตามจริง และ<b>ต้องแนบใบเสร็จรับเงิน/บิลน้ำมันฉบับจริง</b> ประกอบแบบฟอร์ม PDF ที่อนุมัติแล้ว
+          </div>
+        </div>
+      `,
+      confirmButtonText: '<i class="fas fa-check me-1"></i>เข้าใจและรับทราบ',
+      confirmButtonColor: '#1E293B',
+      showClass: { popup: 'animate__animated animate__fadeInUp animate__faster' }
+    });
+  }
 
   // ================= STATE =================
   let currentUser = null;
@@ -798,8 +944,6 @@
   let activeStream = null;
   let faceScanInterval = null;
   let signModalInstance = null;
-
-  // Signature Pads state
   const sigPads = {};
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -809,30 +953,20 @@
     initSignaturePad('reqSigPad');
     initSignaturePad('modalSigPad');
 
-    // Check saved session
     const saved = localStorage.getItem('fuel_esign_user');
     if (saved) {
       currentUser = JSON.parse(saved);
       enterMainApp();
     }
 
-    // Bind forms
     document.getElementById('loginForm').addEventListener('submit', handlePasswordLogin);
     document.getElementById('registerForm').addEventListener('submit', handleRegister);
     document.getElementById('fuelRequestForm').addEventListener('submit', handleSubmitFuelRequest);
-
-    // Resize signature canvas when modal opens
-    document.getElementById('signModal').addEventListener('shown.bs.modal', () => {
-      resizeCanvas('modalSigPad');
-    });
+    document.getElementById('signModal').addEventListener('shown.bs.modal', () => resizeCanvas('modalSigPad'));
   });
 
-  // ================= API HELPER =================
+  // ================= API CALL =================
   async function callGasApi(action, data = {}) {
-    if (GAS_URL.includes('https://script.google.com/macros/s/AKfycbyFig7OqVOe9kL1RYQXnnhzAv6cblxhKoqnbtbCQVLeQ4jyYIrJdyUXTMwuQ-pFwd7z/exec')) {
-      Swal.fire('ยังไม่ได้ตั้งค่า GAS_URL', 'กรุณานำ URL จากการ Deploy Google Apps Script มาใส่ในตัวแปร GAS_URL', 'warning');
-      throw new Error('GAS_URL not configured');
-    }
     const res = await fetch(GAS_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -841,7 +975,7 @@
     return await res.json();
   }
 
-  // ================= AUTH UI & FACE API =================
+  // ================= AUTH & FACE API =================
   function switchAuthTab(tab) {
     stopAllCameras();
     const isLogin = tab === 'login';
@@ -853,7 +987,7 @@
 
   async function loadFaceModels() {
     if (faceModelsLoaded) return true;
-    Swal.fire({ title: 'กำลังโหลดโมเดลสแกนใบหน้า...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+    showLoadingSwal('กำลังโหลดระบบสแกนใบหน้า...', 'ดาวน์โหลดโมเดล AI (Face-api.js)');
     try {
       await Promise.all([
         faceapi.nets.tinyFaceDetector.loadFromUri(FACE_MODEL_URL),
@@ -864,7 +998,7 @@
       Swal.close();
       return true;
     } catch (e) {
-      Swal.fire('โหลดโมเดลไม่สำเร็จ', 'สามารถใช้ชื่อผู้ใช้และรหัสผ่านแทนได้', 'error');
+      showErrorSwal('โหลดโมเดลไม่สำเร็จ', 'สามารถเข้าสู่ระบบด้วยชื่อผู้ใช้และรหัสผ่านแทนได้');
       return false;
     }
   }
@@ -882,18 +1016,16 @@
   }
 
   async function startRegCamera() {
-    const ok = await loadFaceModels();
-    if (!ok) return;
+    if (!(await loadFaceModels())) return;
     stopAllCameras();
     try {
       activeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
-      const video = document.getElementById('regVideo');
-      video.srcObject = activeStream;
+      document.getElementById('regVideo').srcObject = activeStream;
       document.getElementById('regCamWrap').classList.remove('d-none');
       document.getElementById('btnCaptureFace').classList.remove('d-none');
-      document.getElementById('regFaceStatus').innerHTML = '<span class="text-primary">วางใบหน้าให้อยู่ในกรอบ แล้วกด "บันทึกใบหน้า"</span>';
+      document.getElementById('regFaceStatus').innerHTML = '<span class="text-primary">วางใบหน้าในกรอบแล้วกด "บันทึกใบหน้า"</span>';
     } catch (err) {
-      Swal.fire('ไม่สามารถเปิดกล้องได้', 'กรุณาอนุญาตการใช้งานกล้องในเบราว์เซอร์', 'warning');
+      showWarnSwal('ไม่สามารถเปิดกล้องได้', 'กรุณาอนุญาตการใช้กล้องบนเบราว์เซอร์');
     }
   }
 
@@ -909,19 +1041,19 @@
     capturedFaceDescriptor = Array.from(detection.descriptor);
     stopAllCameras();
     statusEl.innerHTML = '<span class="text-success fw-semibold"><i class="fas fa-check-circle me-1"></i>บันทึกข้อมูลใบหน้าเรียบร้อยแล้ว!</span>';
+    Toast.fire({ icon: 'success', title: 'สแกนบันทึกใบหน้าสำเร็จ!' });
   }
 
   async function startFaceLogin() {
-    const ok = await loadFaceModels();
-    if (!ok) return;
+    if (!(await loadFaceModels())) return;
     stopAllCameras();
 
-    Swal.fire({ title: 'กำลังดึงข้อมูลใบหน้า...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+    showLoadingSwal('กำลังเชื่อมต่อฐานข้อมูลใบหน้า...');
     const res = await callGasApi('getFaceProfiles');
     Swal.close();
 
     if (res.status !== 'success' || !res.profiles.length) {
-      Swal.fire('ยังไม่มีข้อมูลใบหน้าในระบบ', 'กรุณาลงทะเบียนใบหน้าก่อน หรือเข้าสู่ระบบด้วยรหัสผ่าน', 'info');
+      showWarnSwal('ยังไม่มีข้อมูลใบหน้าในระบบ', 'กรุณาลงทะเบียนใบหน้าก่อน หรือเข้าสู่ระบบด้วยรหัสผ่าน');
       return;
     }
 
@@ -947,29 +1079,40 @@
             if (matchedUser) {
               stopAllCameras();
               currentUser = {
-                userId: matchedUser.userId,
-                username: matchedUser.username,
-                fullName: matchedUser.fullName,
-                position: matchedUser.position,
-                workgroup: matchedUser.workgroup,
-                role: matchedUser.role
+                userId: matchedUser.userId, username: matchedUser.username,
+                fullName: matchedUser.fullName, position: matchedUser.position,
+                workgroup: matchedUser.workgroup, role: matchedUser.role, email: matchedUser.email
               };
               localStorage.setItem('fuel_esign_user', JSON.stringify(currentUser));
-              Swal.fire({ icon: 'success', title: `ยินดีต้อนรับ ${currentUser.fullName}`, timer: 1400, showConfirmButton: false });
+              fireConfetti();
+              Swal.fire({
+                icon: 'success',
+                title: `ยินดีต้อนรับคุณ ${currentUser.fullName}`,
+                text: `ยืนยันตัวตนด้วยใบหน้าสำเร็จ (${currentUser.role})`,
+                timer: 1800,
+                showConfirmButton: false,
+                showClass: { popup: 'animate__animated animate__tada' }
+              });
               enterMainApp();
             }
           }
         }
       }, 900);
     } catch (err) {
-      Swal.fire('ไม่สามารถเปิดกล้องได้', 'กรุณาใช้ชื่อผู้ใช้และรหัสผ่านแทน', 'warning');
+      showWarnSwal('เปิดกล้องไม่สำเร็จ', 'กรุณาใช้ชื่อผู้ใช้และรหัสผ่านแทน');
     }
   }
 
   async function handleRegister(e) {
     e.preventDefault();
+    if (!document.getElementById('pdpaConsent').checked) {
+      showWarnSwal('กรุณายืนยันความยินยอม PDPA', 'โปรดติ๊กถูกช่องยินยอมการจัดเก็บข้อมูลส่วนบุคคลก่อนลงทะเบียน');
+      return;
+    }
+
     const payload = {
       fullName: document.getElementById('regFullName').value,
+      email: document.getElementById('regEmail').value,
       position: document.getElementById('regPosition').value,
       workgroup: document.getElementById('regWorkgroup').value,
       role: document.getElementById('regRole').value,
@@ -978,7 +1121,7 @@
       faceDescriptor: capturedFaceDescriptor
     };
 
-    Swal.fire({ title: 'กำลังบันทึกการลงทะเบียน...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+    showLoadingSwal('กำลังบันทึกข้อมูลและส่งอีเมลยืนยัน...', 'โปรดรอสักครู่');
     try {
       const res = await callGasApi('registerUser', payload);
       if (res.status === 'success') {
@@ -986,13 +1129,21 @@
         localStorage.setItem('fuel_esign_user', JSON.stringify(currentUser));
         capturedFaceDescriptor = null;
         document.getElementById('registerForm').reset();
-        Swal.fire({ icon: 'success', title: 'ลงทะเบียนสำเร็จ!', text: 'เข้าสู่ระบบเรียบร้อยแล้ว', timer: 1500, showConfirmButton: false });
+        fireConfetti();
+        Swal.fire({
+          icon: 'success',
+          title: 'ลงทะเบียนสำเร็จ!',
+          html: `ระบบได้ส่งอีเมลยืนยันไปที่ <b>${currentUser.email}</b> เรียบร้อยแล้ว`,
+          confirmButtonText: 'เข้าสู่ระบบทันที',
+          confirmButtonColor: '#FFB300',
+          showClass: { popup: 'animate__animated animate__bounceIn' }
+        });
         enterMainApp();
       } else {
-        Swal.fire('ไม่สำเร็จ', res.message, 'error');
+        showErrorSwal('ลงทะเบียนไม่สำเร็จ', res.message);
       }
     } catch (err) {
-      Swal.fire('เกิดข้อผิดพลาด', err.message, 'error');
+      showErrorSwal('เกิดข้อผิดพลาด', err.message);
     }
   }
 
@@ -1002,41 +1153,45 @@
       username: document.getElementById('loginUsername').value,
       password: document.getElementById('loginPassword').value
     };
-    Swal.fire({ title: 'กำลังตรวจสอบข้อมูล...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+    showLoadingSwal('กำลังตรวจสอบสิทธิ์ผู้ใช้งาน...');
     try {
       const res = await callGasApi('loginPassword', payload);
       if (res.status === 'success') {
         currentUser = res.user;
         localStorage.setItem('fuel_esign_user', JSON.stringify(currentUser));
         Swal.close();
+        Toast.fire({ icon: 'success', title: `สวัสดีคุณ ${currentUser.fullName}` });
         enterMainApp();
       } else {
-        Swal.fire('เข้าสู่ระบบไม่สำเร็จ', res.message, 'error');
+        showErrorSwal('เข้าสู่ระบบไม่สำเร็จ', res.message);
       }
     } catch (err) {
-      Swal.fire('เกิดข้อผิดพลาด', err.message, 'error');
+      showErrorSwal('เกิดข้อผิดพลาด', err.message);
     }
   }
 
   function logout() {
     Swal.fire({
-      title: 'ออกจากระบบ?',
+      title: 'ต้องการออกจากระบบ?',
+      text: 'ท่านสามารถเข้าสู่ระบบใหม่ได้ด้วยใบหน้าหรือรหัสผ่าน',
       icon: 'question',
       showCancelButton: true,
       confirmButtonText: 'ออกจากระบบ',
       cancelButtonText: 'ยกเลิก',
-      confirmButtonColor: '#EF4444'
+      confirmButtonColor: '#EF4444',
+      showClass: { popup: 'animate__animated animate__zoomIn animate__faster' }
     }).then(r => {
       if (r.isConfirmed) {
         localStorage.removeItem('fuel_esign_user');
         currentUser = null;
         document.getElementById('mainApp').classList.add('d-none');
         document.getElementById('authScreen').classList.remove('d-none');
+        Toast.fire({ icon: 'info', title: 'ออกจากระบบเรียบร้อยแล้ว' });
       }
     });
   }
 
-  // ================= MAIN APP NAVIGATION =================
+  // ================= MAIN APP =================
   function enterMainApp() {
     stopAllCameras();
     document.getElementById('authScreen').classList.add('d-none');
@@ -1050,28 +1205,27 @@
     document.getElementById('profName').textContent = currentUser.fullName;
     document.getElementById('profPosition').textContent = currentUser.position;
     document.getElementById('profRole').textContent = currentUser.role;
+    document.getElementById('profEmail').textContent = currentUser.email || '-';
     document.getElementById('profWorkgroup').textContent = currentUser.workgroup;
     document.getElementById('profUsername').textContent = currentUser.username;
 
     switchView('home');
-    refreshAllData();
+    refreshAllData(false);
   }
 
   function switchView(viewName) {
-    ['home', 'create', 'sign', 'history', 'profile'].forEach(v => {
+    ['home', 'create', 'sign', 'history', 'legal', 'profile'].forEach(v => {
       document.getElementById(`view-${v}`).classList.toggle('d-none', v !== viewName);
       const nav = document.getElementById(`nav-${v}`);
       if (nav) nav.classList.toggle('active', v === viewName);
       const qa = document.getElementById(`qa-${v}`);
       if (qa) qa.classList.toggle('active', v === viewName);
     });
-    if (viewName === 'create') {
-      setTimeout(() => resizeCanvas('reqSigPad'), 80);
-    }
+    if (viewName === 'create') setTimeout(() => resizeCanvas('reqSigPad'), 80);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  async function refreshAllData() {
+  async function refreshAllData(showToast = false) {
     try {
       const [initRes, reqRes] = await Promise.all([
         callGasApi('getInitData'),
@@ -1102,13 +1256,14 @@
         updateDashboard();
         renderPendingSignList();
         renderHistoryList();
+        if (showToast) Toast.fire({ icon: 'success', title: 'อัปเดตข้อมูลล่าสุดแล้ว' });
       }
     } catch (err) {
       console.error(err);
     }
   }
 
-  // ================= RENDERING CARDS & TIMELINE =================
+  // ================= RENDER CARDS =================
   function getStatusClass(st) {
     if (st === 'อนุมัติแล้ว') return 'st-approved';
     if (st === 'รอผู้บังคับบัญชาอนุมัติ') return 'st-wait-boss';
@@ -1151,18 +1306,15 @@
           <div>
             <div class="fw-bold text-dark">${r.requestId} • <span class="text-warning">${moneyStr} ฿</span></div>
             <div class="small text-muted"><i class="fas fa-user me-1"></i>${r.name} (${r.workgroup})</div>
-            <div class="small text-muted"><i class="fas fa-car me-1"></i>${r.carType} ทะเบียน ${r.carId} • ระยะทาง ${r.distanceKm} กม.</div>
+            <div class="small text-muted"><i class="fas fa-car me-1"></i>${r.carType} ทะเบียน ${r.carId} • ${r.distanceKm} กม.</div>
           </div>
           <span class="badge-status ${getStatusClass(r.status)}">${r.status}</span>
         </div>
-
         <div class="small mt-2 bg-light rounded-3 p-2">
           <strong>ภารกิจ:</strong> ${r.workDetail} <br/>
           <span class="text-muted">วันที่ขอบิล: ${r.date} | เลขไมล์: ${Number(r.mile || 0).toLocaleString('th-TH')}</span>
         </div>
-
         ${buildTimelineHtml(r)}
-
         <div class="d-flex gap-2 mt-2">
           ${r.pdfUrl ? `<a href="${r.pdfUrl}" target="_blank" class="btn btn-sm btn-outline-dark rounded-pill flex-fill"><i class="fas fa-file-pdf text-danger me-1"></i>เปิดแบบฟอร์ม PDF</a>` : ''}
           ${showSignBtn ? `<button class="btn btn-sm btn-yellow rounded-pill flex-fill" onclick="openSignModal('${r.requestId}')"><i class="fas fa-pen-nib me-1"></i>ลงนามอนุมัติ</button>` : ''}
@@ -1220,16 +1372,17 @@
       : '<div class="app-card text-center text-muted py-4">ไม่พบเอกสารที่ค้นหา</div>';
   }
 
-  // ================= SUBMIT & SIGN ACTIONS =================
+  // ================= SUBMIT & SIGN =================
   async function handleSubmitFuelRequest(e) {
     e.preventDefault();
     if (!sigPads['reqSigPad'] || !sigPads['reqSigPad'].hasDrawn) {
-      Swal.fire('กรุณาลงลายมือชื่อ', 'โปรดเซ็นลายมือชื่อผู้ขอเบิกก่อนบันทึก', 'warning');
+      showWarnSwal('กรุณาลงลายมือชื่อ', 'โปรดเซ็นลายมือชื่อผู้ขอเบิกก่อนบันทึก');
       return;
     }
 
     const payload = {
       requesterId: currentUser.userId,
+      requesterEmail: currentUser.email || '',
       name: currentUser.fullName,
       position: currentUser.position,
       workgroup: currentUser.workgroup,
@@ -1244,32 +1397,35 @@
       signatureBase64: document.getElementById('reqSigPad').toDataURL('image/png')
     };
 
-    Swal.fire({ title: 'กำลังบันทึกและสร้างเอกสาร PDF...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+    showLoadingSwal('กำลังบันทึกคำขอและส่งอีเมลแจ้งเตือน...', 'ระบบกำลังสร้างแบบฟอร์ม PDF และแจ้ง ผอ.กลุ่ม ทางอีเมล');
     try {
       const res = await callGasApi('submitRequest', payload);
       if (res.status === 'success') {
         document.getElementById('fuelRequestForm').reset();
         document.getElementById('reqDate').value = new Date().toISOString().split('T')[0];
         clearPad('reqSigPad');
-        await refreshAllData();
+        await refreshAllData(false);
+        fireConfetti();
 
         Swal.fire({
           icon: 'success',
-          title: 'บันทึกสำเร็จ!',
-          text: `เลขที่คำขอ: ${res.requestId}`,
+          title: 'ส่งคำขอสำเร็จ!',
+          html: `เลขที่คำขอ: <b>${res.requestId}</b><br/><span class="small text-muted">ส่งอีเมลแจ้งเตือนไปยังท่านและ ผอ.กลุ่ม เรียบร้อยแล้ว</span>`,
           showCancelButton: true,
-          confirmButtonText: '<i class="fas fa-file-pdf"></i> เปิดดูแบบฟอร์ม PDF',
-          cancelButtonText: 'ปิด',
-          confirmButtonColor: '#FFB300'
+          confirmButtonText: '<i class="fas fa-file-pdf me-1"></i>เปิดดูแบบฟอร์ม PDF',
+          cancelButtonText: 'กลับหน้าหลัก',
+          confirmButtonColor: '#FFB300',
+          cancelButtonColor: '#1E293B',
+          showClass: { popup: 'animate__animated animate__tada' }
         }).then(r => {
           if (r.isConfirmed && res.pdfUrl) window.open(res.pdfUrl, '_blank');
           switchView('home');
         });
       } else {
-        Swal.fire('เกิดข้อผิดพลาด', res.message, 'error');
+        showErrorSwal('เกิดข้อผิดพลาด', res.message);
       }
     } catch (err) {
-      Swal.fire('เกิดข้อผิดพลาด', err.message, 'error');
+      showErrorSwal('เกิดข้อผิดพลาด', err.message);
     }
   }
 
@@ -1293,7 +1449,7 @@
 
   async function confirmSignRequest() {
     if (!sigPads['modalSigPad'] || !sigPads['modalSigPad'].hasDrawn) {
-      Swal.fire('กรุณาลงลายมือชื่อ', 'โปรดเซ็นลายมือชื่อก่อนยืนยัน', 'warning');
+      showWarnSwal('กรุณาลงลายมือชื่อ', 'โปรดเซ็นลายมือชื่อก่อนยืนยัน');
       return;
     }
 
@@ -1311,31 +1467,36 @@
       signatureBase64: document.getElementById('modalSigPad').toDataURL('image/png')
     };
 
-    Swal.fire({ title: 'กำลังลงนามและอัปเดตเอกสาร PDF...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+    showLoadingSwal('กำลังลงนามและส่งอีเมลแจ้งเตือน...', 'อัปเดตเอกสาร PDF ฉบับล่าสุดใน Google Drive');
     try {
       const res = await callGasApi('signRequest', payload);
       if (res.status === 'success') {
         signModalInstance.hide();
-        await refreshAllData();
+        await refreshAllData(false);
+        if (decision === 'approve') fireConfetti();
+
         Swal.fire({
-          icon: 'success',
+          icon: decision === 'approve' ? 'success' : 'info',
           title: 'ลงนามเรียบร้อยแล้ว!',
-          text: `สถานะล่าสุด: ${res.newStatus}`,
+          html: `สถานะล่าสุด: <b>${res.newStatus}</b><br/><span class="small text-muted">ระบบได้ส่งอีเมลแจ้งเตือนผู้ที่เกี่ยวข้องครบทุกฝ่ายแล้ว</span>`,
           showCancelButton: true,
-          confirmButtonText: 'เปิดดู PDF ล่าสุด',
-          cancelButtonText: 'ตกลง'
+          confirmButtonText: '<i class="fas fa-file-pdf me-1"></i>เปิดดู PDF ล่าสุด',
+          cancelButtonText: 'ปิด',
+          confirmButtonColor: '#FFB300',
+          cancelButtonColor: '#1E293B',
+          showClass: { popup: 'animate__animated animate__bounceIn' }
         }).then(r => {
           if (r.isConfirmed && res.pdfUrl) window.open(res.pdfUrl, '_blank');
         });
       } else {
-        Swal.fire('ไม่สำเร็จ', res.message, 'error');
+        showErrorSwal('ลงนามไม่สำเร็จ', res.message);
       }
     } catch (err) {
-      Swal.fire('เกิดข้อผิดพลาด', err.message, 'error');
+      showErrorSwal('เกิดข้อผิดพลาด', err.message);
     }
   }
 
-  // ================= HTML5 SIGNATURE PAD ENGINE =================
+  // ================= SIGNATURE PAD =================
   function initSignaturePad(canvasId) {
     const canvas = document.getElementById(canvasId);
     const ctx = canvas.getContext('2d');
@@ -1373,7 +1534,6 @@
     canvas.addEventListener('mousedown', start);
     canvas.addEventListener('mousemove', move);
     window.addEventListener('mouseup', end);
-
     canvas.addEventListener('touchstart', start, { passive: false });
     canvas.addEventListener('touchmove', move, { passive: false });
     window.addEventListener('touchend', end);
