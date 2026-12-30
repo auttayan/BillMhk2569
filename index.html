@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ระบบขออนุมัติบิลน้ำมัน E-Sign | สวจ.มหาสารคาม</title>
+
+  <!-- Bootstrap 5, Font Awesome 6, Google Fonts Prompt -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --brand-yellow: #FFC107;
+      --brand-amber: #FFB300;
+      --brand-yellow-soft: #FFF8E1;
+      --brand-dark: #1E293B;
+      --brand-muted: #64748B;
+      --bg-app: #F8FAFC;
+      --card-radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Prompt', sans-serif;
+      background-color: #EEF2F6;
+      color: var(--brand-dark);
+      margin: 0;
+      min-height: 100vh;
+      padding-bottom: 90px;
+    }
+
+    /* App Container Responsive */
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg-app);
+      position: relative;
+      box-shadow: 0 0 40px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Top Yellow Hero Header (QuickDrop Style) */
+    .hero-header {
+      background: linear-gradient(135deg, #FFD54F 0%, #FFC107 55%, #FFB300 100%);
+      border-bottom-left-radius: 30px;
+      border-bottom-right-radius: 30px;
+      padding: 20px 20px 26px;
+      color: var(--brand-dark);
+      box-shadow: 0 8px 24px rgba(255, 179, 0, 0.25);
+    }
+
+    .logo-badge {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+    }
+
+    .avatar-pill {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--brand-dark);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      cursor: pointer;
+    }
+
+    .location-bar {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      font-size: 0.88rem;
+    }
+
+    /* Quick Action Category Cards */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .quick-item {
+      background: #fff;
+      border-radius: 18px;
+      padding: 12px 6px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      border: 2px solid transparent;
+    }
+    .quick-item:hover, .quick-item.active {
+      transform: translateY(-2px);
+      border-color: var(--brand-yellow);
+      box-shadow: 0 8px 18px rgba(255, 193, 7, 0.25);
+    }
+    .quick-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      margin: 0 auto 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+    .quick-label {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--brand-dark);
+      line-height: 1.2;
+    }
+
+    /* Content Cards */
+    .app-card {
+      background: #fff;
+      border-radius: var(--card-radius);
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      margin-bottom: 16px;
+    }
+
+    /* Promo / Summary Banner */
+    .summary-banner {
+      background: linear-gradient(135deg, #FFC107 0%, #FF9800 100%);
+      border-radius: 20px;
+      padding: 18px 20px;
+      color: #1E293B;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .summary-banner::after {
+      content: '\f52f';
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      position: absolute;
+      right: -10px;
+      bottom: -18px;
+      font-size: 5.5rem;
+      opacity: 0.14;
+    }
+
+    /* Stepper / Timeline (Like QuickDrop Order Tracker) */
+    .step-timeline {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      margin: 14px 0 8px;
+    }
+    .step-timeline::before {
+      content: '';
+      position: absolute;
+      top: 12px;
+      left: 10%;
+      right: 10%;
+      height: 3px;
+      background: #E2E8F0;
+      z-index: 1;
+    }
+    .step-node {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      flex: 1;
+    }
+    .step-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #E2E8F0;
+      color: #94A3B8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 3px solid #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .step-node.done .step-dot {
+      background: var(--brand-yellow);
+      color: var(--brand-dark);
+    }
+    .step-node.rejected .step-dot {
+      background: #EF4444;
+      color: #fff;
+    }
+    .step-text {
+      font-size: 0.68rem;
+      color: var(--brand-muted);
+      margin-top: 4px;
+      display: block;
+    }
+    .step-node.done .step-text {
+      color: var(--brand-dark);
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn-brand {
+      background: var(--brand-dark);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 20px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    .btn-brand:hover {
+      background: #0F172A;
+      color: var(--brand-yellow);
+      transform: translateY(-1px);
+    }
+    .btn-yellow {
+      background: linear-gradient(135deg, #FFD54F, #FFB300);
+      color: var(--brand-dark);
+      border: none;
+      border-radius: 14px;
+      padding: 12px 20px;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(255, 179, 0, 0.3);
+    }
+    .btn-yellow:hover {
+      background: linear-gradient(135deg, #FFC107, #FFA000);
+      color: #000;
+    }
+
+    /* Form Controls */
+    .form-control, .form-select {
+      border-radius: 14px;
+      padding: 11px 14px;
+      border: 1.5px solid #E2E8F0;
+      font-size: 0.92rem;
+    }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--brand-yellow);
+      box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.18);
+    }
+
+    /* Face Camera Box */
+    .camera-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #0F172A;
+      aspect-ratio: 4 / 3;
+      border: 3px solid var(--brand-yellow);
+    }
+    .camera-wrapper video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+    .face-guide {
+      position: absolute;
+      inset: 14% 22%;
+      border: 2.5px dashed rgba(255, 193, 7, 0.9);
+      border-radius: 50%;
+      pointer-events: none;
+      box-shadow: 0 0 0 999px rgba(15, 23, 42, 0.35);
+    }
+
+    /* Signature Canvas */
+    .sig-box {
+      border: 2px dashed #CBD5E1;
+      border-radius: 16px;
+      background: #FFFDF7;
+      position: relative;
+      touch-action: none;
+    }
+    .sig-canvas {
+      width: 100%;
+      height: 170px;
+      display: block;
+      border-radius: 14px;
+      cursor: crosshair;
+    }
+
+    /* Bottom Navigation Bar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 960px;
+      background: #ffffff;
+      border-top: 1px solid #E2E8F0;
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 8px 12px;
+      box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.07);
+      z-index: 1030;
+    }
+    .nav-tab {
+      border: none;
+      background: none;
+      color: var(--brand-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 500;
+      gap: 3px;
+      padding: 4px 12px;
+      border-radius: 12px;
+      transition: all 0.2s;
+    }
+    .nav-tab i { font-size: 1.2rem; }
+    .nav-tab.active {
+      color: var(--brand-dark);
+      background: var(--brand-yellow-soft);
+      font-weight: 600;
+    }
+    .nav-tab.active i { color: #D97706; }
+
+    /* Auth Screen */
+    .auth-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(180deg, #FFD54F 0%, #FFC107 38%, #F8FAFC 38%, #F8FAFC 100%);
+      padding: 24px 18px 30px;
+    }
+
+    .badge-status {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+    .st-wait-dir { background: #FEF3C7; color: #B45309; }
+    .st-wait-boss { background: #DBEAFE; color: #1D4ED8; }
+    .st-approved { background: #DCFCE7; color: #15803D; }
+    .st-rejected { background: #FEE2E2; color: #B91C1C; }
+
+    .d-none-important { display: none !important; }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ==================== 1. AUTH SCREEN (LOGIN / REGISTER) ==================== -->
+  <div id="authScreen" class="auth-screen">
+    <div class="text-center pt-2 pb-3">
+      <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Seal_of_the_Ministry_of_Culture_of_Thailand.svg/1920px-Seal_of_the_Ministry_of_Culture_of_Thailand.svg.png?utm_source=th.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+           alt="ตราประจำกระทรวงวัฒนธรรม" style="height: 78px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.18));" />
+      <h4 class="fw-bold mt-2 mb-0">Fuel E-Sign สวจ.มหาสารคาม</h4>
+      <p class="small mb-0 opacity-75">ระบบขออนุมัติบิลน้ำมันและลงนามอิเล็กทรอนิกส์</p>
+    </div>
+
+    <div class="app-card mx-auto w-100" style="max-width: 480px;">
+      <!-- Mode Tabs -->
+      <div class="d-flex gap-2 mb-3 p-1 rounded-4" style="background: #F1F5F9;">
+        <button class="btn flex-fill rounded-4 fw-semibold btn-yellow py-2" id="tabLoginBtn" onclick="switchAuthTab('login')">
+          <i class="fas fa-right-to-bracket me-1"></i> เข้าสู่ระบบ
+        </button>
+        <button class="btn flex-fill rounded-4 fw-semibold text-muted py-2" id="tabRegBtn" onclick="switchAuthTab('register')">
+          <i class="fas fa-user-plus me-1"></i> ลงทะเบียน
+        </button>
+      </div>
+
+      <!-- LOGIN PANEL -->
+      <div id="loginPanel">
+        <div class="text-center mb-3">
+          <div class="camera-wrapper mb-2 d-none" id="loginCamWrap">
+            <video id="loginVideo" autoplay muted playsinline></video>
+            <div class="face-guide"></div>
+          </div>
+          <button type="button" class="btn btn-yellow w-100 mb-2" id="btnStartFaceLogin" onclick="startFaceLogin()">
+            <i class="fas fa-face-smile me-2"></i>เข้าสู่ระบบด้วยการสแกนใบหน้า
+          </button>
+          <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill d-none" id="btnStopFaceLogin" onclick="stopAllCameras()">
+            <i class="fas fa-times me-1"></i>ปิดกล้อง
+          </button>
+          <div id="faceLoginStatus" class="small text-muted mt-1"></div>
+        </div>
+
+        <div class="text-center my-2 position-relative">
+          <hr class="my-2" />
+          <span class="bg-white px-2 small text-muted position-relative" style="top: -20px;">หรือเข้าสู่ระบบด้วยรหัสผ่าน</span>
+        </div>
+
+        <form id="loginForm" style="margin-top: -12px;">
+          <div class="mb-2">
+            <label class="form-label small fw-medium mb-1">ชื่อผู้ใช้ (Username)</label>
+            <input type="text" class="form-control" id="loginUsername" placeholder="กรอกชื่อผู้ใช้" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-medium mb-1">รหัสผ่าน (Password)</label>
+            <input type="password" class="form-control" id="loginPassword" placeholder="กรอกรหัสผ่าน" required />
+          </div>
+          <button type="submit" class="btn btn-brand w-100">
+            เข้าสู่ระบบ <i class="fas fa-arrow-right ms-1"></i>
+          </button>
+        </form>
+      </div>
+
+      <!-- REGISTER PANEL -->
+      <div id="registerPanel" class="d-none">
+        <form id="registerForm">
+          <div class="mb-2 text-center">
+            <div class="camera-wrapper mb-2 d-none" id="regCamWrap">
+              <video id="regVideo" autoplay muted playsinline></video>
+              <div class="face-guide"></div>
+            </div>
+            <div class="d-flex gap-2 justify-content-center">
+              <button type="button" class="btn btn-yellow btn-sm rounded-pill px-3" id="btnOpenRegCam" onclick="startRegCamera()">
+                <i class="fas fa-camera me-1"></i>เปิดกล้องสแกนใบหน้า
+              </button>
+              <button type="button" class="btn btn-brand btn-sm rounded-pill px-3 d-none" id="btnCaptureFace" onclick="captureFaceDescriptor()">
+                <i class="fas fa-check-circle me-1"></i>บันทึกใบหน้า
+              </button>
+            </div>
+            <div id="regFaceStatus" class="small text-muted mt-1">แนะนำให้สแกนใบหน้าเพื่อความสะดวกรวดเร็วในการใช้งาน</div>
+          </div>
+
+          <div class="row g-2 mb-2">
+            <div class="col-12">
+              <label class="form-label small fw-medium mb-1">ชื่อ-สกุล <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="regFullName" placeholder="เช่น นายสมชาย ใจดี" required />
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-medium mb-1">ตำแหน่ง <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="regPosition" placeholder="เช่น นักวิชาการวัฒนธรรมปฏิบัติการ" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-medium mb-1">กลุ่มงาน <span class="text-danger">*</span></label>
+              <select class="form-select" id="regWorkgroup" required>
+                <option value="" disabled selected>เลือกกลุ่มงาน</option>
+                <option value="ฝ่ายบริหารทั่วไป">ฝ่ายบริหารทั่วไป</option>
+                <option value="กลุ่มยุทธศาสตร์และเฝ้าระวังทางวัฒนธรรม">กลุ่มยุทธศาสตร์และเฝ้าระวังฯ</option>
+                <option value="กลุ่มส่งเสริมศาสนา ศิลปะและวัฒนธรรม">กลุ่มส่งเสริมศาสนา ศิลปะฯ</option>
+                <option value="กลุ่มกิจการพิเศษ">กลุ่มกิจการพิเศษ</option>
+                <option value="กลุ่มพิธีการศพที่ได้รับพระราชทาน">กลุ่มพิธีการศพที่ได้รับพระราชทาน</option>
+                <option value="ผู้บริหารสำนักงาน">ผู้บริหารสำนักงาน</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-medium mb-1">สถานะสิทธิ์ <span class="text-danger">*</span></label>
+              <select class="form-select" id="regRole" required>
+                <option value="เจ้าหน้าที่">เจ้าหน้าที่</option>
+                <option value="ผอ.กลุ่ม">ผอ.กลุ่ม</option>
+                <option value="ผู้บังคับบัญชา">ผู้บังคับบัญชา</option>
+              </select>
+            </div>
+            <div class="col-6">
+              <label class="form-label small fw-medium mb-1">ชื่อผู้ใช้ <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="regUsername" placeholder="ภาษาอังกฤษ/ตัวเลข" required />
+            </div>
+            <div class="col-6">
+              <label class="form-label small fw-medium mb-1">รหัสผ่าน <span class="text-danger">*</span></label>
+              <input type="password" class="form-control" id="regPassword" placeholder="ตั้งรหัสผ่าน" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-brand w-100 mt-2">
+            <i class="fas fa-user-check me-1"></i>ยืนยันการลงทะเบียน
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="text-center small text-muted mt-3">
+      สำนักงานวัฒนธรรมจังหวัดมหาสารคาม • พัฒนาโดย อุทยาน ไพรวัลย์
+    </div>
+  </div>
+
+  <!-- ==================== 2. MAIN APPLICATION SCREEN ==================== -->
+  <div id="mainApp" class="d-none">
+
+    <!-- Top Yellow Hero Header -->
+    <header class="hero-header">
+      <div class="d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-2">
+          <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Seal_of_the_Ministry_of_Culture_of_Thailand.svg/1920px-Seal_of_the_Ministry_of_Culture_of_Thailand.svg.png?utm_source=th.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
+               alt="Logo" class="logo-badge" />
+          <div>
+            <div class="fw-bold fs-6 lh-sm">สวัสดี, <span id="hdrUserName">-</span> 👋</div>
+            <div class="small opacity-75" id="hdrUserRole">-</div>
+          </div>
+        </div>
+        <div class="avatar-pill" onclick="switchView('profile')" title="โปรไฟล์ผู้ใช้">
+          <i class="fas fa-user"></i>
+        </div>
+      </div>
+
+      <!-- Location / Department Pill -->
+      <div class="location-bar">
+        <div class="d-flex align-items-center gap-2 text-truncate">
+          <i class="fas fa-building text-warning"></i>
+          <span class="text-truncate fw-medium" id="hdrWorkgroup">สำนักงานวัฒนธรรมจังหวัดมหาสารคาม</span>
+        </div>
+        <button class="btn btn-sm btn-light rounded-pill px-2 py-0 text-muted" onclick="refreshAllData()" title="รีเฟรชข้อมูล">
+          <i class="fas fa-rotate-right"></i>
+        </button>
+      </div>
+
+      <!-- Quick Category Shortcuts -->
+      <div class="quick-grid">
+        <div class="quick-item active" id="qa-home" onclick="switchView('home')">
+          <div class="quick-icon" style="background: #FEF3C7; color: #D97706;"><i class="fas fa-house"></i></div>
+          <div class="quick-label">ภาพรวม</div>
+        </div>
+        <div class="quick-item" id="qa-create" onclick="switchView('create')">
+          <div class="quick-icon" style="background: #DCFCE7; color: #16A34A;"><i class="fas fa-gas-pump"></i></div>
+          <div class="quick-label">ขอบิลน้ำมัน</div>
+        </div>
+        <div class="quick-item" id="qa-sign" onclick="switchView('sign')">
+          <div class="quick-icon" style="background: #DBEAFE; color: #2563EB;"><i class="fas fa-file-signature"></i></div>
+          <div class="quick-label">รอลงนาม <span id="badgePendingCount" class="badge bg-danger rounded-pill">0</span></div>
+        </div>
+        <div class="quick-item" id="qa-history" onclick="switchView('history')">
+          <div class="quick-icon" style="background: #FCE7F3; color: #DB2777;"><i class="fas fa-clock-rotate-left"></i></div>
+          <div class="quick-label">เอกสารทั้งหมด</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Content -->
+    <main class="p-3">
+
+      <!-- VIEW 1: HOME / DASHBOARD -->
+      <section id="view-home">
+        <div class="summary-banner">
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <div class="small fw-medium opacity-75">ยอดขออนุมัติบิลน้ำมันสะสม</div>
+              <h2 class="fw-bold mb-1" id="statTotalMoney">0.00 ฿</h2>
+              <div class="small">
+                <span class="badge bg-dark text-warning rounded-pill me-1" id="statTotalCount">0 รายการ</span>
+                <span class="badge bg-white text-dark rounded-pill" id="statApprovedCount">อนุมัติแล้ว 0</span>
+              </div>
+            </div>
+            <button class="btn btn-brand btn-sm rounded-pill px-3" onclick="switchView('create')">
+              <i class="fas fa-plus me-1"></i>สร้างคำขอ
+            </button>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h6 class="fw-bold mb-0"><i class="fas fa-route text-warning me-2"></i>ติดตามสถานะคำขอล่าสุด</h6>
+          <a href="javascript:void(0)" class="small text-decoration-none fw-semibold text-warning" onclick="switchView('history')">ดูทั้งหมด →</a>
+        </div>
+        <div id="homeRecentList"></div>
+      </section>
+
+      <!-- VIEW 2: CREATE FUEL REQUEST + E-SIGN -->
+      <section id="view-create" class="d-none">
+        <div class="app-card">
+          <h5 class="fw-bold mb-1"><i class="fas fa-gas-pump text-warning me-2"></i>แบบฟอร์มขออนุมัติบิลน้ำมัน</h5>
+          <p class="small text-muted mb-3">กรอกรายละเอียดให้ครบถ้วนและลงลายมือชื่ออิเล็กทรอนิกส์ด้านล่าง</p>
+
+          <form id="fuelRequestForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label small fw-medium mb-1">วันที่ขอบิล <span class="text-danger">*</span></label>
+                <input type="date" class="form-control" id="reqDate" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-medium mb-1">เสนอต่อ (ผอ.กลุ่ม/หัวหน้าฝ่าย) <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="reqHeadName" list="directorList" placeholder="ระบุชื่อ ผอ.กลุ่ม/หัวหน้าฝ่าย" required />
+                <datalist id="directorList"></datalist>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label small fw-medium mb-1">ประเภทรถ <span class="text-danger">*</span></label>
+                <select class="form-select" id="reqCarType" required>
+                  <option value="" disabled selected>เลือกประเภทรถ</option>
+                  <option value="รถตู้">รถตู้</option>
+                  <option value="รถกระบะ">รถกระบะ</option>
+                  <option value="รถหกล้อ">รถหกล้อ</option>
+                  <option value="รถตู้และกระบะ">รถตู้และกระบะ</option>
+                  <option value="รถตู้และรถหกล้อ">รถตู้และรถหกล้อ</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-medium mb-1">ทะเบียนรถ <span class="text-danger">*</span></label>
+                <select class="form-select" id="reqCarId" required>
+                  <option value="" disabled selected>กำลังโหลดทะเบียนรถ...</option>
+                </select>
+              </div>
+
+              <div class="col-md-4 col-6">
+                <label class="form-label small fw-medium mb-1">จำนวนเงิน (บาท) <span class="text-danger">*</span></label>
+                <input type="number" step="0.01" class="form-control" id="reqMoney" placeholder="0.00" required />
+              </div>
+              <div class="col-md-4 col-6">
+                <label class="form-label small fw-medium mb-1">เลขไมล์ล่าสุด <span class="text-danger">*</span></label>
+                <input type="number" class="form-control" id="reqMile" placeholder="เช่น 125400" required />
+              </div>
+              <div class="col-md-4 col-12">
+                <label class="form-label small fw-medium mb-1">ระยะทางที่ใช้ (กม.) <span class="text-danger">*</span></label>
+                <input type="number" step="0.1" class="form-control" id="reqDistance" placeholder="เช่น 85.5" required />
+              </div>
+
+              <div class="col-12">
+                <label class="form-label small fw-medium mb-1">รายละเอียดงาน / วัตถุประสงค์ <span class="text-danger">*</span></label>
+                <textarea class="form-control" id="reqWorkDetail" rows="3" placeholder="ระบุภารกิจ สถานที่ปฏิบัติงาน..." required></textarea>
+              </div>
+
+              <!-- Signature Pad for Requester -->
+              <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <label class="form-label small fw-semibold mb-0">
+                    <i class="fas fa-pen-nib text-warning me-1"></i>ลงลายมือชื่อผู้ขอเบิก <span class="text-danger">*</span>
+                  </label>
+                  <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-0 px-2" onclick="clearPad('reqSigPad')">
+                    <i class="fas fa-eraser me-1"></i>ล้างลายเซ็น
+                  </button>
+                </div>
+                <div class="sig-box">
+                  <canvas id="reqSigPad" class="sig-canvas"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-yellow w-100 mt-4 py-3">
+              <i class="fas fa-paper-plane me-2"></i>บันทึกคำขอและสร้างแบบฟอร์ม PDF
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- VIEW 3: PENDING SIGNATURES (FOR ผอ.กลุ่ม & ผู้บังคับบัญชา) -->
+      <section id="view-sign" class="d-none">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h6 class="fw-bold mb-0"><i class="fas fa-file-signature text-primary me-2"></i>รายการรอลงนามอิเล็กทรอนิกส์</h6>
+          <span class="badge bg-warning text-dark rounded-pill" id="signRoleHint">-</span>
+        </div>
+        <div id="pendingSignList"></div>
+      </section>
+
+      <!-- VIEW 4: ALL HISTORY & ARCHIVED FORMS -->
+      <section id="view-history" class="d-none">
+        <div class="app-card p-3 mb-3">
+          <div class="row g-2">
+            <div class="col-md-7">
+              <input type="text" class="form-control" id="searchInput" placeholder="ค้นหาชื่อ, ทะเบียนรถ, เลขที่คำขอ..." oninput="renderHistoryList()" />
+            </div>
+            <div class="col-md-5">
+              <select class="form-select" id="statusFilter" onchange="renderHistoryList()">
+                <option value="ALL">สถานะทั้งหมด</option>
+                <option value="รอ ผอ.กลุ่มลงนาม">รอ ผอ.กลุ่มลงนาม</option>
+                <option value="รอผู้บังคับบัญชาอนุมัติ">รอผู้บังคับบัญชาอนุมัติ</option>
+                <option value="อนุมัติแล้ว">อนุมัติแล้ว</option>
+                <option value="ส่งกลับแก้ไข">ส่งกลับแก้ไข</option>
+                <option value="ไม่อนุมัติ">ไม่อนุมัติ</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div id="allHistoryList"></div>
+      </section>
+
+      <!-- VIEW 5: PROFILE -->
+      <section id="view-profile" class="d-none">
+        <div class="app-card text-center">
+          <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle"
+               style="width: 78px; height: 78px; background: var(--brand-yellow-soft); color: #D97706; font-size: 2rem;">
+            <i class="fas fa-user-tie"></i>
+          </div>
+          <h5 class="fw-bold mb-0" id="profName">-</h5>
+          <div class="text-muted small mb-2" id="profPosition">-</div>
+          <span class="badge bg-warning text-dark rounded-pill px-3 py-2 mb-3" id="profRole">-</span>
+
+          <div class="text-start bg-light rounded-4 p-3 small mb-3">
+            <div class="d-flex justify-content-between py-1 border-bottom">
+              <span class="text-muted">กลุ่มงาน</span>
+              <span class="fw-medium" id="profWorkgroup">-</span>
+            </div>
+            <div class="d-flex justify-content-between py-1 border-bottom">
+              <span class="text-muted">ชื่อผู้ใช้</span>
+              <span class="fw-medium" id="profUsername">-</span>
+            </div>
+            <div class="d-flex justify-content-between py-1">
+              <span class="text-muted">หน่วยงาน</span>
+              <span class="fw-medium">สวจ.มหาสารคาม</span>
+            </div>
+          </div>
+
+          <button class="btn btn-outline-danger w-100 rounded-4 py-2 fw-medium" onclick="logout()">
+            <i class="fas fa-right-from-bracket me-2"></i>ออกจากระบบ
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+      <button class="nav-tab active" id="nav-home" onclick="switchView('home')">
+        <i class="fas fa-house"></i><span>หน้าหลัก</span>
+      </button>
+      <button class="nav-tab" id="nav-create" onclick="switchView('create')">
+        <i class="fas fa-circle-plus"></i><span>ขอบิล</span>
+      </button>
+      <button class="nav-tab" id="nav-sign" onclick="switchView('sign')">
+        <i class="fas fa-signature"></i><span>ลงนาม</span>
+      </button>
+      <button class="nav-tab" id="nav-history" onclick="switchView('history')">
+        <i class="fas fa-folder-open"></i><span>แบบฟอร์ม</span>
+      </button>
+      <button class="nav-tab" id="nav-profile" onclick="switchView('profile')">
+        <i class="fas fa-user"></i><span>โปรไฟล์</span>
+      </button>
+    </nav>
+  </div>
+</div>
+
+<!-- MODAL: E-SIGNATURE APPROVAL -->
+<div class="modal fade" id="signModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 border-0">
+      <div class="modal-header border-0 pb-0">
+        <h5 class="modal-title fw-bold"><i class="fas fa-file-signature text-warning me-2"></i>ลงนามอิเล็กทรอนิกส์</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div id="signModalSummary" class="bg-light rounded-4 p-3 small mb-3"></div>
+        <input type="hidden" id="signTargetReqId" />
+
+        <div class="mb-3">
+          <label class="form-label small fw-semibold mb-1">ผลการพิจารณา</label>
+          <div class="d-flex gap-2">
+            <input type="radio" class="btn-check" name="signDecision" id="decApprove" value="approve" checked />
+            <label class="btn btn-outline-success flex-fill rounded-3" for="decApprove"><i class="fas fa-check me-1"></i>อนุมัติ / เห็นชอบ</label>
+
+            <input type="radio" class="btn-check" name="signDecision" id="decReject" value="reject" />
+            <label class="btn btn-outline-danger flex-fill rounded-3" for="decReject"><i class="fas fa-times me-1"></i>ส่งกลับ / ไม่อนุมัติ</label>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label small fw-semibold mb-1">ความเห็น / คำสั่งเพิ่มเติม</label>
+          <input type="text" class="form-control" id="signComment" placeholder="เช่น เห็นควรอนุมัติ / อนุมัติตามเสนอ" />
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <label class="form-label small fw-semibold mb-0">ลงลายมือชื่อที่นี่ <span class="text-danger">*</span></label>
+          <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-0 px-2" onclick="clearPad('modalSigPad')">
+            <i class="fas fa-eraser me-1"></i>ล้าง
+          </button>
+        </div>
+        <div class="sig-box">
+          <canvas id="modalSigPad" class="sig-canvas"></canvas>
+        </div>
+      </div>
+      <div class="modal-footer border-0 pt-0">
+        <button type="button" class="btn btn-light rounded-3" data-bs-dismiss="modal">ยกเลิก</button>
+        <button type="button" class="btn btn-yellow rounded-3 px-4" onclick="confirmSignRequest()">
+          <i class="fas fa-check-double me-1"></i>ยืนยันการลงนาม
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts: Bootstrap, SweetAlert2, Face-api.js -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+
+<script>
+  // ================= CONFIG =================
+  const GAS_URL = 'YOUR_GAS_WEBAPP_URL_HERE'; // <-- นำ URL ที่ได้จาก Deploy Google Apps Script มาใส่ที่นี่
+  const FACE_MODEL_URL = 'https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@0.22.2/weights';
+
+  // ================= STATE =================
+  let currentUser = null;
+  let allRequests = [];
+  let capturedFaceDescriptor = null;
+  let faceModelsLoaded = false;
+  let activeStream = null;
+  let faceScanInterval = null;
+  let signModalInstance = null;
+
+  // Signature Pads state
+  const sigPads = {};
+
+  document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('reqDate').value = new Date().toISOString().split('T')[0];
+    signModalInstance = new bootstrap.Modal(document.getElementById('signModal'));
+
+    initSignaturePad('reqSigPad');
+    initSignaturePad('modalSigPad');
+
+    // Check saved session
+    const saved = localStorage.getItem('fuel_esign_user');
+    if (saved) {
+      currentUser = JSON.parse(saved);
+      enterMainApp();
+    }
+
+    // Bind forms
+    document.getElementById('loginForm').addEventListener('submit', handlePasswordLogin);
+    document.getElementById('registerForm').addEventListener('submit', handleRegister);
+    document.getElementById('fuelRequestForm').addEventListener('submit', handleSubmitFuelRequest);
+
+    // Resize signature canvas when modal opens
+    document.getElementById('signModal').addEventListener('shown.bs.modal', () => {
+      resizeCanvas('modalSigPad');
+    });
+  });
+
+  // ================= API HELPER =================
+  async function callGasApi(action, data = {}) {
+    if (GAS_URL.includes('https://script.google.com/macros/s/AKfycbyFig7OqVOe9kL1RYQXnnhzAv6cblxhKoqnbtbCQVLeQ4jyYIrJdyUXTMwuQ-pFwd7z/exec')) {
+      Swal.fire('ยังไม่ได้ตั้งค่า GAS_URL', 'กรุณานำ URL จากการ Deploy Google Apps Script มาใส่ในตัวแปร GAS_URL', 'warning');
+      throw new Error('GAS_URL not configured');
+    }
+    const res = await fetch(GAS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action, data })
+    });
+    return await res.json();
+  }
+
+  // ================= AUTH UI & FACE API =================
+  function switchAuthTab(tab) {
+    stopAllCameras();
+    const isLogin = tab === 'login';
+    document.getElementById('loginPanel').classList.toggle('d-none', !isLogin);
+    document.getElementById('registerPanel').classList.toggle('d-none', isLogin);
+    document.getElementById('tabLoginBtn').className = isLogin ? 'btn flex-fill rounded-4 fw-semibold btn-yellow py-2' : 'btn flex-fill rounded-4 fw-semibold text-muted py-2';
+    document.getElementById('tabRegBtn').className = !isLogin ? 'btn flex-fill rounded-4 fw-semibold btn-yellow py-2' : 'btn flex-fill rounded-4 fw-semibold text-muted py-2';
+  }
+
+  async function loadFaceModels() {
+    if (faceModelsLoaded) return true;
+    Swal.fire({ title: 'กำลังโหลดโมเดลสแกนใบหน้า...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+    try {
+      await Promise.all([
+        faceapi.nets.tinyFaceDetector.loadFromUri(FACE_MODEL_URL),
+        faceapi.nets.faceLandmark68Net.loadFromUri(FACE_MODEL_URL),
+        faceapi.nets.faceRecognitionNet.loadFromUri(FACE_MODEL_URL)
+      ]);
+      faceModelsLoaded = true;
+      Swal.close();
+      return true;
+    } catch (e) {
+      Swal.fire('โหลดโมเดลไม่สำเร็จ', 'สามารถใช้ชื่อผู้ใช้และรหัสผ่านแทนได้', 'error');
+      return false;
+    }
+  }
+
+  function stopAllCameras() {
+    if (faceScanInterval) { clearInterval(faceScanInterval); faceScanInterval = null; }
+    if (activeStream) {
+      activeStream.getTracks().forEach(t => t.stop());
+      activeStream = null;
+    }
+    document.getElementById('loginCamWrap').classList.add('d-none');
+    document.getElementById('btnStopFaceLogin').classList.add('d-none');
+    document.getElementById('regCamWrap').classList.add('d-none');
+    document.getElementById('btnCaptureFace').classList.add('d-none');
+  }
+
+  async function startRegCamera() {
+    const ok = await loadFaceModels();
+    if (!ok) return;
+    stopAllCameras();
+    try {
+      activeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
+      const video = document.getElementById('regVideo');
+      video.srcObject = activeStream;
+      document.getElementById('regCamWrap').classList.remove('d-none');
+      document.getElementById('btnCaptureFace').classList.remove('d-none');
+      document.getElementById('regFaceStatus').innerHTML = '<span class="text-primary">วางใบหน้าให้อยู่ในกรอบ แล้วกด "บันทึกใบหน้า"</span>';
+    } catch (err) {
+      Swal.fire('ไม่สามารถเปิดกล้องได้', 'กรุณาอนุญาตการใช้งานกล้องในเบราว์เซอร์', 'warning');
+    }
+  }
+
+  async function captureFaceDescriptor() {
+    const video = document.getElementById('regVideo');
+    const statusEl = document.getElementById('regFaceStatus');
+    statusEl.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>กำลังวิเคราะห์ใบหน้า...';
+    const detection = await faceapi.detectSingleFace(video, new faceapi.TinyFaceDetectorOptions()).withFaceLandmarks().withFaceDescriptor();
+    if (!detection) {
+      statusEl.innerHTML = '<span class="text-danger">ไม่พบใบหน้าชัดเจน กรุณามองตรงและเพิ่มแสงสว่าง</span>';
+      return;
+    }
+    capturedFaceDescriptor = Array.from(detection.descriptor);
+    stopAllCameras();
+    statusEl.innerHTML = '<span class="text-success fw-semibold"><i class="fas fa-check-circle me-1"></i>บันทึกข้อมูลใบหน้าเรียบร้อยแล้ว!</span>';
+  }
+
+  async function startFaceLogin() {
+    const ok = await loadFaceModels();
+    if (!ok) return;
+    stopAllCameras();
+
+    Swal.fire({ title: 'กำลังดึงข้อมูลใบหน้า...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+    const res = await callGasApi('getFaceProfiles');
+    Swal.close();
+
+    if (res.status !== 'success' || !res.profiles.length) {
+      Swal.fire('ยังไม่มีข้อมูลใบหน้าในระบบ', 'กรุณาลงทะเบียนใบหน้าก่อน หรือเข้าสู่ระบบด้วยรหัสผ่าน', 'info');
+      return;
+    }
+
+    const labeledDescriptors = res.profiles.map(p =>
+      new faceapi.LabeledFaceDescriptors(p.userId, [new Float32Array(p.descriptor)])
+    );
+    const faceMatcher = new faceapi.FaceMatcher(labeledDescriptors, 0.52);
+
+    try {
+      activeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
+      const video = document.getElementById('loginVideo');
+      video.srcObject = activeStream;
+      document.getElementById('loginCamWrap').classList.remove('d-none');
+      document.getElementById('btnStopFaceLogin').classList.remove('d-none');
+      document.getElementById('faceLoginStatus').innerHTML = '<span class="text-primary"><i class="fas fa-spinner fa-spin me-1"></i>กำลังสแกนใบหน้า...</span>';
+
+      faceScanInterval = setInterval(async () => {
+        const det = await faceapi.detectSingleFace(video, new faceapi.TinyFaceDetectorOptions()).withFaceLandmarks().withFaceDescriptor();
+        if (det) {
+          const match = faceMatcher.findBestMatch(det.descriptor);
+          if (match.label !== 'unknown') {
+            const matchedUser = res.profiles.find(p => p.userId === match.label);
+            if (matchedUser) {
+              stopAllCameras();
+              currentUser = {
+                userId: matchedUser.userId,
+                username: matchedUser.username,
+                fullName: matchedUser.fullName,
+                position: matchedUser.position,
+                workgroup: matchedUser.workgroup,
+                role: matchedUser.role
+              };
+              localStorage.setItem('fuel_esign_user', JSON.stringify(currentUser));
+              Swal.fire({ icon: 'success', title: `ยินดีต้อนรับ ${currentUser.fullName}`, timer: 1400, showConfirmButton: false });
+              enterMainApp();
+            }
+          }
+        }
+      }, 900);
+    } catch (err) {
+      Swal.fire('ไม่สามารถเปิดกล้องได้', 'กรุณาใช้ชื่อผู้ใช้และรหัสผ่านแทน', 'warning');
+    }
+  }
+
+  async function handleRegister(e) {
+    e.preventDefault();
+    const payload = {
+      fullName: document.getElementById('regFullName').value,
+      position: document.getElementById('regPosition').value,
+      workgroup: document.getElementById('regWorkgroup').value,
+      role: document.getElementById('regRole').value,
+      username: document.getElementById('regUsername').value,
+      password: document.getElementById('regPassword').value,
+      faceDescriptor: capturedFaceDescriptor
+    };
+
+    Swal.fire({ title: 'กำลังบันทึกการลงทะเบียน...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+    try {
+      const res = await callGasApi('registerUser', payload);
+      if (res.status === 'success') {
+        currentUser = res.user;
+        localStorage.setItem('fuel_esign_user', JSON.stringify(currentUser));
+        capturedFaceDescriptor = null;
+        document.getElementById('registerForm').reset();
+        Swal.fire({ icon: 'success', title: 'ลงทะเบียนสำเร็จ!', text: 'เข้าสู่ระบบเรียบร้อยแล้ว', timer: 1500, showConfirmButton: false });
+        enterMainApp();
+      } else {
+        Swal.fire('ไม่สำเร็จ', res.message, 'error');
+      }
+    } catch (err) {
+      Swal.fire('เกิดข้อผิดพลาด', err.message, 'error');
+    }
+  }
+
+  async function handlePasswordLogin(e) {
+    e.preventDefault();
+    const payload = {
+      username: document.getElementById('loginUsername').value,
+      password: document.getElementById('loginPassword').value
+    };
+    Swal.fire({ title: 'กำลังตรวจสอบข้อมูล...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+    try {
+      const res = await callGasApi('loginPassword', payload);
+      if (res.status === 'success') {
+        currentUser = res.user;
+        localStorage.setItem('fuel_esign_user', JSON.stringify(currentUser));
+        Swal.close();
+        enterMainApp();
+      } else {
+        Swal.fire('เข้าสู่ระบบไม่สำเร็จ', res.message, 'error');
+      }
+    } catch (err) {
+      Swal.fire('เกิดข้อผิดพลาด', err.message, 'error');
+    }
+  }
+
+  function logout() {
+    Swal.fire({
+      title: 'ออกจากระบบ?',
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonText: 'ออกจากระบบ',
+      cancelButtonText: 'ยกเลิก',
+      confirmButtonColor: '#EF4444'
+    }).then(r => {
+      if (r.isConfirmed) {
+        localStorage.removeItem('fuel_esign_user');
+        currentUser = null;
+        document.getElementById('mainApp').classList.add('d-none');
+        document.getElementById('authScreen').classList.remove('d-none');
+      }
+    });
+  }
+
+  // ================= MAIN APP NAVIGATION =================
+  function enterMainApp() {
+    stopAllCameras();
+    document.getElementById('authScreen').classList.add('d-none');
+    document.getElementById('mainApp').classList.remove('d-none');
+
+    document.getElementById('hdrUserName').textContent = currentUser.fullName;
+    document.getElementById('hdrUserRole').textContent = `${currentUser.role} • ${currentUser.position}`;
+    document.getElementById('hdrWorkgroup').textContent = currentUser.workgroup;
+    document.getElementById('signRoleHint').textContent = `สิทธิ์ปัจจุบัน: ${currentUser.role}`;
+
+    document.getElementById('profName').textContent = currentUser.fullName;
+    document.getElementById('profPosition').textContent = currentUser.position;
+    document.getElementById('profRole').textContent = currentUser.role;
+    document.getElementById('profWorkgroup').textContent = currentUser.workgroup;
+    document.getElementById('profUsername').textContent = currentUser.username;
+
+    switchView('home');
+    refreshAllData();
+  }
+
+  function switchView(viewName) {
+    ['home', 'create', 'sign', 'history', 'profile'].forEach(v => {
+      document.getElementById(`view-${v}`).classList.toggle('d-none', v !== viewName);
+      const nav = document.getElementById(`nav-${v}`);
+      if (nav) nav.classList.toggle('active', v === viewName);
+      const qa = document.getElementById(`qa-${v}`);
+      if (qa) qa.classList.toggle('active', v === viewName);
+    });
+    if (viewName === 'create') {
+      setTimeout(() => resizeCanvas('reqSigPad'), 80);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  async function refreshAllData() {
+    try {
+      const [initRes, reqRes] = await Promise.all([
+        callGasApi('getInitData'),
+        callGasApi('getRequests')
+      ]);
+
+      if (initRes.status === 'success') {
+        const carSelect = document.getElementById('reqCarId');
+        carSelect.innerHTML = '<option value="" disabled selected>เลือกทะเบียนรถ</option>';
+        initRes.cars.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c.carId;
+          opt.textContent = c.carType ? `${c.carId} (${c.carType})` : c.carId;
+          carSelect.appendChild(opt);
+        });
+
+        const dl = document.getElementById('directorList');
+        dl.innerHTML = '';
+        initRes.directors.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = `${d.name} (${d.position})`;
+          dl.appendChild(opt);
+        });
+      }
+
+      if (reqRes.status === 'success') {
+        allRequests = reqRes.requests || [];
+        updateDashboard();
+        renderPendingSignList();
+        renderHistoryList();
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  // ================= RENDERING CARDS & TIMELINE =================
+  function getStatusClass(st) {
+    if (st === 'อนุมัติแล้ว') return 'st-approved';
+    if (st === 'รอผู้บังคับบัญชาอนุมัติ') return 'st-wait-boss';
+    if (st === 'ส่งกลับแก้ไข' || st === 'ไม่อนุมัติ') return 'st-rejected';
+    return 'st-wait-dir';
+  }
+
+  function buildTimelineHtml(r) {
+    const s1 = 'done';
+    const s2 = r.directorSignTime ? (r.status === 'ส่งกลับแก้ไข' ? 'rejected' : 'done') : '';
+    const s3 = r.bossSignTime ? (r.status === 'ไม่อนุมัติ' ? 'rejected' : 'done') : '';
+    const s4 = r.status === 'อนุมัติแล้ว' ? 'done' : '';
+
+    return `
+      <div class="step-timeline">
+        <div class="step-node ${s1}">
+          <span class="step-dot"><i class="fas fa-check"></i></span>
+          <span class="step-text">ยื่นคำขอ</span>
+        </div>
+        <div class="step-node ${s2}">
+          <span class="step-dot">${s2 === 'done' ? '<i class="fas fa-check"></i>' : '2'}</span>
+          <span class="step-text">ผอ.กลุ่ม</span>
+        </div>
+        <div class="step-node ${s3}">
+          <span class="step-dot">${s3 === 'done' ? '<i class="fas fa-check"></i>' : '3'}</span>
+          <span class="step-text">ผู้บังคับบัญชา</span>
+        </div>
+        <div class="step-node ${s4}">
+          <span class="step-dot">${s4 === 'done' ? '<i class="fas fa-flag-checkered"></i>' : '4'}</span>
+          <span class="step-text">เสร็จสิ้น</span>
+        </div>
+      </div>`;
+  }
+
+  function buildRequestCard(r, showSignBtn = false) {
+    const moneyStr = Number(r.money || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 });
+    return `
+      <div class="app-card p-3">
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <div>
+            <div class="fw-bold text-dark">${r.requestId} • <span class="text-warning">${moneyStr} ฿</span></div>
+            <div class="small text-muted"><i class="fas fa-user me-1"></i>${r.name} (${r.workgroup})</div>
+            <div class="small text-muted"><i class="fas fa-car me-1"></i>${r.carType} ทะเบียน ${r.carId} • ระยะทาง ${r.distanceKm} กม.</div>
+          </div>
+          <span class="badge-status ${getStatusClass(r.status)}">${r.status}</span>
+        </div>
+
+        <div class="small mt-2 bg-light rounded-3 p-2">
+          <strong>ภารกิจ:</strong> ${r.workDetail} <br/>
+          <span class="text-muted">วันที่ขอบิล: ${r.date} | เลขไมล์: ${Number(r.mile || 0).toLocaleString('th-TH')}</span>
+        </div>
+
+        ${buildTimelineHtml(r)}
+
+        <div class="d-flex gap-2 mt-2">
+          ${r.pdfUrl ? `<a href="${r.pdfUrl}" target="_blank" class="btn btn-sm btn-outline-dark rounded-pill flex-fill"><i class="fas fa-file-pdf text-danger me-1"></i>เปิดแบบฟอร์ม PDF</a>` : ''}
+          ${showSignBtn ? `<button class="btn btn-sm btn-yellow rounded-pill flex-fill" onclick="openSignModal('${r.requestId}')"><i class="fas fa-pen-nib me-1"></i>ลงนามอนุมัติ</button>` : ''}
+        </div>
+      </div>`;
+  }
+
+  function updateDashboard() {
+    const totalMoney = allRequests.reduce((sum, r) => sum + Number(r.money || 0), 0);
+    const approved = allRequests.filter(r => r.status === 'อนุมัติแล้ว').length;
+
+    document.getElementById('statTotalMoney').textContent = `${totalMoney.toLocaleString('th-TH', { minimumFractionDigits: 2 })} ฿`;
+    document.getElementById('statTotalCount').textContent = `${allRequests.length} รายการ`;
+    document.getElementById('statApprovedCount').textContent = `อนุมัติแล้ว ${approved}`;
+
+    const recent = allRequests.slice(0, 5);
+    document.getElementById('homeRecentList').innerHTML = recent.length
+      ? recent.map(r => buildRequestCard(r, false)).join('')
+      : '<div class="app-card text-center text-muted py-4">ยังไม่มีรายการขออนุมัติบิลน้ำมัน</div>';
+  }
+
+  function renderPendingSignList() {
+    let pending = [];
+    if (currentUser.role === 'ผอ.กลุ่ม') {
+      pending = allRequests.filter(r => r.status === 'รอ ผอ.กลุ่มลงนาม');
+    } else if (currentUser.role === 'ผู้บังคับบัญชา') {
+      pending = allRequests.filter(r => r.status === 'รอผู้บังคับบัญชาอนุมัติ');
+    }
+
+    document.getElementById('badgePendingCount').textContent = pending.length;
+    const container = document.getElementById('pendingSignList');
+
+    if (currentUser.role === 'เจ้าหน้าที่') {
+      container.innerHTML = '<div class="app-card text-center text-muted py-4"><i class="fas fa-lock fa-2x mb-2 text-warning"></i><br/>เมนูนี้สำหรับ ผอ.กลุ่ม และ ผู้บังคับบัญชา ใช้ลงนามอนุมัติ</div>';
+      return;
+    }
+
+    container.innerHTML = pending.length
+      ? pending.map(r => buildRequestCard(r, true)).join('')
+      : '<div class="app-card text-center text-muted py-4"><i class="fas fa-circle-check fa-2x mb-2 text-success"></i><br/>ไม่มีรายการค้างรอลงนามในขณะนี้</div>';
+  }
+
+  function renderHistoryList() {
+    const q = (document.getElementById('searchInput').value || '').toLowerCase();
+    const st = document.getElementById('statusFilter').value;
+
+    const filtered = allRequests.filter(r => {
+      const matchSt = st === 'ALL' || r.status === st;
+      const matchQ = !q || [r.requestId, r.name, r.carId, r.workDetail, r.workgroup].join(' ').toLowerCase().includes(q);
+      return matchSt && matchQ;
+    });
+
+    document.getElementById('allHistoryList').innerHTML = filtered.length
+      ? filtered.map(r => buildRequestCard(r, false)).join('')
+      : '<div class="app-card text-center text-muted py-4">ไม่พบเอกสารที่ค้นหา</div>';
+  }
+
+  // ================= SUBMIT & SIGN ACTIONS =================
+  async function handleSubmitFuelRequest(e) {
+    e.preventDefault();
+    if (!sigPads['reqSigPad'] || !sigPads['reqSigPad'].hasDrawn) {
+      Swal.fire('กรุณาลงลายมือชื่อ', 'โปรดเซ็นลายมือชื่อผู้ขอเบิกก่อนบันทึก', 'warning');
+      return;
+    }
+
+    const payload = {
+      requesterId: currentUser.userId,
+      name: currentUser.fullName,
+      position: currentUser.position,
+      workgroup: currentUser.workgroup,
+      date: document.getElementById('reqDate').value,
+      headName: document.getElementById('reqHeadName').value,
+      carType: document.getElementById('reqCarType').value,
+      carId: document.getElementById('reqCarId').value,
+      money: document.getElementById('reqMoney').value,
+      mile: document.getElementById('reqMile').value,
+      distanceKm: document.getElementById('reqDistance').value,
+      workDetail: document.getElementById('reqWorkDetail').value,
+      signatureBase64: document.getElementById('reqSigPad').toDataURL('image/png')
+    };
+
+    Swal.fire({ title: 'กำลังบันทึกและสร้างเอกสาร PDF...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+    try {
+      const res = await callGasApi('submitRequest', payload);
+      if (res.status === 'success') {
+        document.getElementById('fuelRequestForm').reset();
+        document.getElementById('reqDate').value = new Date().toISOString().split('T')[0];
+        clearPad('reqSigPad');
+        await refreshAllData();
+
+        Swal.fire({
+          icon: 'success',
+          title: 'บันทึกสำเร็จ!',
+          text: `เลขที่คำขอ: ${res.requestId}`,
+          showCancelButton: true,
+          confirmButtonText: '<i class="fas fa-file-pdf"></i> เปิดดูแบบฟอร์ม PDF',
+          cancelButtonText: 'ปิด',
+          confirmButtonColor: '#FFB300'
+        }).then(r => {
+          if (r.isConfirmed && res.pdfUrl) window.open(res.pdfUrl, '_blank');
+          switchView('home');
+        });
+      } else {
+        Swal.fire('เกิดข้อผิดพลาด', res.message, 'error');
+      }
+    } catch (err) {
+      Swal.fire('เกิดข้อผิดพลาด', err.message, 'error');
+    }
+  }
+
+  function openSignModal(reqId) {
+    const r = allRequests.find(x => x.requestId === reqId);
+    if (!r) return;
+    document.getElementById('signTargetReqId').value = reqId;
+    document.getElementById('signComment').value = '';
+    document.getElementById('decApprove').checked = true;
+    clearPad('modalSigPad');
+
+    document.getElementById('signModalSummary').innerHTML = `
+      <div><strong>เลขที่:</strong> ${r.requestId} | <strong>วันที่:</strong> ${r.date}</div>
+      <div><strong>ผู้ขอเบิก:</strong> ${r.name} (${r.workgroup})</div>
+      <div><strong>รถ:</strong> ${r.carType} ทะเบียน ${r.carId}</div>
+      <div><strong>จำนวนเงิน:</strong> <span class="text-danger fw-bold">${Number(r.money).toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท</span></div>
+      <div><strong>ภารกิจ:</strong> ${r.workDetail}</div>
+    `;
+    signModalInstance.show();
+  }
+
+  async function confirmSignRequest() {
+    if (!sigPads['modalSigPad'] || !sigPads['modalSigPad'].hasDrawn) {
+      Swal.fire('กรุณาลงลายมือชื่อ', 'โปรดเซ็นลายมือชื่อก่อนยืนยัน', 'warning');
+      return;
+    }
+
+    const reqId = document.getElementById('signTargetReqId').value;
+    const decision = document.querySelector('input[name="signDecision"]:checked').value;
+    const comment = document.getElementById('signComment').value;
+
+    const payload = {
+      requestId: reqId,
+      role: currentUser.role,
+      signerName: currentUser.fullName,
+      signerPosition: currentUser.position,
+      decision: decision,
+      comment: comment,
+      signatureBase64: document.getElementById('modalSigPad').toDataURL('image/png')
+    };
+
+    Swal.fire({ title: 'กำลังลงนามและอัปเดตเอกสาร PDF...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+    try {
+      const res = await callGasApi('signRequest', payload);
+      if (res.status === 'success') {
+        signModalInstance.hide();
+        await refreshAllData();
+        Swal.fire({
+          icon: 'success',
+          title: 'ลงนามเรียบร้อยแล้ว!',
+          text: `สถานะล่าสุด: ${res.newStatus}`,
+          showCancelButton: true,
+          confirmButtonText: 'เปิดดู PDF ล่าสุด',
+          cancelButtonText: 'ตกลง'
+        }).then(r => {
+          if (r.isConfirmed && res.pdfUrl) window.open(res.pdfUrl, '_blank');
+        });
+      } else {
+        Swal.fire('ไม่สำเร็จ', res.message, 'error');
+      }
+    } catch (err) {
+      Swal.fire('เกิดข้อผิดพลาด', err.message, 'error');
+    }
+  }
+
+  // ================= HTML5 SIGNATURE PAD ENGINE =================
+  function initSignaturePad(canvasId) {
+    const canvas = document.getElementById(canvasId);
+    const ctx = canvas.getContext('2d');
+    sigPads[canvasId] = { canvas, ctx, drawing: false, hasDrawn: false };
+
+    const getPos = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    };
+
+    const start = (e) => {
+      e.preventDefault();
+      sigPads[canvasId].drawing = true;
+      sigPads[canvasId].hasDrawn = true;
+      const pos = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    };
+
+    const move = (e) => {
+      if (!sigPads[canvasId].drawing) return;
+      e.preventDefault();
+      const pos = getPos(e);
+      ctx.lineWidth = 2.4;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#0F172A';
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+    };
+
+    const end = () => { sigPads[canvasId].drawing = false; };
+
+    canvas.addEventListener('mousedown', start);
+    canvas.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', end);
+
+    canvas.addEventListener('touchstart', start, { passive: false });
+    canvas.addEventListener('touchmove', move, { passive: false });
+    window.addEventListener('touchend', end);
+
+    resizeCanvas(canvasId);
+  }
+
+  function resizeCanvas(canvasId) {
+    const pad = sigPads[canvasId];
+    if (!pad) return;
+    const rect = pad.canvas.getBoundingClientRect();
+    if (rect.width > 0) {
+      pad.canvas.width = rect.width;
+      pad.canvas.height = rect.height;
+      pad.hasDrawn = false;
+    }
+  }
+
+  function clearPad(canvasId) {
+    const pad = sigPads[canvasId];
+    if (!pad) return;
+    pad.ctx.clearRect(0, 0, pad.canvas.width, pad.canvas.height);
+    pad.hasDrawn = false;
+  }
+</script>
+</body>
+</html>
