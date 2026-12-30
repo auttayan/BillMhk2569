@@ -40,14 +40,9 @@
       padding: 1.5rem !important;
       box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2) !important;
     }
-    .swal2-styled.swal2-confirm {
+    .swal2-styled.swal2-confirm, .swal2-styled.swal2-cancel {
       border-radius: 14px !important;
       font-weight: 600 !important;
-      padding: 10px 24px !important;
-    }
-    .swal2-styled.swal2-cancel {
-      border-radius: 14px !important;
-      font-weight: 500 !important;
       padding: 10px 22px !important;
     }
 
@@ -103,7 +98,26 @@
       font-size: 0.88rem;
     }
 
-    /* Quick Action Cards */
+    /* Alert Notification Banner for Pending Signatures */
+    .pending-alert-banner {
+      background: linear-gradient(135deg, #EF4444, #DC2626);
+      color: #fff;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.28);
+      cursor: pointer;
+      animation: pulseGlow 2.2s infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.01); }
+    }
+
     .quick-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -119,6 +133,7 @@
       cursor: pointer;
       transition: transform 0.18s ease, box-shadow 0.18s ease;
       border: 2px solid transparent;
+      position: relative;
     }
     .quick-item:hover, .quick-item.active {
       transform: translateY(-2px);
@@ -136,7 +151,7 @@
       font-size: 1.15rem;
     }
     .quick-label {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 500;
       color: var(--brand-dark);
       line-height: 1.2;
@@ -171,7 +186,6 @@
       opacity: 0.14;
     }
 
-    /* Legal Card Accent */
     .legal-card {
       border-left: 4px solid var(--brand-amber);
       background: #FFFDF5;
@@ -180,7 +194,7 @@
       margin-bottom: 10px;
     }
 
-    /* Timeline */
+    /* 4-Step Sequential Timeline */
     .step-timeline {
       display: flex;
       justify-content: space-between;
@@ -192,8 +206,8 @@
       content: '';
       position: absolute;
       top: 12px;
-      left: 10%;
-      right: 10%;
+      left: 8%;
+      right: 8%;
       height: 3px;
       background: #E2E8F0;
       z-index: 1;
@@ -219,9 +233,10 @@
       box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
     .step-node.done .step-dot { background: var(--brand-yellow); color: var(--brand-dark); }
+    .step-node.current .step-dot { background: #2563EB; color: #fff; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25); }
     .step-node.rejected .step-dot { background: #EF4444; color: #fff; }
-    .step-text { font-size: 0.68rem; color: var(--brand-muted); margin-top: 4px; display: block; }
-    .step-node.done .step-text { color: var(--brand-dark); font-weight: 600; }
+    .step-text { font-size: 0.65rem; color: var(--brand-muted); margin-top: 4px; display: block; line-height: 1.15; }
+    .step-node.done .step-text, .step-node.current .step-text { color: var(--brand-dark); font-weight: 600; }
 
     /* Buttons */
     .btn-brand {
@@ -268,12 +283,7 @@
       aspect-ratio: 4 / 3;
       border: 3px solid var(--brand-yellow);
     }
-    .camera-wrapper video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transform: scaleX(-1);
-    }
+    .camera-wrapper video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
     .face-guide {
       position: absolute;
       inset: 14% 22%;
@@ -291,13 +301,7 @@
       position: relative;
       touch-action: none;
     }
-    .sig-canvas {
-      width: 100%;
-      height: 170px;
-      display: block;
-      border-radius: 14px;
-      cursor: crosshair;
-    }
+    .sig-canvas { width: 100%; height: 170px; display: block; border-radius: 14px; cursor: crosshair; }
 
     /* Bottom Navigation */
     .bottom-nav {
@@ -330,14 +334,26 @@
       padding: 4px 10px;
       border-radius: 12px;
       transition: all 0.2s;
+      position: relative;
     }
     .nav-tab i { font-size: 1.15rem; }
-    .nav-tab.active {
-      color: var(--brand-dark);
-      background: var(--brand-yellow-soft);
-      font-weight: 600;
-    }
+    .nav-tab.active { color: var(--brand-dark); background: var(--brand-yellow-soft); font-weight: 600; }
     .nav-tab.active i { color: #D97706; }
+    .nav-dot-badge {
+      position: absolute;
+      top: 0;
+      right: 4px;
+      background: #EF4444;
+      color: #fff;
+      font-size: 0.62rem;
+      min-width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+    }
 
     .auth-screen {
       min-height: 100vh;
@@ -348,11 +364,19 @@
       padding: 20px 16px 30px;
     }
 
-    .badge-status { padding: 5px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; }
+    .badge-status { padding: 5px 12px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; white-space: nowrap; }
     .st-wait-dir { background: #FEF3C7; color: #B45309; }
-    .st-wait-boss { background: #DBEAFE; color: #1D4ED8; }
+    .st-wait-chief { background: #E0F2FE; color: #0369A1; }
+    .st-wait-boss { background: #EDE9FE; color: #6D28D9; }
     .st-approved { background: #DCFCE7; color: #15803D; }
     .st-rejected { background: #FEE2E2; color: #B91C1C; }
+
+    .chain-box {
+      background: #FFFDF5;
+      border: 1px solid #FDE68A;
+      border-radius: 16px;
+      padding: 14px;
+    }
   </style>
 </head>
 <body>
@@ -365,7 +389,7 @@
       <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Seal_of_the_Ministry_of_Culture_of_Thailand.svg/1920px-Seal_of_the_Ministry_of_Culture_of_Thailand.svg.png?utm_source=th.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
            alt="ตราประจำกระทรวงวัฒนธรรม" style="height: 76px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.18));" />
       <h4 class="fw-bold mt-2 mb-0">Fuel E-Sign สวจ.มหาสารคาม</h4>
-      <p class="small mb-2 opacity-75">ระบบขออนุมัติบิลน้ำมันและลงนามอิเล็กทรอนิกส์</p>
+      <p class="small mb-2 opacity-75">ระบบขออนุมัติบิลน้ำมันและลงนามอิเล็กทรอนิกส์ (4 ลำดับขั้น)</p>
       <button type="button" class="btn btn-sm btn-dark rounded-pill px-3" onclick="showLegalModal()">
         <i class="fas fa-scale-balanced text-warning me-1"></i>ข้อกฎหมายและระเบียบที่เกี่ยวข้อง
       </button>
@@ -433,7 +457,7 @@
                 <i class="fas fa-check-circle me-1"></i>บันทึกใบหน้า
               </button>
             </div>
-            <div id="regFaceStatus" class="small text-muted mt-1">ระบบแปลงใบหน้าเป็นค่าคณิตศาสตร์ (ไม่เก็บรูปถ่ายใบหน้า)</div>
+            <div id="regFaceStatus" class="small text-muted mt-1">ระบบเก็บเฉพาะค่าคณิตศาสตร์ของใบหน้า (ไม่เก็บรูปถ่าย)</div>
           </div>
 
           <div class="row g-2 mb-2">
@@ -462,11 +486,12 @@
               </select>
             </div>
             <div class="col-md-6">
-              <label class="form-label small fw-medium mb-1">สถานะสิทธิ์ <span class="text-danger">*</span></label>
+              <label class="form-label small fw-medium mb-1">สถานะสิทธิ์ลงนาม <span class="text-danger">*</span></label>
               <select class="form-select" id="regRole" required>
-                <option value="เจ้าหน้าที่">เจ้าหน้าที่</option>
-                <option value="ผอ.กลุ่ม">ผอ.กลุ่ม</option>
-                <option value="ผู้บังคับบัญชา">ผู้บังคับบัญชา</option>
+                <option value="เจ้าหน้าที่">เจ้าหน้าที่ (ผู้ขอเบิก)</option>
+                <option value="ผอ.กลุ่ม">ผอ.กลุ่ม (ลงนามขั้นที่ 2)</option>
+                <option value="หัวหน้าเจ้าหน้าที่">หัวหน้าเจ้าหน้าที่ (ลงนามขั้นที่ 3)</option>
+                <option value="ผู้บังคับบัญชา">ผู้บังคับบัญชา (อนุมัติขั้นที่ 4)</option>
               </select>
             </div>
             <div class="col-6">
@@ -479,7 +504,6 @@
             </div>
           </div>
 
-          <!-- PDPA Explicit Consent -->
           <div class="form-check bg-light rounded-3 p-2 ps-4 mb-2 small">
             <input class="form-check-input" type="checkbox" id="pdpaConsent" required />
             <label class="form-check-label text-muted" for="pdpaConsent">
@@ -556,6 +580,20 @@
 
       <!-- VIEW 1: HOME -->
       <section id="view-home">
+        <!-- แถบแจ้งเตือนเด่นชัดเมื่อมีเอกสารรอท่านลงนาม -->
+        <div id="homePendingBanner" class="pending-alert-banner d-none" onclick="switchView('sign')">
+          <div class="d-flex align-items-center gap-3">
+            <div class="bg-white text-danger rounded-circle d-flex align-items-center justify-content-center" style="width:42px; height:42px; flex-shrink:0;">
+              <i class="fas fa-bell fa-shake"></i>
+            </div>
+            <div>
+              <div class="fw-bold" id="homePendingBannerTitle">มีเอกสารรอท่านลงนาม!</div>
+              <div class="small opacity-90">คลิกที่นี่เพื่อตรวจสอบและลงนามอิเล็กทรอนิกส์ทันที</div>
+            </div>
+          </div>
+          <i class="fas fa-chevron-right"></i>
+        </div>
+
         <div class="summary-banner">
           <div class="d-flex justify-content-between align-items-center">
             <div>
@@ -573,7 +611,7 @@
         </div>
 
         <div class="d-flex justify-content-between align-items-center mb-2">
-          <h6 class="fw-bold mb-0"><i class="fas fa-route text-warning me-2"></i>ติดตามสถานะคำขอล่าสุด</h6>
+          <h6 class="fw-bold mb-0"><i class="fas fa-route text-warning me-2"></i>ติดตามสถานะคำขอล่าสุด (4 ลำดับขั้น)</h6>
           <a href="javascript:void(0)" class="small text-decoration-none fw-semibold text-warning" onclick="switchView('history')">ดูทั้งหมด →</a>
         </div>
         <div id="homeRecentList"></div>
@@ -583,7 +621,7 @@
       <section id="view-create" class="d-none">
         <div class="app-card">
           <h5 class="fw-bold mb-1"><i class="fas fa-gas-pump text-warning me-2"></i>แบบฟอร์มขออนุมัติบิลน้ำมัน</h5>
-          <p class="small text-muted mb-3">กรอกรายละเอียดให้ครบถ้วนและลงลายมือชื่ออิเล็กทรอนิกส์ (ระบบแจ้งเตือนอีเมลอัตโนมัติ)</p>
+          <p class="small text-muted mb-3">เลือกรายชื่อผู้ลงนามจากฐานข้อมูลที่ลงทะเบียนไว้ ระบบจะส่งแจ้งเตือนตามลำดับขั้นอัตโนมัติ</p>
 
           <form id="fuelRequestForm">
             <div class="row g-3">
@@ -591,12 +629,6 @@
                 <label class="form-label small fw-medium mb-1">วันที่ขอบิล <span class="text-danger">*</span></label>
                 <input type="date" class="form-control" id="reqDate" required />
               </div>
-              <div class="col-md-6">
-                <label class="form-label small fw-medium mb-1">เสนอต่อ (ผอ.กลุ่ม/หัวหน้าฝ่าย) <span class="text-danger">*</span></label>
-                <input type="text" class="form-control" id="reqHeadName" list="directorList" placeholder="ระบุชื่อ ผอ.กลุ่ม/หัวหน้าฝ่าย" required />
-                <datalist id="directorList"></datalist>
-              </div>
-
               <div class="col-md-6">
                 <label class="form-label small fw-medium mb-1">ประเภทรถ <span class="text-danger">*</span></label>
                 <select class="form-select" id="reqCarType" required>
@@ -608,22 +640,23 @@
                   <option value="รถตู้และรถหกล้อ">รถตู้และรถหกล้อ</option>
                 </select>
               </div>
+
               <div class="col-md-6">
                 <label class="form-label small fw-medium mb-1">ทะเบียนรถ <span class="text-danger">*</span></label>
                 <select class="form-select" id="reqCarId" required>
                   <option value="" disabled selected>กำลังโหลดทะเบียนรถ...</option>
                 </select>
               </div>
-
-              <div class="col-md-4 col-6">
+              <div class="col-md-6">
                 <label class="form-label small fw-medium mb-1">จำนวนเงิน (บาท) <span class="text-danger">*</span></label>
                 <input type="number" step="0.01" class="form-control" id="reqMoney" placeholder="0.00" required />
               </div>
-              <div class="col-md-4 col-6">
+
+              <div class="col-6">
                 <label class="form-label small fw-medium mb-1">เลขไมล์ล่าสุด <span class="text-danger">*</span></label>
                 <input type="number" class="form-control" id="reqMile" placeholder="เช่น 125400" required />
               </div>
-              <div class="col-md-4 col-12">
+              <div class="col-6">
                 <label class="form-label small fw-medium mb-1">ระยะทางที่ใช้ (กม.) <span class="text-danger">*</span></label>
                 <input type="number" step="0.1" class="form-control" id="reqDistance" placeholder="เช่น 85.5" required />
               </div>
@@ -633,10 +666,40 @@
                 <textarea class="form-control" id="reqWorkDetail" rows="3" placeholder="ระบุภารกิจ สถานที่ปฏิบัติงาน..." required></textarea>
               </div>
 
+              <!-- สายการลงนามดึงจากฐานข้อมูลผู้ลงทะเบียน -->
+              <div class="col-12">
+                <div class="chain-box">
+                  <div class="fw-bold small text-dark mb-2">
+                    <i class="fas fa-sitemap text-warning me-1"></i>กำหนดสายการลงนามตามลำดับ (ดึงรายชื่อจากฐานข้อมูลที่ลงทะเบียน)
+                  </div>
+                  <div class="row g-2">
+                    <div class="col-md-4">
+                      <label class="form-label small fw-medium mb-1">ขั้นที่ 2: ผอ.กลุ่ม <span class="text-danger">*</span></label>
+                      <select class="form-select" id="reqTargetDirector" required>
+                        <option value="" disabled selected>กำลังโหลดรายชื่อ...</option>
+                      </select>
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label small fw-medium mb-1">ขั้นที่ 3: หัวหน้าเจ้าหน้าที่ <span class="text-danger">*</span></label>
+                      <select class="form-select" id="reqTargetChief" required>
+                        <option value="" disabled selected>กำลังโหลดรายชื่อ...</option>
+                      </select>
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label small fw-medium mb-1">ขั้นที่ 4: ผู้บังคับบัญชา <span class="text-danger">*</span></label>
+                      <select class="form-select" id="reqTargetBoss" required>
+                        <option value="" disabled selected>กำลังโหลดรายชื่อ...</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ลายเซ็นผู้ขอเบิก (ขั้นที่ 1) -->
               <div class="col-12">
                 <div class="d-flex justify-content-between align-items-center mb-1">
                   <label class="form-label small fw-semibold mb-0">
-                    <i class="fas fa-pen-nib text-warning me-1"></i>ลงลายมือชื่อผู้ขอเบิก <span class="text-danger">*</span>
+                    <i class="fas fa-pen-nib text-warning me-1"></i>ขั้นที่ 1: ลงลายมือชื่อผู้ขอเบิก <span class="text-danger">*</span>
                   </label>
                   <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill py-0 px-2" onclick="clearPad('reqSigPad')">
                     <i class="fas fa-eraser me-1"></i>ล้างลายเซ็น
@@ -646,13 +709,13 @@
                   <canvas id="reqSigPad" class="sig-canvas"></canvas>
                 </div>
                 <div class="small text-muted mt-1">
-                  <i class="fas fa-shield-halved text-warning me-1"></i>การลงลายมือชื่ออิเล็กทรอนิกส์นี้มีผลผูกพันตาม พ.ร.บ. ธุรกรรมทางอิเล็กทรอนิกส์ พ.ศ. 2544 และต้องแนบใบเสร็จรับเงินฉบับจริงประกอบการเบิกจ่าย
+                  <i class="fas fa-shield-halved text-warning me-1"></i>การลงนามมีผลผูกพันตาม พ.ร.บ. ธุรกรรมทางอิเล็กทรอนิกส์ พ.ศ. 2544 และต้องแนบใบเสร็จรับเงินฉบับจริง
                 </div>
               </div>
             </div>
 
             <button type="submit" class="btn btn-yellow w-100 mt-4 py-3">
-              <i class="fas fa-paper-plane me-2"></i>บันทึกคำขอ สร้าง PDF และแจ้งเตือนอีเมล
+              <i class="fas fa-paper-plane me-2"></i>บันทึกคำขอ สร้าง PDF และแจ้งเตือน ผอ.กลุ่ม
             </button>
           </form>
         </div>
@@ -661,13 +724,13 @@
       <!-- VIEW 3: PENDING SIGNATURES -->
       <section id="view-sign" class="d-none">
         <div class="d-flex justify-content-between align-items-center mb-2">
-          <h6 class="fw-bold mb-0"><i class="fas fa-file-signature text-primary me-2"></i>รายการรอลงนามอิเล็กทรอนิกส์</h6>
+          <h6 class="fw-bold mb-0"><i class="fas fa-file-signature text-primary me-2"></i>รายการรอลงนามตามลำดับขั้น</h6>
           <span class="badge bg-warning text-dark rounded-pill" id="signRoleHint">-</span>
         </div>
         <div id="pendingSignList"></div>
       </section>
 
-      <!-- VIEW 4: HISTORY & ARCHIVED FORMS -->
+      <!-- VIEW 4: HISTORY -->
       <section id="view-history" class="d-none">
         <div class="app-card p-3 mb-3">
           <div class="row g-2">
@@ -677,9 +740,10 @@
             <div class="col-md-5">
               <select class="form-select" id="statusFilter" onchange="renderHistoryList()">
                 <option value="ALL">สถานะทั้งหมด</option>
-                <option value="รอ ผอ.กลุ่มลงนาม">รอ ผอ.กลุ่มลงนาม</option>
-                <option value="รอผู้บังคับบัญชาอนุมัติ">รอผู้บังคับบัญชาอนุมัติ</option>
-                <option value="อนุมัติแล้ว">อนุมัติแล้ว</option>
+                <option value="รอ ผอ.กลุ่มลงนาม">ขั้น 2: รอ ผอ.กลุ่มลงนาม</option>
+                <option value="รอหัวหน้าเจ้าหน้าที่ลงนาม">ขั้น 3: รอหัวหน้าเจ้าหน้าที่ลงนาม</option>
+                <option value="รอผู้บังคับบัญชาอนุมัติ">ขั้น 4: รอผู้บังคับบัญชาอนุมัติ</option>
+                <option value="อนุมัติแล้ว">อนุมัติแล้ว (ครบสมบูรณ์)</option>
                 <option value="ส่งกลับแก้ไข">ส่งกลับแก้ไข</option>
                 <option value="ไม่อนุมัติ">ไม่อนุมัติ</option>
               </select>
@@ -689,40 +753,39 @@
         <div id="allHistoryList"></div>
       </section>
 
-      <!-- VIEW 5: LEGAL & REGULATIONS -->
+      <!-- VIEW 5: LEGAL -->
       <section id="view-legal" class="d-none">
         <div class="app-card">
           <h5 class="fw-bold mb-1"><i class="fas fa-scale-balanced text-warning me-2"></i>คำแนะนำด้านข้อกฎหมายและระเบียบที่เกี่ยวข้อง</h5>
-          <p class="small text-muted mb-3">แนวทางปฏิบัติเพื่อให้การใช้งานระบบลงนามอิเล็กทรอนิกส์และการเบิกจ่ายค่าน้ำมันเชื้อเพลิงถูกต้องสมบูรณ์ตามกฎหมาย</p>
+          <p class="small text-muted mb-3">แนวทางปฏิบัติเพื่อให้การใช้งานระบบลงนามอิเล็กทรอนิกส์และการเบิกจ่ายค่าน้ำมันเชื้อเพลิงถูกต้องตามกฎหมาย</p>
 
           <div class="legal-card">
             <div class="fw-bold text-dark mb-1">1. พ.ร.บ. ว่าด้วยธุรกรรมทางอิเล็กทรอนิกส์ พ.ศ. 2544 และที่แก้ไขเพิ่มเติม</div>
             <div class="small text-muted">
-              • <b>มาตรา 9 (ลายมือชื่ออิเล็กทรอนิกส์):</b> ลายมือชื่อที่วาดบนหน้าจอพร้อมระบบยืนยันตัวตน (Face Recognition / รหัสผ่าน) และการประทับเวลา (Timestamp) มีผลทางกฎหมายเทียบเท่าลายมือชื่อบนกระดาษ<br/>
-              • <b>ข้อควรระวัง:</b> ห้ามมิให้ผู้อื่นใช้บัญชีหรือลงนามแทนโดยเด็ดขาด เพื่อรักษาความน่าเชื่อถือและผลผูกพันของเอกสาร
+              • <b>มาตรา 9 (ลายมือชื่ออิเล็กทรอนิกส์):</b> ลายมือชื่อที่วาดบนหน้าจอพร้อมระบบยืนยันตัวตนและการประทับเวลา (Timestamp) มีผลทางกฎหมายเทียบเท่าลายมือชื่อบนกระดาษ<br/>
+              • <b>ข้อควรระวัง:</b> ห้ามมิให้ผู้อื่นใช้บัญชีหรือลงนามแทนโดยเด็ดขาด
             </div>
           </div>
 
           <div class="legal-card">
             <div class="fw-bold text-dark mb-1">2. พ.ร.บ. การปฏิบัติราชการทางอิเล็กทรอนิกส์ พ.ศ. 2565</div>
             <div class="small text-muted">
-              • รองรับให้หน่วยงานของรัฐสามารถจัดทำ ส่ง รับ และเก็บรักษาเอกสารทางราชการรวมถึงการอนุมัติสั่งการในรูปแบบอิเล็กทรอนิกส์ (PDF Archive ใน Google Drive) ได้โดยชอบด้วยกฎหมาย
+              • รองรับให้หน่วยงานของรัฐจัดทำ ส่ง รับ และเก็บรักษาเอกสารทางราชการรวมถึงการอนุมัติตามลำดับขั้น (ผู้ขอ → ผอ.กลุ่ม → หัวหน้าเจ้าหน้าที่ → ผู้บังคับบัญชา) ในรูปแบบอิเล็กทรอนิกส์ได้โดยชอบด้วยกฎหมาย
             </div>
           </div>
 
           <div class="legal-card">
             <div class="fw-bold text-dark mb-1">3. พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)</div>
             <div class="small text-muted">
-              • <b>มาตรา 26 (ข้อมูลชีวภาพ/Biometric Data):</b> การสแกนใบหน้าถือเป็นข้อมูลส่วนบุคคลอ่อนไหว ต้องได้รับความยินยอมโดยชัดแจ้ง (Explicit Consent) ก่อนบันทึก<br/>
-              • <b>การคุ้มครองข้อมูล:</b> ระบบจัดเก็บเฉพาะค่าเวกเตอร์ทางคณิตศาสตร์ (Face Descriptor) เพื่อเทียบยืนยันตัวตนเท่านั้น ไม่ได้บันทึกรูปภาพใบหน้าลงในฐานข้อมูล และผู้ใช้งานมีสิทธิขอถอนความยินยอมหรือลบข้อมูลได้ทุกเมื่อ
+              • <b>มาตรา 26 (ข้อมูลชีวภาพ):</b> การสแกนใบหน้าต้องได้รับความยินยอมโดยชัดแจ้ง ระบบจัดเก็บเฉพาะค่าคณิตศาสตร์ (Face Descriptor) เพื่อเทียบยืนยันตัวตน ไม่เก็บรูปถ่ายใบหน้าลงในฐานข้อมูล
             </div>
           </div>
 
           <div class="legal-card">
             <div class="fw-bold text-dark mb-1">4. ระเบียบกระทรวงการคลังฯ พ.ศ. 2562 และระเบียบสำนักนายกรัฐมนตรีว่าด้วยรถราชการ</div>
             <div class="small text-muted">
-              • การเบิกจ่ายค่าน้ำมันเชื้อเพลิงรถราชการ ต้องระบุ <b>ทะเบียนรถ เลขไมล์ ระยะทาง และภารกิจราชการ</b> ตามความเป็นจริง<br/>
-              • แบบฟอร์ม PDF ที่ได้รับการอนุมัติจากผู้บังคับบัญชาแล้ว <b>ต้องพิมพ์หรือส่งแนบคู่กับใบเสร็จรับเงิน/ใบกำกับภาษี (บิลน้ำมันฉบับจริง)</b> ส่งฝ่ายการเงินเพื่อประกอบการเบิกจ่ายงบประมาณและรองรับการตรวจสอบจาก สตง.
+              • ต้องระบุทะเบียนรถ เลขไมล์ ระยะทาง และภารกิจตามความเป็นจริง<br/>
+              • แบบฟอร์ม PDF ที่ได้รับการอนุมัติครบทั้ง 4 ขั้นตอนแล้ว <b>ต้องพิมพ์หรือส่งแนบคู่กับใบเสร็จรับเงิน/บิลน้ำมันฉบับจริง</b> เพื่อประกอบการเบิกจ่ายและตรวจสอบจาก สตง.
             </div>
           </div>
         </div>
@@ -775,6 +838,7 @@
         <i class="fas fa-circle-plus"></i><span>ขอบิล</span>
       </button>
       <button class="nav-tab" id="nav-sign" onclick="switchView('sign')">
+        <span id="navPendingBadge" class="nav-dot-badge d-none">0</span>
         <i class="fas fa-signature"></i><span>ลงนาม</span>
       </button>
       <button class="nav-tab" id="nav-history" onclick="switchView('history')">
@@ -803,16 +867,16 @@
           <label class="form-label small fw-semibold mb-1">ผลการพิจารณา</label>
           <div class="d-flex gap-2">
             <input type="radio" class="btn-check" name="signDecision" id="decApprove" value="approve" checked />
-            <label class="btn btn-outline-success flex-fill rounded-3" for="decApprove"><i class="fas fa-check me-1"></i>อนุมัติ / เห็นชอบ</label>
+            <label class="btn btn-outline-success flex-fill rounded-3" for="decApprove"><i class="fas fa-check me-1"></i>เห็นชอบ / อนุมัติส่งต่อ</label>
 
             <input type="radio" class="btn-check" name="signDecision" id="decReject" value="reject" />
-            <label class="btn btn-outline-danger flex-fill rounded-3" for="decReject"><i class="fas fa-times me-1"></i>ส่งกลับ / ไม่อนุมัติ</label>
+            <label class="btn btn-outline-danger flex-fill rounded-3" for="decReject"><i class="fas fa-times me-1"></i>ส่งกลับแก้ไข / ไม่อนุมัติ</label>
           </div>
         </div>
 
         <div class="mb-3">
           <label class="form-label small fw-semibold mb-1">ความเห็น / คำสั่งเพิ่มเติม</label>
-          <input type="text" class="form-control" id="signComment" placeholder="เช่น เห็นควรอนุมัติ / อนุมัติตามเสนอ" />
+          <input type="text" class="form-control" id="signComment" placeholder="เช่น เห็นควรอนุมัติ / ตรวจสอบแล้วถูกต้อง" />
         </div>
 
         <div class="d-flex justify-content-between align-items-center mb-1">
@@ -851,7 +915,7 @@
     toast: true,
     position: 'top-end',
     showConfirmButton: false,
-    timer: 2600,
+    timer: 2800,
     timerProgressBar: true,
     showClass: { popup: 'animate__animated animate__fadeInRight animate__faster' },
     hideClass: { popup: 'animate__animated animate__fadeOutRight animate__faster' },
@@ -875,34 +939,23 @@
 
   function showErrorSwal(title, text) {
     Swal.fire({
-      icon: 'error',
-      title: title,
-      text: text,
-      confirmButtonText: 'รับทราบ',
-      confirmButtonColor: '#1E293B',
+      icon: 'error', title, text,
+      confirmButtonText: 'รับทราบ', confirmButtonColor: '#1E293B',
       showClass: { popup: 'animate__animated animate__headShake' }
     });
   }
 
   function showWarnSwal(title, text) {
     Swal.fire({
-      icon: 'warning',
-      title: title,
-      text: text,
-      confirmButtonText: 'ตกลง',
-      confirmButtonColor: '#FFB300',
+      icon: 'warning', title, text,
+      confirmButtonText: 'ตกลง', confirmButtonColor: '#FFB300',
       showClass: { popup: 'animate__animated animate__bounceIn' }
     });
   }
 
   function fireConfetti() {
     if (typeof confetti === 'function') {
-      confetti({
-        particleCount: 75,
-        spread: 65,
-        origin: { y: 0.6 },
-        colors: ['#FFC107', '#FF9800', '#1E293B', '#16A34A']
-      });
+      confetti({ particleCount: 80, spread: 68, origin: { y: 0.6 }, colors: ['#FFC107', '#FF9800', '#1E293B', '#16A34A'] });
     }
   }
 
@@ -918,15 +971,15 @@
           </div>
           <div class="p-2 mb-2 rounded-3" style="background:#FFFDF5; border-left:4px solid #FFB300;">
             <strong>2. พ.ร.บ. ปฏิบัติราชการทางอิเล็กทรอนิกส์ พ.ศ. 2565</strong><br/>
-            รองรับการอนุมัติสั่งการและการจัดเก็บแบบฟอร์มเอกสารราชการในรูปแบบ PDF อิเล็กทรอนิกส์
+            รองรับการอนุมัติตามลำดับขั้น (ผู้ขอ → ผอ.กลุ่ม → หัวหน้าเจ้าหน้าที่ → ผู้บังคับบัญชา) และการจัดเก็บเอกสาร PDF อิเล็กทรอนิกส์
           </div>
           <div class="p-2 mb-2 rounded-3" style="background:#FFFDF5; border-left:4px solid #FFB300;">
             <strong>3. พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA มาตรา 26)</strong><br/>
-            ข้อมูลชีวภาพ (ใบหน้า) เก็บเฉพาะค่าคณิตศาสตร์ (Face Descriptor) โดยได้รับความยินยอมโดยชัดแจ้ง เพื่อใช้ยืนยันตัวตนในหน่วยงานเท่านั้น
+            ข้อมูลชีวภาพ (ใบหน้า) เก็บเฉพาะค่าคณิตศาสตร์ (Face Descriptor) โดยได้รับความยินยอมโดยชัดแจ้ง เพื่อใช้ยืนยันตัวตนเท่านั้น
           </div>
           <div class="p-2 rounded-3" style="background:#FFFDF5; border-left:4px solid #FFB300;">
             <strong>4. ระเบียบกระทรวงการคลังฯ พ.ศ. 2562 & ระเบียบรถราชการ</strong><br/>
-            การเบิกจ่ายงบประมาณค่าน้ำมัน ต้องระบุเลขไมล์และภารกิจตามจริง และ<b>ต้องแนบใบเสร็จรับเงิน/บิลน้ำมันฉบับจริง</b> ประกอบแบบฟอร์ม PDF ที่อนุมัติแล้ว
+            ต้องระบุเลขไมล์และภารกิจตามจริง และ<b>ต้องแนบใบเสร็จรับเงิน/บิลน้ำมันฉบับจริง</b> ประกอบแบบฟอร์ม PDF ที่อนุมัติแล้ว
           </div>
         </div>
       `,
@@ -939,11 +992,15 @@
   // ================= STATE =================
   let currentUser = null;
   let allRequests = [];
+  let registeredDirectors = [];
+  let registeredChiefs = [];
+  let registeredBosses = [];
   let capturedFaceDescriptor = null;
   let faceModelsLoaded = false;
   let activeStream = null;
   let faceScanInterval = null;
   let signModalInstance = null;
+  let hasAlertedPendingOnce = false;
   const sigPads = {};
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -1173,17 +1230,16 @@
   function logout() {
     Swal.fire({
       title: 'ต้องการออกจากระบบ?',
-      text: 'ท่านสามารถเข้าสู่ระบบใหม่ได้ด้วยใบหน้าหรือรหัสผ่าน',
       icon: 'question',
       showCancelButton: true,
       confirmButtonText: 'ออกจากระบบ',
       cancelButtonText: 'ยกเลิก',
-      confirmButtonColor: '#EF4444',
-      showClass: { popup: 'animate__animated animate__zoomIn animate__faster' }
+      confirmButtonColor: '#EF4444'
     }).then(r => {
       if (r.isConfirmed) {
         localStorage.removeItem('fuel_esign_user');
         currentUser = null;
+        hasAlertedPendingOnce = false;
         document.getElementById('mainApp').classList.add('d-none');
         document.getElementById('authScreen').classList.remove('d-none');
         Toast.fire({ icon: 'info', title: 'ออกจากระบบเรียบร้อยแล้ว' });
@@ -1225,6 +1281,21 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  function populateSignerDropdown(selectId, list, emptyLabel) {
+    const sel = document.getElementById(selectId);
+    if (!list || list.length === 0) {
+      sel.innerHTML = `<option value="" disabled selected>-- ยังไม่มีผู้ลงทะเบียน (${emptyLabel}) --</option>`;
+      return;
+    }
+    sel.innerHTML = `<option value="" disabled selected>เลือก${emptyLabel}</option>`;
+    list.forEach((p, idx) => {
+      const opt = document.createElement('option');
+      opt.value = idx; // เก็บ index เพื่อดึงทั้ง name และ email ได้แม่นยำ
+      opt.textContent = `${p.name} (${p.position})`;
+      sel.appendChild(opt);
+    });
+  }
+
   async function refreshAllData(showToast = false) {
     try {
       const [initRes, reqRes] = await Promise.all([
@@ -1242,13 +1313,14 @@
           carSelect.appendChild(opt);
         });
 
-        const dl = document.getElementById('directorList');
-        dl.innerHTML = '';
-        initRes.directors.forEach(d => {
-          const opt = document.createElement('option');
-          opt.value = `${d.name} (${d.position})`;
-          dl.appendChild(opt);
-        });
+        // ดึงรายชื่อผู้ลงนามแต่ละขั้นจากฐานข้อมูลผู้ลงทะเบียน
+        registeredDirectors = initRes.directors || [];
+        registeredChiefs = initRes.chiefs || [];
+        registeredBosses = initRes.bosses || [];
+
+        populateSignerDropdown('reqTargetDirector', registeredDirectors, 'ผอ.กลุ่ม');
+        populateSignerDropdown('reqTargetChief', registeredChiefs, 'หัวหน้าเจ้าหน้าที่');
+        populateSignerDropdown('reqTargetBoss', registeredBosses, 'ผู้บังคับบัญชา');
       }
 
       if (reqRes.status === 'success') {
@@ -1256,16 +1328,17 @@
         updateDashboard();
         renderPendingSignList();
         renderHistoryList();
-        if (showToast) Toast.fire({ icon: 'success', title: 'อัปเดตข้อมูลล่าสุดแล้ว' });
+        if (showToast) Toast.fire({ icon: 'success', title: 'อัปเดตข้อมูลล่าสุดเรียบร้อยแล้ว' });
       }
     } catch (err) {
       console.error(err);
     }
   }
 
-  // ================= RENDER CARDS =================
+  // ================= RENDER CARDS & 4-STEP TIMELINE =================
   function getStatusClass(st) {
     if (st === 'อนุมัติแล้ว') return 'st-approved';
+    if (st === 'รอหัวหน้าเจ้าหน้าที่ลงนาม') return 'st-wait-chief';
     if (st === 'รอผู้บังคับบัญชาอนุมัติ') return 'st-wait-boss';
     if (st === 'ส่งกลับแก้ไข' || st === 'ไม่อนุมัติ') return 'st-rejected';
     return 'st-wait-dir';
@@ -1273,38 +1346,60 @@
 
   function buildTimelineHtml(r) {
     const s1 = 'done';
-    const s2 = r.directorSignTime ? (r.status === 'ส่งกลับแก้ไข' ? 'rejected' : 'done') : '';
-    const s3 = r.bossSignTime ? (r.status === 'ไม่อนุมัติ' ? 'rejected' : 'done') : '';
-    const s4 = r.status === 'อนุมัติแล้ว' ? 'done' : '';
+    let s2 = '', s3 = '', s4 = '';
+
+    if (r.status === 'รอ ผอ.กลุ่มลงนาม') {
+      s2 = 'current';
+    } else if (r.status === 'รอหัวหน้าเจ้าหน้าที่ลงนาม') {
+      s2 = 'done'; s3 = 'current';
+    } else if (r.status === 'รอผู้บังคับบัญชาอนุมัติ') {
+      s2 = 'done'; s3 = 'done'; s4 = 'current';
+    } else if (r.status === 'อนุมัติแล้ว') {
+      s2 = 'done'; s3 = 'done'; s4 = 'done';
+    } else if (r.status === 'ส่งกลับแก้ไข') {
+      if (r.chiefSignTime) { s2 = 'done'; s3 = 'rejected'; }
+      else { s2 = 'rejected'; }
+    } else if (r.status === 'ไม่อนุมัติ') {
+      s2 = 'done'; s3 = 'done'; s4 = 'rejected';
+    }
+
+    const iconFor = (state, num) => {
+      if (state === 'done') return '<i class="fas fa-check"></i>';
+      if (state === 'rejected') return '<i class="fas fa-times"></i>';
+      return num;
+    };
 
     return `
       <div class="step-timeline">
         <div class="step-node ${s1}">
           <span class="step-dot"><i class="fas fa-check"></i></span>
-          <span class="step-text">ยื่นคำขอ</span>
+          <span class="step-text">1. ผู้ขอเบิก</span>
         </div>
         <div class="step-node ${s2}">
-          <span class="step-dot">${s2 === 'done' ? '<i class="fas fa-check"></i>' : '2'}</span>
-          <span class="step-text">ผอ.กลุ่ม</span>
+          <span class="step-dot">${iconFor(s2, '2')}</span>
+          <span class="step-text">2. ผอ.กลุ่ม</span>
         </div>
         <div class="step-node ${s3}">
-          <span class="step-dot">${s3 === 'done' ? '<i class="fas fa-check"></i>' : '3'}</span>
-          <span class="step-text">ผู้บังคับบัญชา</span>
+          <span class="step-dot">${iconFor(s3, '3')}</span>
+          <span class="step-text">3. หน.เจ้าหน้าที่</span>
         </div>
         <div class="step-node ${s4}">
-          <span class="step-dot">${s4 === 'done' ? '<i class="fas fa-flag-checkered"></i>' : '4'}</span>
-          <span class="step-text">เสร็จสิ้น</span>
+          <span class="step-dot">${iconFor(s4, '4')}</span>
+          <span class="step-text">4. ผู้บังคับบัญชา</span>
         </div>
       </div>`;
   }
 
-  function buildRequestCard(r, showSignBtn = false) {
+  function buildRequestCard(r, showSignBtn = false, isDirectToMe = false) {
     const moneyStr = Number(r.money || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 });
     return `
-      <div class="app-card p-3">
+      <div class="app-card p-3 ${isDirectToMe ? 'border-warning border-2' : ''}">
         <div class="d-flex justify-content-between align-items-start gap-2">
           <div>
-            <div class="fw-bold text-dark">${r.requestId} • <span class="text-warning">${moneyStr} ฿</span></div>
+            <div class="fw-bold text-dark">
+              ${r.requestId} • <span class="text-warning">${moneyStr} ฿</span>
+              ${isDirectToMe ? '<span class="badge bg-danger rounded-pill ms-1" style="font-size:0.65rem;">ถึงท่านโดยตรง</span>' : ''}
+            </div>
             <div class="small text-muted"><i class="fas fa-user me-1"></i>${r.name} (${r.workgroup})</div>
             <div class="small text-muted"><i class="fas fa-car me-1"></i>${r.carType} ทะเบียน ${r.carId} • ${r.distanceKm} กม.</div>
           </div>
@@ -1312,12 +1407,15 @@
         </div>
         <div class="small mt-2 bg-light rounded-3 p-2">
           <strong>ภารกิจ:</strong> ${r.workDetail} <br/>
-          <span class="text-muted">วันที่ขอบิล: ${r.date} | เลขไมล์: ${Number(r.mile || 0).toLocaleString('th-TH')}</span>
+          <span class="text-muted">วันที่ขอบิล: ${r.date} | เลขไมล์: ${Number(r.mile || 0).toLocaleString('th-TH')}</span><br/>
+          <span class="text-muted" style="font-size:0.74rem;">
+            <i class="fas fa-sitemap me-1 text-warning"></i>${r.targetDirectorName || '-'} → ${r.targetChiefName || '-'} → ${r.targetBossName || '-'}
+          </span>
         </div>
         ${buildTimelineHtml(r)}
         <div class="d-flex gap-2 mt-2">
           ${r.pdfUrl ? `<a href="${r.pdfUrl}" target="_blank" class="btn btn-sm btn-outline-dark rounded-pill flex-fill"><i class="fas fa-file-pdf text-danger me-1"></i>เปิดแบบฟอร์ม PDF</a>` : ''}
-          ${showSignBtn ? `<button class="btn btn-sm btn-yellow rounded-pill flex-fill" onclick="openSignModal('${r.requestId}')"><i class="fas fa-pen-nib me-1"></i>ลงนามอนุมัติ</button>` : ''}
+          ${showSignBtn ? `<button class="btn btn-sm btn-yellow rounded-pill flex-fill" onclick="openSignModal('${r.requestId}')"><i class="fas fa-pen-nib me-1"></i>ลงนามตามลำดับขั้น</button>` : ''}
         </div>
       </div>`;
   }
@@ -1340,21 +1438,50 @@
     let pending = [];
     if (currentUser.role === 'ผอ.กลุ่ม') {
       pending = allRequests.filter(r => r.status === 'รอ ผอ.กลุ่มลงนาม');
+    } else if (currentUser.role === 'หัวหน้าเจ้าหน้าที่') {
+      pending = allRequests.filter(r => r.status === 'รอหัวหน้าเจ้าหน้าที่ลงนาม');
     } else if (currentUser.role === 'ผู้บังคับบัญชา') {
       pending = allRequests.filter(r => r.status === 'รอผู้บังคับบัญชาอนุมัติ');
     }
 
+    // อัปเดต Badge แจ้งเตือนทุกจุด
     document.getElementById('badgePendingCount').textContent = pending.length;
-    const container = document.getElementById('pendingSignList');
+    const navBadge = document.getElementById('navPendingBadge');
+    const homeBanner = document.getElementById('homePendingBanner');
 
+    if (pending.length > 0) {
+      navBadge.textContent = pending.length;
+      navBadge.classList.remove('d-none');
+      homeBanner.classList.remove('d-none');
+      document.getElementById('homePendingBannerTitle').textContent = `มีเอกสารรอท่าน (${currentUser.role}) ลงนามจำนวน ${pending.length} รายการ!`;
+
+      // แจ้งเตือนเด้งชัดๆ 1 ครั้งเมื่อเข้าสู่ระบบแล้วพบงานค้าง
+      if (!hasAlertedPendingOnce) {
+        hasAlertedPendingOnce = true;
+        Toast.fire({
+          icon: 'warning',
+          title: `แจ้งเตือน: มีบิลน้ำมันรอท่านลงนาม ${pending.length} รายการ`
+        });
+      }
+    } else {
+      navBadge.classList.add('d-none');
+      homeBanner.classList.add('d-none');
+    }
+
+    const container = document.getElementById('pendingSignList');
     if (currentUser.role === 'เจ้าหน้าที่') {
-      container.innerHTML = '<div class="app-card text-center text-muted py-4"><i class="fas fa-lock fa-2x mb-2 text-warning"></i><br/>เมนูนี้สำหรับ ผอ.กลุ่ม และ ผู้บังคับบัญชา ใช้ลงนามอนุมัติ</div>';
+      container.innerHTML = '<div class="app-card text-center text-muted py-4"><i class="fas fa-lock fa-2x mb-2 text-warning"></i><br/>เมนูนี้สำหรับ ผอ.กลุ่ม, หัวหน้าเจ้าหน้าที่ และผู้บังคับบัญชา ใช้ลงนามตามลำดับขั้น</div>';
       return;
     }
 
     container.innerHTML = pending.length
-      ? pending.map(r => buildRequestCard(r, true)).join('')
-      : '<div class="app-card text-center text-muted py-4"><i class="fas fa-circle-check fa-2x mb-2 text-success"></i><br/>ไม่มีรายการค้างรอลงนามในขณะนี้</div>';
+      ? pending.map(r => {
+          const direct = (currentUser.role === 'ผอ.กลุ่ม' && r.targetDirectorEmail === currentUser.email) ||
+                         (currentUser.role === 'หัวหน้าเจ้าหน้าที่' && r.targetChiefEmail === currentUser.email) ||
+                         (currentUser.role === 'ผู้บังคับบัญชา' && r.targetBossEmail === currentUser.email);
+          return buildRequestCard(r, true, direct);
+        }).join('')
+      : '<div class="app-card text-center text-muted py-4"><i class="fas fa-circle-check fa-2x mb-2 text-success"></i><br/>ไม่มีรายการค้างรอลงนามในขั้นตอนของท่าน</div>';
   }
 
   function renderHistoryList() {
@@ -1376,7 +1503,20 @@
   async function handleSubmitFuelRequest(e) {
     e.preventDefault();
     if (!sigPads['reqSigPad'] || !sigPads['reqSigPad'].hasDrawn) {
-      showWarnSwal('กรุณาลงลายมือชื่อ', 'โปรดเซ็นลายมือชื่อผู้ขอเบิกก่อนบันทึก');
+      showWarnSwal('กรุณาลงลายมือชื่อ', 'โปรดเซ็นลายมือชื่อผู้ขอเบิก (ขั้นที่ 1) ก่อนบันทึก');
+      return;
+    }
+
+    const dirIdx = document.getElementById('reqTargetDirector').value;
+    const chiefIdx = document.getElementById('reqTargetChief').value;
+    const bossIdx = document.getElementById('reqTargetBoss').value;
+
+    const dirObj = registeredDirectors[dirIdx];
+    const chiefObj = registeredChiefs[chiefIdx];
+    const bossObj = registeredBosses[bossIdx];
+
+    if (!dirObj || !chiefObj || !bossObj) {
+      showWarnSwal('ข้อมูลสายการลงนามไม่ครบ', 'กรุณาเลือกรายชื่อ ผอ.กลุ่ม, หัวหน้าเจ้าหน้าที่ และผู้บังคับบัญชา จากฐานข้อมูลให้ครบทุกตำแหน่ง');
       return;
     }
 
@@ -1387,17 +1527,22 @@
       position: currentUser.position,
       workgroup: currentUser.workgroup,
       date: document.getElementById('reqDate').value,
-      headName: document.getElementById('reqHeadName').value,
       carType: document.getElementById('reqCarType').value,
       carId: document.getElementById('reqCarId').value,
       money: document.getElementById('reqMoney').value,
       mile: document.getElementById('reqMile').value,
       distanceKm: document.getElementById('reqDistance').value,
       workDetail: document.getElementById('reqWorkDetail').value,
+      targetDirectorName: dirObj.name,
+      targetDirectorEmail: dirObj.email,
+      targetChiefName: chiefObj.name,
+      targetChiefEmail: chiefObj.email,
+      targetBossName: bossObj.name,
+      targetBossEmail: bossObj.email,
       signatureBase64: document.getElementById('reqSigPad').toDataURL('image/png')
     };
 
-    showLoadingSwal('กำลังบันทึกคำขอและส่งอีเมลแจ้งเตือน...', 'ระบบกำลังสร้างแบบฟอร์ม PDF และแจ้ง ผอ.กลุ่ม ทางอีเมล');
+    showLoadingSwal('กำลังบันทึกคำขอและส่งอีเมลแจ้งเตือน...', `กำลังสร้าง PDF และส่งแจ้งเตือนไปยัง ${dirObj.name} (ผอ.กลุ่ม)`);
     try {
       const res = await callGasApi('submitRequest', payload);
       if (res.status === 'success') {
@@ -1409,8 +1554,14 @@
 
         Swal.fire({
           icon: 'success',
-          title: 'ส่งคำขอสำเร็จ!',
-          html: `เลขที่คำขอ: <b>${res.requestId}</b><br/><span class="small text-muted">ส่งอีเมลแจ้งเตือนไปยังท่านและ ผอ.กลุ่ม เรียบร้อยแล้ว</span>`,
+          title: 'ส่งคำขอสำเร็จ (ขั้นที่ 1/4)!',
+          html: `
+            <div class="small text-start bg-light rounded-3 p-3 mt-2">
+              <div><b>เลขที่คำขอ:</b> ${res.requestId}</div>
+              <div><b>สถานะปัจจุบัน:</b> <span class="text-warning fw-bold">รอ ผอ.กลุ่มลงนาม</span></div>
+              <div><b>ส่งอีเมลแจ้งเตือนแล้วถึง:</b> ${dirObj.name}</div>
+            </div>
+          `,
           showCancelButton: true,
           confirmButtonText: '<i class="fas fa-file-pdf me-1"></i>เปิดดูแบบฟอร์ม PDF',
           cancelButtonText: 'กลับหน้าหลัก',
@@ -1438,6 +1589,7 @@
     clearPad('modalSigPad');
 
     document.getElementById('signModalSummary').innerHTML = `
+      <div class="mb-1"><span class="badge bg-dark text-warning rounded-pill">กำลังลงนามในฐานะ: ${currentUser.role}</span></div>
       <div><strong>เลขที่:</strong> ${r.requestId} | <strong>วันที่:</strong> ${r.date}</div>
       <div><strong>ผู้ขอเบิก:</strong> ${r.name} (${r.workgroup})</div>
       <div><strong>รถ:</strong> ${r.carType} ทะเบียน ${r.carId}</div>
@@ -1467,7 +1619,7 @@
       signatureBase64: document.getElementById('modalSigPad').toDataURL('image/png')
     };
 
-    showLoadingSwal('กำลังลงนามและส่งอีเมลแจ้งเตือน...', 'อัปเดตเอกสาร PDF ฉบับล่าสุดใน Google Drive');
+    showLoadingSwal('กำลังลงนามและส่งอีเมลแจ้งเตือน...', 'อัปเดตเอกสาร PDF และแจ้งผู้ลงนามลำดับถัดไป');
     try {
       const res = await callGasApi('signRequest', payload);
       if (res.status === 'success') {
@@ -1478,7 +1630,13 @@
         Swal.fire({
           icon: decision === 'approve' ? 'success' : 'info',
           title: 'ลงนามเรียบร้อยแล้ว!',
-          html: `สถานะล่าสุด: <b>${res.newStatus}</b><br/><span class="small text-muted">ระบบได้ส่งอีเมลแจ้งเตือนผู้ที่เกี่ยวข้องครบทุกฝ่ายแล้ว</span>`,
+          html: `
+            <div class="small text-start bg-light rounded-3 p-3 mt-2">
+              <div><b>สถานะล่าสุด:</b> <span class="fw-bold text-primary">${res.newStatus}</span></div>
+              <div><b>ความเคลื่อนไหวถัดไป:</b> ${res.nextStepMsg || '-'}</div>
+              <div class="text-success mt-1"><i class="fas fa-envelope-circle-check me-1"></i>ส่งอีเมลแจ้งเตือนทุกฝ่ายที่เกี่ยวข้องเรียบร้อยแล้ว</div>
+            </div>
+          `,
           showCancelButton: true,
           confirmButtonText: '<i class="fas fa-file-pdf me-1"></i>เปิดดู PDF ล่าสุด',
           cancelButtonText: 'ปิด',
