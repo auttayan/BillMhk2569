@@ -47,7 +47,7 @@
     }
 
     .app-shell {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       min-height: 100vh;
       background: var(--bg-app);
@@ -98,7 +98,6 @@
       font-size: 0.88rem;
     }
 
-    /* Alert Notification Banner for Pending Signatures */
     .pending-alert-banner {
       background: linear-gradient(135deg, #EF4444, #DC2626);
       color: #fff;
@@ -133,7 +132,6 @@
       cursor: pointer;
       transition: transform 0.18s ease, box-shadow 0.18s ease;
       border: 2px solid transparent;
-      position: relative;
     }
     .quick-item:hover, .quick-item.active {
       transform: translateY(-2px);
@@ -150,12 +148,7 @@
       justify-content: center;
       font-size: 1.15rem;
     }
-    .quick-label {
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--brand-dark);
-      line-height: 1.2;
-    }
+    .quick-label { font-size: 0.75rem; font-weight: 500; color: var(--brand-dark); line-height: 1.2; }
 
     .app-card {
       background: #fff;
@@ -186,6 +179,26 @@
       opacity: 0.14;
     }
 
+    /* Dashboard KPI Cards */
+    .kpi-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 14px 16px;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      height: 100%;
+    }
+    .kpi-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
     .legal-card {
       border-left: 4px solid var(--brand-amber);
       background: #FFFDF5;
@@ -212,25 +225,13 @@
       background: #E2E8F0;
       z-index: 1;
     }
-    .step-node {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      flex: 1;
-    }
+    .step-node { position: relative; z-index: 2; text-align: center; flex: 1; }
     .step-dot {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: #E2E8F0;
-      color: #94A3B8;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.72rem;
-      font-weight: 700;
-      border: 3px solid #fff;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      width: 26px; height: 26px; border-radius: 50%;
+      background: #E2E8F0; color: #94A3B8;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 700;
+      border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
     .step-node.done .step-dot { background: var(--brand-yellow); color: var(--brand-dark); }
     .step-node.current .step-dot { background: #2563EB; color: #fff; box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25); }
@@ -240,126 +241,64 @@
 
     /* Buttons */
     .btn-brand {
-      background: var(--brand-dark);
-      color: #fff;
-      border: none;
-      border-radius: 14px;
-      padding: 12px 20px;
-      font-weight: 500;
-      transition: all 0.2s;
+      background: var(--brand-dark); color: #fff; border: none;
+      border-radius: 14px; padding: 12px 20px; font-weight: 500; transition: all 0.2s;
     }
     .btn-brand:hover { background: #0F172A; color: var(--brand-yellow); transform: translateY(-1px); }
     .btn-yellow {
-      background: linear-gradient(135deg, #FFD54F, #FFB300);
-      color: var(--brand-dark);
-      border: none;
-      border-radius: 14px;
-      padding: 12px 20px;
-      font-weight: 600;
+      background: linear-gradient(135deg, #FFD54F, #FFB300); color: var(--brand-dark);
+      border: none; border-radius: 14px; padding: 12px 20px; font-weight: 600;
       box-shadow: 0 4px 12px rgba(255, 179, 0, 0.3);
     }
     .btn-yellow:hover { background: linear-gradient(135deg, #FFC107, #FFA000); color: #000; }
 
     .form-control, .form-select {
-      border-radius: 14px;
-      padding: 11px 14px;
-      border: 1.5px solid #E2E8F0;
-      font-size: 0.92rem;
+      border-radius: 14px; padding: 11px 14px; border: 1.5px solid #E2E8F0; font-size: 0.92rem;
     }
     .form-control:focus, .form-select:focus {
-      border-color: var(--brand-yellow);
-      box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.18);
+      border-color: var(--brand-yellow); box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.18);
     }
 
-    /* Camera Box */
     .camera-wrapper {
-      position: relative;
-      width: 100%;
-      max-width: 340px;
-      margin: 0 auto;
-      border-radius: 22px;
-      overflow: hidden;
-      background: #0F172A;
-      aspect-ratio: 4 / 3;
-      border: 3px solid var(--brand-yellow);
+      position: relative; width: 100%; max-width: 340px; margin: 0 auto;
+      border-radius: 22px; overflow: hidden; background: #0F172A;
+      aspect-ratio: 4 / 3; border: 3px solid var(--brand-yellow);
     }
     .camera-wrapper video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
     .face-guide {
-      position: absolute;
-      inset: 14% 22%;
-      border: 2.5px dashed rgba(255, 193, 7, 0.9);
-      border-radius: 50%;
-      pointer-events: none;
-      box-shadow: 0 0 0 999px rgba(15, 23, 42, 0.35);
+      position: absolute; inset: 14% 22%;
+      border: 2.5px dashed rgba(255, 193, 7, 0.9); border-radius: 50%;
+      pointer-events: none; box-shadow: 0 0 0 999px rgba(15, 23, 42, 0.35);
     }
 
-    /* Signature Pad */
-    .sig-box {
-      border: 2px dashed #CBD5E1;
-      border-radius: 16px;
-      background: #FFFDF7;
-      position: relative;
-      touch-action: none;
-    }
+    .sig-box { border: 2px dashed #CBD5E1; border-radius: 16px; background: #FFFDF7; position: relative; touch-action: none; }
     .sig-canvas { width: 100%; height: 170px; display: block; border-radius: 14px; cursor: crosshair; }
 
     /* Bottom Navigation */
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 960px;
-      background: #ffffff;
-      border-top: 1px solid #E2E8F0;
-      border-top-left-radius: 22px;
-      border-top-right-radius: 22px;
-      display: flex;
-      justify-content: space-around;
-      padding: 10px 6px 12px;
-      box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.07);
-      z-index: 1030;
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 980px; background: #ffffff;
+      border-top: 1px solid #E2E8F0; border-top-left-radius: 22px; border-top-right-radius: 22px;
+      display: flex; justify-content: space-around; padding: 10px 6px 12px;
+      box-shadow: 0 -6px 24px rgba(15, 23, 42, 0.07); z-index: 1030;
     }
     .nav-tab {
-      border: none;
-      background: none;
-      color: var(--brand-muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      font-size: 0.7rem;
-      font-weight: 500;
-      gap: 3px;
-      padding: 4px 10px;
-      border-radius: 12px;
-      transition: all 0.2s;
-      position: relative;
+      border: none; background: none; color: var(--brand-muted);
+      display: flex; flex-direction: column; align-items: center;
+      font-size: 0.7rem; font-weight: 500; gap: 3px; padding: 4px 10px;
+      border-radius: 12px; transition: all 0.2s; position: relative;
     }
     .nav-tab i { font-size: 1.15rem; }
     .nav-tab.active { color: var(--brand-dark); background: var(--brand-yellow-soft); font-weight: 600; }
     .nav-tab.active i { color: #D97706; }
     .nav-dot-badge {
-      position: absolute;
-      top: 0;
-      right: 4px;
-      background: #EF4444;
-      color: #fff;
-      font-size: 0.62rem;
-      min-width: 17px;
-      height: 17px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
+      position: absolute; top: 0; right: 4px; background: #EF4444; color: #fff;
+      font-size: 0.62rem; min-width: 17px; height: 17px; border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center; font-weight: 700;
     }
 
     .auth-screen {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between;
       background: linear-gradient(180deg, #FFD54F 0%, #FFC107 36%, #F8FAFC 36%, #F8FAFC 100%);
       padding: 20px 16px 30px;
     }
@@ -371,12 +310,9 @@
     .st-approved { background: #DCFCE7; color: #15803D; }
     .st-rejected { background: #FEE2E2; color: #B91C1C; }
 
-    .chain-box {
-      background: #FFFDF5;
-      border: 1px solid #FDE68A;
-      border-radius: 16px;
-      padding: 14px;
-    }
+    .chain-box { background: #FFFDF5; border: 1px solid #FDE68A; border-radius: 16px; padding: 14px; }
+    .table-report th { background: #FFF8E1 !important; color: #1E293B; font-weight: 600; font-size: 0.82rem; white-space: nowrap; }
+    .table-report td { font-size: 0.82rem; vertical-align: middle; }
   </style>
 </head>
 <body>
@@ -389,7 +325,7 @@
       <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Seal_of_the_Ministry_of_Culture_of_Thailand.svg/1920px-Seal_of_the_Ministry_of_Culture_of_Thailand.svg.png?utm_source=th.wikipedia.org&utm_campaign=index&utm_content=thumbnail"
            alt="ตราประจำกระทรวงวัฒนธรรม" style="height: 76px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.18));" />
       <h4 class="fw-bold mt-2 mb-0">Fuel E-Sign สวจ.มหาสารคาม</h4>
-      <p class="small mb-2 opacity-75">ระบบขออนุมัติบิลน้ำมันและลงนามอิเล็กทรอนิกส์ (4 ลำดับขั้น)</p>
+      <p class="small mb-2 opacity-75">ระบบขออนุมัติบิลน้ำมัน ลงนามอิเล็กทรอนิกส์ และรายงานสรุป</p>
       <button type="button" class="btn btn-sm btn-dark rounded-pill px-3" onclick="showLegalModal()">
         <i class="fas fa-scale-balanced text-warning me-1"></i>ข้อกฎหมายและระเบียบที่เกี่ยวข้อง
       </button>
@@ -507,7 +443,7 @@
           <div class="form-check bg-light rounded-3 p-2 ps-4 mb-2 small">
             <input class="form-check-input" type="checkbox" id="pdpaConsent" required />
             <label class="form-check-label text-muted" for="pdpaConsent">
-              ข้าพเจ้ายินยอมให้จัดเก็บข้อมูลส่วนบุคคล อีเมล และข้อมูลชีวภาพ (Face Descriptor) เพื่อใช้ยืนยันตัวตนและลงนามอิเล็กทรอนิกส์ตาม <a href="javascript:void(0)" class="text-warning fw-semibold" onclick="showLegalModal()">พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (PDPA)</a>
+              ข้าพเจ้ายินยอมให้จัดเก็บข้อมูลส่วนบุคคล อีเมล และข้อมูลชีวภาพ (Face Descriptor) ตาม <a href="javascript:void(0)" class="text-warning fw-semibold" onclick="showLegalModal()">พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (PDPA)</a>
             </label>
           </div>
 
@@ -537,7 +473,7 @@
           </div>
         </div>
         <div class="d-flex gap-2">
-          <div class="avatar-pill" onclick="showLegalModal()" title="ข้อกฎหมายที่เกี่ยวข้อง">
+          <div class="avatar-pill" onclick="switchView('legal')" title="ข้อกฎหมายที่เกี่ยวข้อง">
             <i class="fas fa-scale-balanced text-warning"></i>
           </div>
           <div class="avatar-pill" onclick="switchView('profile')" title="โปรไฟล์ผู้ใช้">
@@ -569,9 +505,9 @@
           <div class="quick-icon" style="background: #DBEAFE; color: #2563EB;"><i class="fas fa-file-signature"></i></div>
           <div class="quick-label">รอลงนาม <span id="badgePendingCount" class="badge bg-danger rounded-pill">0</span></div>
         </div>
-        <div class="quick-item" id="qa-legal" onclick="switchView('legal')">
-          <div class="quick-icon" style="background: #F3E8FF; color: #7C3AED;"><i class="fas fa-scale-balanced"></i></div>
-          <div class="quick-label">ข้อกฎหมาย</div>
+        <div class="quick-item" id="qa-report" onclick="switchView('report')">
+          <div class="quick-icon" style="background: #F3E8FF; color: #7C3AED;"><i class="fas fa-chart-pie"></i></div>
+          <div class="quick-label">แดชบอร์ด/พิมพ์</div>
         </div>
       </div>
     </header>
@@ -580,7 +516,6 @@
 
       <!-- VIEW 1: HOME -->
       <section id="view-home">
-        <!-- แถบแจ้งเตือนเด่นชัดเมื่อมีเอกสารรอท่านลงนาม -->
         <div id="homePendingBanner" class="pending-alert-banner d-none" onclick="switchView('sign')">
           <div class="d-flex align-items-center gap-3">
             <div class="bg-white text-danger rounded-circle d-flex align-items-center justify-content-center" style="width:42px; height:42px; flex-shrink:0;">
@@ -595,18 +530,23 @@
         </div>
 
         <div class="summary-banner">
-          <div class="d-flex justify-content-between align-items-center">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
             <div>
-              <div class="small fw-medium opacity-75">ยอดขออนุมัติบิลน้ำมันสะสม</div>
+              <div class="small fw-medium opacity-75">ยอดขออนุมัติบิลน้ำมันสะสมทั้งหมด</div>
               <h2 class="fw-bold mb-1" id="statTotalMoney">0.00 ฿</h2>
               <div class="small">
                 <span class="badge bg-dark text-warning rounded-pill me-1" id="statTotalCount">0 รายการ</span>
                 <span class="badge bg-white text-dark rounded-pill" id="statApprovedCount">อนุมัติแล้ว 0</span>
               </div>
             </div>
-            <button class="btn btn-brand btn-sm rounded-pill px-3" onclick="switchView('create')">
-              <i class="fas fa-plus me-1"></i>สร้างคำขอ
-            </button>
+            <div class="d-flex gap-2">
+              <button class="btn btn-light btn-sm rounded-pill px-3 fw-semibold" onclick="switchView('report')">
+                <i class="fas fa-chart-column text-warning me-1"></i>แดชบอร์ด
+              </button>
+              <button class="btn btn-brand btn-sm rounded-pill px-3" onclick="switchView('create')">
+                <i class="fas fa-plus me-1"></i>สร้างคำขอ
+              </button>
+            </div>
           </div>
         </div>
 
@@ -666,7 +606,6 @@
                 <textarea class="form-control" id="reqWorkDetail" rows="3" placeholder="ระบุภารกิจ สถานที่ปฏิบัติงาน..." required></textarea>
               </div>
 
-              <!-- สายการลงนามดึงจากฐานข้อมูลผู้ลงทะเบียน -->
               <div class="col-12">
                 <div class="chain-box">
                   <div class="fw-bold small text-dark mb-2">
@@ -695,7 +634,6 @@
                 </div>
               </div>
 
-              <!-- ลายเซ็นผู้ขอเบิก (ขั้นที่ 1) -->
               <div class="col-12">
                 <div class="d-flex justify-content-between align-items-center mb-1">
                   <label class="form-label small fw-semibold mb-0">
@@ -730,7 +668,145 @@
         <div id="pendingSignList"></div>
       </section>
 
-      <!-- VIEW 4: HISTORY -->
+      <!-- VIEW 4: DASHBOARD & PRINTABLE SUMMARY REPORTS -->
+      <section id="view-report" class="d-none">
+        <div class="app-card p-3 mb-3">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <div>
+              <h5 class="fw-bold mb-0"><i class="fas fa-chart-line text-warning me-2"></i>Dashboard & รายงานสรุปค่าน้ำมัน</h5>
+              <div class="small text-muted">รองรับการดูสถิติและสั่งพิมพ์รายงาน A4 รายเดือน / รายปี / รายปีงบประมาณ</div>
+            </div>
+            <button class="btn btn-brand btn-sm rounded-pill px-3" onclick="printSummaryReport()">
+              <i class="fas fa-print text-warning me-1"></i>พิมพ์รายงานสรุป (A4)
+            </button>
+          </div>
+
+          <!-- Filter Controls -->
+          <div class="row g-2 align-items-end">
+            <div class="col-md-3 col-6">
+              <label class="form-label small fw-medium mb-1">รูปแบบรายงาน</label>
+              <select class="form-select form-select-sm" id="repType" onchange="onReportTypeChange()">
+                <option value="monthly">รายเดือน</option>
+                <option value="yearly">รายปีปฏิทิน (พ.ศ.)</option>
+                <option value="fiscal" selected>รายปีงบประมาณ (พ.ศ.)</option>
+              </select>
+            </div>
+
+            <div class="col-md-3 col-6 d-none" id="repMonthWrap">
+              <label class="form-label small fw-medium mb-1">เดือน</label>
+              <select class="form-select form-select-sm" id="repMonth" onchange="renderDashboardReport()">
+                <option value="1">มกราคม</option><option value="2">กุมภาพันธ์</option>
+                <option value="3">มีนาคม</option><option value="4">เมษายน</option>
+                <option value="5">พฤษภาคม</option><option value="6">มิถุนายน</option>
+                <option value="7">กรกฎาคม</option><option value="8">สิงหาคม</option>
+                <option value="9">กันยายน</option><option value="10">ตุลาคม</option>
+                <option value="11">พฤศจิกายน</option><option value="12">ธันวาคม</option>
+              </select>
+            </div>
+
+            <div class="col-md-3 col-6">
+              <label class="form-label small fw-medium mb-1" id="repYearLabel">ปีงบประมาณ (พ.ศ.)</label>
+              <select class="form-select form-select-sm" id="repYear" onchange="renderDashboardReport()"></select>
+            </div>
+
+            <div class="col-md-3 col-6">
+              <label class="form-label small fw-medium mb-1">สถานะเอกสาร</label>
+              <select class="form-select form-select-sm" id="repStatus" onchange="renderDashboardReport()">
+                <option value="ALL">ทุกสถานะ</option>
+                <option value="APPROVED">เฉพาะที่อนุมัติแล้ว</option>
+                <option value="PENDING">อยู่ระหว่างดำเนินการ</option>
+              </select>
+            </div>
+          </div>
+          <div class="small text-primary fw-medium mt-2" id="repPeriodSubtitle"></div>
+        </div>
+
+        <!-- 4 KPI Cards -->
+        <div class="row g-2 mb-3">
+          <div class="col-6 col-md-3">
+            <div class="kpi-card">
+              <div class="kpi-icon" style="background:#FEF3C7; color:#D97706;"><i class="fas fa-baht-sign"></i></div>
+              <div class="small text-muted">ยอดเบิกรวม</div>
+              <div class="fw-bold fs-5 text-dark" id="kpiMoney">0.00</div>
+              <div class="small text-muted">บาท</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="kpi-card">
+              <div class="kpi-icon" style="background:#DBEAFE; color:#2563EB;"><i class="fas fa-file-invoice"></i></div>
+              <div class="small text-muted">จำนวนคำขอ</div>
+              <div class="fw-bold fs-5 text-dark" id="kpiCount">0</div>
+              <div class="small text-muted">รายการ</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="kpi-card">
+              <div class="kpi-icon" style="background:#DCFCE7; color:#16A34A;"><i class="fas fa-road"></i></div>
+              <div class="small text-muted">ระยะทางรวม</div>
+              <div class="fw-bold fs-5 text-dark" id="kpiDist">0</div>
+              <div class="small text-muted">กิโลเมตร</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="kpi-card">
+              <div class="kpi-icon" style="background:#F3E8FF; color:#7C3AED;"><i class="fas fa-check-double"></i></div>
+              <div class="small text-muted">อนุมัติแล้ว</div>
+              <div class="fw-bold fs-5 text-dark" id="kpiApproved">0</div>
+              <div class="small text-muted" id="kpiApprovedPct">0%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 Interactive Charts -->
+        <div class="row g-3 mb-3">
+          <div class="col-lg-7">
+            <div class="app-card p-3 mb-0 h-100">
+              <h6 class="fw-bold mb-2 small"><i class="fas fa-chart-bar text-warning me-1"></i>กราฟสรุปยอดค่าน้ำมันเชื้อเพลิง (บาท)</h6>
+              <div style="height: 240px; position: relative;">
+                <canvas id="chartSpendingBar"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="app-card p-3 mb-0 h-100">
+              <h6 class="fw-bold mb-2 small"><i class="fas fa-chart-doughnut text-warning me-1"></i>สัดส่วนยอดเบิกตามกลุ่มงาน</h6>
+              <div style="height: 240px; position: relative;">
+                <canvas id="chartWorkgroupDoughnut"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Report Table Preview -->
+        <div class="app-card p-3">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h6 class="fw-bold mb-0"><i class="fas fa-table text-warning me-2"></i>ตารางรายการสรุปสำหรับพิมพ์</h6>
+            <button class="btn btn-sm btn-yellow rounded-pill px-3" onclick="printSummaryReport()">
+              <i class="fas fa-print me-1"></i>สั่งพิมพ์
+            </button>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-bordered table-hover table-report mb-0">
+              <thead>
+                <tr class="text-center">
+                  <th>ลำดับ</th>
+                  <th>วันที่</th>
+                  <th>เลขที่</th>
+                  <th>ผู้ขอเบิก / กลุ่มงาน</th>
+                  <th>ทะเบียนรถ</th>
+                  <th>ระยะทาง (กม.)</th>
+                  <th>จำนวนเงิน (บาท)</th>
+                  <th>สถานะ</th>
+                </tr>
+              </thead>
+              <tbody id="reportTableBody"></tbody>
+              <tfoot id="reportTableFoot"></tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: HISTORY -->
       <section id="view-history" class="d-none">
         <div class="app-card p-3 mb-3">
           <div class="row g-2">
@@ -753,7 +829,7 @@
         <div id="allHistoryList"></div>
       </section>
 
-      <!-- VIEW 5: LEGAL -->
+      <!-- VIEW 6: LEGAL -->
       <section id="view-legal" class="d-none">
         <div class="app-card">
           <h5 class="fw-bold mb-1"><i class="fas fa-scale-balanced text-warning me-2"></i>คำแนะนำด้านข้อกฎหมายและระเบียบที่เกี่ยวข้อง</h5>
@@ -762,36 +838,31 @@
           <div class="legal-card">
             <div class="fw-bold text-dark mb-1">1. พ.ร.บ. ว่าด้วยธุรกรรมทางอิเล็กทรอนิกส์ พ.ศ. 2544 และที่แก้ไขเพิ่มเติม</div>
             <div class="small text-muted">
-              • <b>มาตรา 9 (ลายมือชื่ออิเล็กทรอนิกส์):</b> ลายมือชื่อที่วาดบนหน้าจอพร้อมระบบยืนยันตัวตนและการประทับเวลา (Timestamp) มีผลทางกฎหมายเทียบเท่าลายมือชื่อบนกระดาษ<br/>
-              • <b>ข้อควรระวัง:</b> ห้ามมิให้ผู้อื่นใช้บัญชีหรือลงนามแทนโดยเด็ดขาด
+              • <b>มาตรา 9 (ลายมือชื่ออิเล็กทรอนิกส์):</b> ลายมือชื่อที่วาดบนหน้าจอพร้อมระบบยืนยันตัวตนและการประทับเวลา (Timestamp) มีผลทางกฎหมายเทียบเท่าลายมือชื่อบนกระดาษ ห้ามให้ผู้อื่นลงนามแทนโดยเด็ดขาด
             </div>
           </div>
-
           <div class="legal-card">
             <div class="fw-bold text-dark mb-1">2. พ.ร.บ. การปฏิบัติราชการทางอิเล็กทรอนิกส์ พ.ศ. 2565</div>
             <div class="small text-muted">
               • รองรับให้หน่วยงานของรัฐจัดทำ ส่ง รับ และเก็บรักษาเอกสารทางราชการรวมถึงการอนุมัติตามลำดับขั้น (ผู้ขอ → ผอ.กลุ่ม → หัวหน้าเจ้าหน้าที่ → ผู้บังคับบัญชา) ในรูปแบบอิเล็กทรอนิกส์ได้โดยชอบด้วยกฎหมาย
             </div>
           </div>
-
           <div class="legal-card">
             <div class="fw-bold text-dark mb-1">3. พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)</div>
             <div class="small text-muted">
               • <b>มาตรา 26 (ข้อมูลชีวภาพ):</b> การสแกนใบหน้าต้องได้รับความยินยอมโดยชัดแจ้ง ระบบจัดเก็บเฉพาะค่าคณิตศาสตร์ (Face Descriptor) เพื่อเทียบยืนยันตัวตน ไม่เก็บรูปถ่ายใบหน้าลงในฐานข้อมูล
             </div>
           </div>
-
           <div class="legal-card">
             <div class="fw-bold text-dark mb-1">4. ระเบียบกระทรวงการคลังฯ พ.ศ. 2562 และระเบียบสำนักนายกรัฐมนตรีว่าด้วยรถราชการ</div>
             <div class="small text-muted">
-              • ต้องระบุทะเบียนรถ เลขไมล์ ระยะทาง และภารกิจตามความเป็นจริง<br/>
-              • แบบฟอร์ม PDF ที่ได้รับการอนุมัติครบทั้ง 4 ขั้นตอนแล้ว <b>ต้องพิมพ์หรือส่งแนบคู่กับใบเสร็จรับเงิน/บิลน้ำมันฉบับจริง</b> เพื่อประกอบการเบิกจ่ายและตรวจสอบจาก สตง.
+              • ต้องระบุทะเบียนรถ เลขไมล์ ระยะทาง และภารกิจตามความเป็นจริง และแบบฟอร์ม PDF ที่อนุมัติครบ 4 ขั้นตอนแล้ว <b>ต้องพิมพ์หรือส่งแนบคู่กับใบเสร็จรับเงิน/บิลน้ำมันฉบับจริง</b> เพื่อประกอบการเบิกจ่ายและตรวจสอบจาก สตง.
             </div>
           </div>
         </div>
       </section>
 
-      <!-- VIEW 6: PROFILE -->
+      <!-- VIEW 7: PROFILE -->
       <section id="view-profile" class="d-none">
         <div class="app-card text-center">
           <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle"
@@ -804,20 +875,16 @@
 
           <div class="text-start bg-light rounded-4 p-3 small mb-3">
             <div class="d-flex justify-content-between py-1 border-bottom">
-              <span class="text-muted">อีเมลแจ้งเตือน</span>
-              <span class="fw-medium" id="profEmail">-</span>
+              <span class="text-muted">อีเมลแจ้งเตือน</span><span class="fw-medium" id="profEmail">-</span>
             </div>
             <div class="d-flex justify-content-between py-1 border-bottom">
-              <span class="text-muted">กลุ่มงาน</span>
-              <span class="fw-medium" id="profWorkgroup">-</span>
+              <span class="text-muted">กลุ่มงาน</span><span class="fw-medium" id="profWorkgroup">-</span>
             </div>
             <div class="d-flex justify-content-between py-1 border-bottom">
-              <span class="text-muted">ชื่อผู้ใช้</span>
-              <span class="fw-medium" id="profUsername">-</span>
+              <span class="text-muted">ชื่อผู้ใช้</span><span class="fw-medium" id="profUsername">-</span>
             </div>
             <div class="d-flex justify-content-between py-1">
-              <span class="text-muted">หน่วยงาน</span>
-              <span class="fw-medium">สวจ.มหาสารคาม</span>
+              <span class="text-muted">หน่วยงาน</span><span class="fw-medium">สวจ.มหาสารคาม</span>
             </div>
           </div>
 
@@ -841,11 +908,11 @@
         <span id="navPendingBadge" class="nav-dot-badge d-none">0</span>
         <i class="fas fa-signature"></i><span>ลงนาม</span>
       </button>
+      <button class="nav-tab" id="nav-report" onclick="switchView('report')">
+        <i class="fas fa-chart-pie"></i><span>รายงาน</span>
+      </button>
       <button class="nav-tab" id="nav-history" onclick="switchView('history')">
         <i class="fas fa-folder-open"></i><span>แบบฟอร์ม</span>
-      </button>
-      <button class="nav-tab" id="nav-legal" onclick="switchView('legal')">
-        <i class="fas fa-scale-balanced"></i><span>กฎหมาย</span>
       </button>
     </nav>
   </div>
@@ -899,38 +966,33 @@
   </div>
 </div>
 
-<!-- Scripts: Bootstrap, SweetAlert2, Canvas-Confetti, Face-api.js -->
+<!-- Scripts: Bootstrap, SweetAlert2, Canvas-Confetti, Chart.js, Face-api.js -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
 
 <script>
   // ================= CONFIG =================
   const GAS_URL = 'https://script.google.com/macros/s/AKfycbyFig7OqVOe9kL1RYQXnnhzAv6cblxhKoqnbtbCQVLeQ4jyYIrJdyUXTMwuQ-pFwd7z/exec';
+  const LOGO_URL = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Seal_of_the_Ministry_of_Culture_of_Thailand.svg/1920px-Seal_of_the_Ministry_of_Culture_of_Thailand.svg.png?utm_source=th.wikipedia.org&utm_campaign=index&utm_content=thumbnail';
   const FACE_MODEL_URL = 'https://cdn.jsdelivr.net/gh/justadudewhohacks/face-api.js@0.22.2/weights';
+  const THAI_MONTHS_SHORT = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+  const THAI_MONTHS_FULL = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
 
-  // ================= SWEETALERT2 ENHANCED HELPERS =================
+  // ================= SWEETALERT2 HELPERS =================
   const Toast = Swal.mixin({
-    toast: true,
-    position: 'top-end',
-    showConfirmButton: false,
-    timer: 2800,
-    timerProgressBar: true,
+    toast: true, position: 'top-end', showConfirmButton: false,
+    timer: 2800, timerProgressBar: true,
     showClass: { popup: 'animate__animated animate__fadeInRight animate__faster' },
-    hideClass: { popup: 'animate__animated animate__fadeOutRight animate__faster' },
-    didOpen: (toast) => {
-      toast.addEventListener('mouseenter', Swal.stopTimer);
-      toast.addEventListener('mouseleave', Swal.resumeTimer);
-    }
+    hideClass: { popup: 'animate__animated animate__fadeOutRight animate__faster' }
   });
 
   function showLoadingSwal(title, htmlText = 'กรุณารอสักครู่ ระบบกำลังดำเนินการ...') {
     Swal.fire({
-      title: title,
-      html: `<div class="small text-muted mt-1">${htmlText}</div>`,
-      allowOutsideClick: false,
-      allowEscapeKey: false,
+      title, html: `<div class="small text-muted mt-1">${htmlText}</div>`,
+      allowOutsideClick: false, allowEscapeKey: false,
       backdrop: 'rgba(15, 23, 42, 0.55)',
       showClass: { popup: 'animate__animated animate__zoomIn animate__faster' },
       didOpen: () => Swal.showLoading()
@@ -967,7 +1029,7 @@
         <div class="text-start small" style="max-height: 58vh; overflow-y: auto; padding-right: 4px;">
           <div class="p-2 mb-2 rounded-3" style="background:#FFFDF5; border-left:4px solid #FFB300;">
             <strong>1. พ.ร.บ. ธุรกรรมทางอิเล็กทรอนิกส์ พ.ศ. 2544 (มาตรา 9)</strong><br/>
-            ลายมือชื่ออิเล็กทรอนิกส์พร้อมระบบยืนยันตัวตนและประทับเวลา มีผลสมบูรณ์ตามกฎหมายเทียบเท่าลายมือชื่อบนกระดาษ ห้ามให้ผู้อื่นลงนามแทน
+            ลายมือชื่ออิเล็กทรอนิกส์พร้อมระบบยืนยันตัวตนและประทับเวลา มีผลสมบูรณ์ตามกฎหมายเทียบเท่าลายมือชื่อบนกระดาษ
           </div>
           <div class="p-2 mb-2 rounded-3" style="background:#FFFDF5; border-left:4px solid #FFB300;">
             <strong>2. พ.ร.บ. ปฏิบัติราชการทางอิเล็กทรอนิกส์ พ.ศ. 2565</strong><br/>
@@ -992,6 +1054,7 @@
   // ================= STATE =================
   let currentUser = null;
   let allRequests = [];
+  let filteredReportRows = [];
   let registeredDirectors = [];
   let registeredChiefs = [];
   let registeredBosses = [];
@@ -1001,12 +1064,17 @@
   let faceScanInterval = null;
   let signModalInstance = null;
   let hasAlertedPendingOnce = false;
+  let barChartInstance = null;
+  let doughnutChartInstance = null;
   const sigPads = {};
 
   document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('reqDate').value = new Date().toISOString().split('T')[0];
-    signModalInstance = new bootstrap.Modal(document.getElementById('signModal'));
+    const now = new Date();
+    document.getElementById('reqDate').value = now.toISOString().split('T')[0];
+    document.getElementById('repMonth').value = (now.getMonth() + 1).toString();
+    initReportYearOptions();
 
+    signModalInstance = new bootstrap.Modal(document.getElementById('signModal'));
     initSignaturePad('reqSigPad');
     initSignaturePad('modalSigPad');
 
@@ -1021,6 +1089,21 @@
     document.getElementById('fuelRequestForm').addEventListener('submit', handleSubmitFuelRequest);
     document.getElementById('signModal').addEventListener('shown.bs.modal', () => resizeCanvas('modalSigPad'));
   });
+
+  function initReportYearOptions() {
+    const now = new Date();
+    const curYearBE = now.getFullYear() + 543;
+    const curFiscalBE = (now.getMonth() + 1 >= 10) ? curYearBE + 1 : curYearBE;
+    const sel = document.getElementById('repYear');
+    sel.innerHTML = '';
+    for (let y = curFiscalBE + 1; y >= curYearBE - 4; y--) {
+      const opt = document.createElement('option');
+      opt.value = y;
+      opt.textContent = `พ.ศ. ${y}`;
+      if (y === curFiscalBE) opt.selected = true;
+      sel.appendChild(opt);
+    }
+  }
 
   // ================= API CALL =================
   async function callGasApi(action, data = {}) {
@@ -1146,8 +1229,7 @@
                 icon: 'success',
                 title: `ยินดีต้อนรับคุณ ${currentUser.fullName}`,
                 text: `ยืนยันตัวตนด้วยใบหน้าสำเร็จ (${currentUser.role})`,
-                timer: 1800,
-                showConfirmButton: false,
+                timer: 1800, showConfirmButton: false,
                 showClass: { popup: 'animate__animated animate__tada' }
               });
               enterMainApp();
@@ -1188,11 +1270,9 @@
         document.getElementById('registerForm').reset();
         fireConfetti();
         Swal.fire({
-          icon: 'success',
-          title: 'ลงทะเบียนสำเร็จ!',
+          icon: 'success', title: 'ลงทะเบียนสำเร็จ!',
           html: `ระบบได้ส่งอีเมลยืนยันไปที่ <b>${currentUser.email}</b> เรียบร้อยแล้ว`,
-          confirmButtonText: 'เข้าสู่ระบบทันที',
-          confirmButtonColor: '#FFB300',
+          confirmButtonText: 'เข้าสู่ระบบทันที', confirmButtonColor: '#FFB300',
           showClass: { popup: 'animate__animated animate__bounceIn' }
         });
         enterMainApp();
@@ -1229,12 +1309,9 @@
 
   function logout() {
     Swal.fire({
-      title: 'ต้องการออกจากระบบ?',
-      icon: 'question',
-      showCancelButton: true,
-      confirmButtonText: 'ออกจากระบบ',
-      cancelButtonText: 'ยกเลิก',
-      confirmButtonColor: '#EF4444'
+      title: 'ต้องการออกจากระบบ?', icon: 'question',
+      showCancelButton: true, confirmButtonText: 'ออกจากระบบ',
+      cancelButtonText: 'ยกเลิก', confirmButtonColor: '#EF4444'
     }).then(r => {
       if (r.isConfirmed) {
         localStorage.removeItem('fuel_esign_user');
@@ -1270,7 +1347,7 @@
   }
 
   function switchView(viewName) {
-    ['home', 'create', 'sign', 'history', 'legal', 'profile'].forEach(v => {
+    ['home', 'create', 'sign', 'report', 'history', 'legal', 'profile'].forEach(v => {
       document.getElementById(`view-${v}`).classList.toggle('d-none', v !== viewName);
       const nav = document.getElementById(`nav-${v}`);
       if (nav) nav.classList.toggle('active', v === viewName);
@@ -1278,6 +1355,7 @@
       if (qa) qa.classList.toggle('active', v === viewName);
     });
     if (viewName === 'create') setTimeout(() => resizeCanvas('reqSigPad'), 80);
+    if (viewName === 'report') setTimeout(() => renderDashboardReport(), 60);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -1290,7 +1368,7 @@
     sel.innerHTML = `<option value="" disabled selected>เลือก${emptyLabel}</option>`;
     list.forEach((p, idx) => {
       const opt = document.createElement('option');
-      opt.value = idx; // เก็บ index เพื่อดึงทั้ง name และ email ได้แม่นยำ
+      opt.value = idx;
       opt.textContent = `${p.name} (${p.position})`;
       sel.appendChild(opt);
     });
@@ -1313,7 +1391,6 @@
           carSelect.appendChild(opt);
         });
 
-        // ดึงรายชื่อผู้ลงนามแต่ละขั้นจากฐานข้อมูลผู้ลงทะเบียน
         registeredDirectors = initRes.directors || [];
         registeredChiefs = initRes.chiefs || [];
         registeredBosses = initRes.bosses || [];
@@ -1325,14 +1402,314 @@
 
       if (reqRes.status === 'success') {
         allRequests = reqRes.requests || [];
-        updateDashboard();
+        updateHomeSummary();
         renderPendingSignList();
         renderHistoryList();
+        renderDashboardReport();
         if (showToast) Toast.fire({ icon: 'success', title: 'อัปเดตข้อมูลล่าสุดเรียบร้อยแล้ว' });
       }
     } catch (err) {
       console.error(err);
     }
+  }
+
+  // ================= DASHBOARD & PRINTABLE SUMMARY REPORTS =================
+  function onReportTypeChange() {
+    const type = document.getElementById('repType').value;
+    document.getElementById('repMonthWrap').classList.toggle('d-none', type !== 'monthly');
+    document.getElementById('repYearLabel').textContent =
+      type === 'fiscal' ? 'ปีงบประมาณ (พ.ศ.)' : 'ปีปฏิทิน (พ.ศ.)';
+    renderDashboardReport();
+  }
+
+  function getReportPeriodInfo() {
+    const type = document.getElementById('repType').value;
+    const year = parseInt(document.getElementById('repYear').value, 10);
+    const month = parseInt(document.getElementById('repMonth').value, 10);
+    const statusMode = document.getElementById('repStatus').value;
+
+    let title = '';
+    let subtitle = '';
+    if (type === 'monthly') {
+      title = `รายงานสรุปการขออนุมัติเบิกจ่ายค่าน้ำมันเชื้อเพลิง ประจำเดือน${THAI_MONTHS_FULL[month - 1]} พ.ศ. ${year}`;
+      subtitle = `ช่วงเวลา: เดือน${THAI_MONTHS_FULL[month - 1]} พ.ศ. ${year}`;
+    } else if (type === 'yearly') {
+      title = `รายงานสรุปการขออนุมัติเบิกจ่ายค่าน้ำมันเชื้อเพลิง ประจำปี พ.ศ. ${year}`;
+      subtitle = `ช่วงเวลา: 1 มกราคม ${year} – 31 ธันวาคม ${year}`;
+    } else {
+      title = `รายงานสรุปการขออนุมัติเบิกจ่ายค่าน้ำมันเชื้อเพลิง ประจำปีงบประมาณ พ.ศ. ${year}`;
+      subtitle = `ช่วงเวลา: 1 ตุลาคม ${year - 1} – 30 กันยายน ${year} (ปีงบประมาณ ${year})`;
+    }
+
+    const statusLabel = statusMode === 'APPROVED' ? 'เฉพาะรายการที่อนุมัติแล้ว' :
+                        statusMode === 'PENDING' ? 'เฉพาะรายการอยู่ระหว่างดำเนินการ' : 'ทุกรายการ';
+    return { type, year, month, statusMode, title, subtitle: `${subtitle} | ${statusLabel}` };
+  }
+
+  function renderDashboardReport() {
+    const info = getReportPeriodInfo();
+    document.getElementById('repPeriodSubtitle').innerHTML = `<i class="fas fa-calendar-check me-1"></i>${info.subtitle}`;
+
+    filteredReportRows = allRequests.filter(r => {
+      let matchTime = false;
+      if (info.type === 'monthly') {
+        matchTime = (r.yearBE === info.year && r.monthNum === info.month);
+      } else if (info.type === 'yearly') {
+        matchTime = (r.yearBE === info.year);
+      } else {
+        matchTime = (r.fiscalYearBE === info.year);
+      }
+
+      let matchStatus = true;
+      if (info.statusMode === 'APPROVED') matchStatus = (r.status === 'อนุมัติแล้ว');
+      else if (info.statusMode === 'PENDING') matchStatus = (r.status !== 'อนุมัติแล้ว' && r.status !== 'ไม่อนุมัติ' && r.status !== 'ส่งกลับแก้ไข');
+
+      return matchTime && matchStatus;
+    });
+
+    // คำนวณ KPI
+    const totalMoney = filteredReportRows.reduce((s, r) => s + Number(r.money || 0), 0);
+    const totalDist = filteredReportRows.reduce((s, r) => s + Number(r.distanceKm || 0), 0);
+    const approvedCount = filteredReportRows.filter(r => r.status === 'อนุมัติแล้ว').length;
+    const pct = filteredReportRows.length ? Math.round((approvedCount / filteredReportRows.length) * 100) : 0;
+
+    document.getElementById('kpiMoney').textContent = totalMoney.toLocaleString('th-TH', { minimumFractionDigits: 2 });
+    document.getElementById('kpiCount').textContent = filteredReportRows.length.toLocaleString('th-TH');
+    document.getElementById('kpiDist').textContent = totalDist.toLocaleString('th-TH', { maximumFractionDigits: 1 });
+    document.getElementById('kpiApproved').textContent = approvedCount.toLocaleString('th-TH');
+    document.getElementById('kpiApprovedPct').textContent = `คิดเป็น ${pct}%`;
+
+    // วาดตาราง
+    const tbody = document.getElementById('reportTableBody');
+    const tfoot = document.getElementById('reportTableFoot');
+    if (filteredReportRows.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">ไม่พบข้อมูลในช่วงเวลาที่เลือก</td></tr>';
+      tfoot.innerHTML = '';
+    } else {
+      tbody.innerHTML = filteredReportRows.map((r, i) => `
+        <tr>
+          <td class="text-center">${i + 1}</td>
+          <td class="text-nowrap">${r.date}</td>
+          <td class="text-nowrap fw-medium">${r.requestId}</td>
+          <td>${r.name}<br/><span class="text-muted" style="font-size:0.74rem;">${r.workgroup}</span></td>
+          <td class="text-nowrap">${r.carId}</td>
+          <td class="text-end">${Number(r.distanceKm || 0).toLocaleString('th-TH', { maximumFractionDigits: 1 })}</td>
+          <td class="text-end fw-semibold">${Number(r.money || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })}</td>
+          <td class="text-center"><span class="badge-status ${getStatusClass(r.status)}">${r.status}</span></td>
+        </tr>
+      `).join('');
+
+      tfoot.innerHTML = `
+        <tr class="table-warning fw-bold">
+          <td colspan="5" class="text-end">รวมทั้งสิ้น (${filteredReportRows.length} รายการ)</td>
+          <td class="text-end">${totalDist.toLocaleString('th-TH', { maximumFractionDigits: 1 })}</td>
+          <td class="text-end">${totalMoney.toLocaleString('th-TH', { minimumFractionDigits: 2 })}</td>
+          <td class="text-center">บาท</td>
+        </tr>
+      `;
+    }
+
+    renderCharts(info);
+  }
+
+  function renderCharts(info) {
+    // 1. Bar Chart
+    let barLabels = [];
+    let barData = [];
+
+    if (info.type === 'fiscal') {
+      // เรียงเดือนปีงบประมาณ: ต.ค. - ก.ย.
+      const order = [10, 11, 12, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+      barLabels = order.map(m => THAI_MONTHS_SHORT[m - 1]);
+      barData = order.map(m =>
+        filteredReportRows.filter(r => r.monthNum === m).reduce((s, r) => s + Number(r.money || 0), 0)
+      );
+    } else if (info.type === 'yearly') {
+      barLabels = THAI_MONTHS_SHORT;
+      barData = Array.from({ length: 12 }, (_, idx) =>
+        filteredReportRows.filter(r => r.monthNum === idx + 1).reduce((s, r) => s + Number(r.money || 0), 0)
+      );
+    } else {
+      // รายเดือน -> แสดงแยกตามทะเบียนรถ
+      const carMap = {};
+      filteredReportRows.forEach(r => {
+        const k = r.carId || 'ไม่ระบุ';
+        carMap[k] = (carMap[k] || 0) + Number(r.money || 0);
+      });
+      barLabels = Object.keys(carMap).length ? Object.keys(carMap) : ['ไม่มีข้อมูล'];
+      barData = Object.keys(carMap).length ? Object.values(carMap) : [0];
+    }
+
+    if (barChartInstance) barChartInstance.destroy();
+    barChartInstance = new Chart(document.getElementById('chartSpendingBar'), {
+      type: 'bar',
+      data: {
+        labels: barLabels,
+        datasets: [{
+          label: 'ค่าน้ำมัน (บาท)',
+          data: barData,
+          backgroundColor: '#FFC107',
+          borderColor: '#D97706',
+          borderWidth: 1,
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
+      }
+    });
+
+    // 2. Doughnut Chart (แยกตามกลุ่มงาน)
+    const wgMap = {};
+    filteredReportRows.forEach(r => {
+      const k = r.workgroup || 'ไม่ระบุกลุ่มงาน';
+      wgMap[k] = (wgMap[k] || 0) + Number(r.money || 0);
+    });
+    const wgLabels = Object.keys(wgMap).length ? Object.keys(wgMap) : ['ไม่มีข้อมูล'];
+    const wgValues = Object.keys(wgMap).length ? Object.values(wgMap) : [1];
+    const wgColors = Object.keys(wgMap).length
+      ? ['#FFC107', '#2563EB', '#16A34A', '#7C3AED', '#EA580C', '#0891B2']
+      : ['#E2E8F0'];
+
+    if (doughnutChartInstance) doughnutChartInstance.destroy();
+    doughnutChartInstance = new Chart(document.getElementById('chartWorkgroupDoughnut'), {
+      type: 'doughnut',
+      data: {
+        labels: wgLabels,
+        datasets: [{ data: wgValues, backgroundColor: wgColors, borderWidth: 2, borderColor: '#fff' }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom', labels: { font: { family: 'Prompt', size: 11 } } } }
+      }
+    });
+  }
+
+  /**
+   * สั่งพิมพ์รายงานสรุปแบบฟอร์มราชการ A4 (รายเดือน / รายปี / รายปีงบประมาณ)
+   */
+  function printSummaryReport() {
+    const info = getReportPeriodInfo();
+    const totalMoney = filteredReportRows.reduce((s, r) => s + Number(r.money || 0), 0);
+    const totalDist = filteredReportRows.reduce((s, r) => s + Number(r.distanceKm || 0), 0);
+    const approvedCount = filteredReportRows.filter(r => r.status === 'อนุมัติแล้ว').length;
+
+    const now = new Date();
+    const printDateThai = `${now.getDate()} ${THAI_MONTHS_FULL[now.getMonth()]} ${now.getFullYear() + 543}`;
+
+    const rowsHtml = filteredReportRows.length
+      ? filteredReportRows.map((r, i) => `
+          <tr>
+            <td style="text-align:center;">${i + 1}</td>
+            <td style="white-space:nowrap;">${r.date}</td>
+            <td style="white-space:nowrap;">${r.requestId}</td>
+            <td>${r.name}<br/><span style="font-size:11px; color:#555;">${r.workgroup}</span></td>
+            <td>${r.carType} (${r.carId})</td>
+            <td>${r.workDetail}</td>
+            <td style="text-align:right;">${Number(r.distanceKm || 0).toLocaleString('th-TH', { maximumFractionDigits: 1 })}</td>
+            <td style="text-align:right;">${Number(r.money || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 })}</td>
+            <td style="text-align:center;">${r.status}</td>
+          </tr>
+        `).join('')
+      : '<tr><td colspan="9" style="text-align:center; padding:20px;">ไม่พบรายการข้อมูลในช่วงเวลาที่เลือก</td></tr>';
+
+    const printWin = window.open('', '_blank', 'width=1024,height=768');
+    printWin.document.write(`
+      <!DOCTYPE html>
+      <html lang="th">
+      <head>
+        <meta charset="UTF-8" />
+        <title>${info.title}</title>
+        <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet" />
+        <style>
+          @page { size: A4 landscape; margin: 12mm; }
+          body { font-family: 'Sarabun', sans-serif; font-size: 13px; color: #111; margin: 0; }
+          .header { text-align: center; margin-bottom: 14px; border-bottom: 2px solid #222; padding-bottom: 10px; }
+          .header img { height: 56px; margin-bottom: 4px; }
+          .title { font-size: 17px; font-weight: 700; margin: 2px 0; }
+          .sub { font-size: 13px; color: #333; }
+          .kpi-bar { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+          .kpi-item { flex: 1; border: 1px solid #999; border-radius: 6px; padding: 8px 10px; text-align: center; background: #fafafa; }
+          .kpi-item .val { font-size: 16px; font-weight: 700; }
+          table { width: 100%; border-collapse: collapse; margin-bottom: 18px; }
+          th, td { border: 1px solid #444; padding: 5px 7px; vertical-align: top; font-size: 12px; }
+          th { background: #f2f2f2; font-weight: 700; text-align: center; }
+          .total-row td { background: #fff8e1; font-weight: 700; }
+          .sign-section { display: flex; justify-content: space-around; margin-top: 26px; page-break-inside: avoid; }
+          .sign-box { text-align: center; width: 38%; }
+          .sign-line { margin: 38px 0 6px; }
+          .print-meta { font-size: 11px; color: #666; text-align: right; margin-top: 14px; }
+          @media print { .no-print { display: none; } }
+        </style>
+      </head>
+      <body>
+        <div class="no-print" style="text-align:right; margin-bottom:10px;">
+          <button onclick="window.print()" style="padding:8px 18px; background:#1E293B; color:#FFC107; border:none; border-radius:8px; cursor:pointer; font-family:Sarabun; font-weight:700;">🖨️ สั่งพิมพ์รายงานนี้</button>
+        </div>
+
+        <div class="header">
+          <img src="${LOGO_URL}" alt="Logo" />
+          <div class="title">${info.title}</div>
+          <div class="sub">สำนักงานวัฒนธรรมจังหวัดมหาสารคาม • ${info.subtitle}</div>
+        </div>
+
+        <div class="kpi-bar">
+          <div class="kpi-item"><div>จำนวนคำขอทั้งหมด</div><div class="val">${filteredReportRows.length} รายการ</div></div>
+          <div class="kpi-item"><div>อนุมัติสมบูรณ์แล้ว</div><div class="val">${approvedCount} รายการ</div></div>
+          <div class="kpi-item"><div>ระยะทางใช้งานรวม</div><div class="val">${totalDist.toLocaleString('th-TH', { maximumFractionDigits: 1 })} กม.</div></div>
+          <div class="kpi-item"><div>ยอดค่าน้ำมันรวมทั้งสิ้น</div><div class="val">${totalMoney.toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท</div></div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th style="width:4%;">ลำดับ</th>
+              <th style="width:10%;">วันที่</th>
+              <th style="width:11%;">เลขที่เอกสาร</th>
+              <th style="width:17%;">ผู้ขอเบิก / กลุ่มงาน</th>
+              <th style="width:13%;">ยานพาหนะ</th>
+              <th>รายละเอียดงาน / ภารกิจ</th>
+              <th style="width:8%;">ระยะทาง (กม.)</th>
+              <th style="width:10%;">จำนวนเงิน (บาท)</th>
+              <th style="width:10%;">สถานะ</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+          <tfoot>
+            <tr class="total-row">
+              <td colspan="6" style="text-align:right;">รวมทั้งสิ้น (${filteredReportRows.length} รายการ)</td>
+              <td style="text-align:right;">${totalDist.toLocaleString('th-TH', { maximumFractionDigits: 1 })}</td>
+              <td style="text-align:right;">${totalMoney.toLocaleString('th-TH', { minimumFractionDigits: 2 })}</td>
+              <td style="text-align:center;">บาท</td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <div class="sign-section">
+          <div class="sign-box">
+            <div>ผู้จัดทำรายงาน</div>
+            <div class="sign-line">ลงชื่อ ....................................................................</div>
+            <div>(${currentUser ? currentUser.fullName : '..................................................'})</div>
+            <div>${currentUser ? currentUser.position : 'ตำแหน่ง ..................................................'}</div>
+            <div>วันที่ ${printDateThai}</div>
+          </div>
+          <div class="sign-box">
+            <div>ผู้ตรวจสอบ / รับรองรายงาน</div>
+            <div class="sign-line">ลงชื่อ ....................................................................</div>
+            <div>(....................................................................)</div>
+            <div>วัฒนธรรมจังหวัดมหาสารคาม / ผู้บังคับบัญชา</div>
+            <div>วันที่ ........... / ........................... / ...............</div>
+          </div>
+        </div>
+
+        <div class="print-meta">พิมพ์จากระบบ Fuel E-Sign สำนักงานวัฒนธรรมจังหวัดมหาสารคาม เมื่อวันที่ ${printDateThai}</div>
+      </body>
+      </html>
+    `);
+    printWin.document.close();
+    setTimeout(() => printWin.print(), 450);
   }
 
   // ================= RENDER CARDS & 4-STEP TIMELINE =================
@@ -1348,45 +1725,22 @@
     const s1 = 'done';
     let s2 = '', s3 = '', s4 = '';
 
-    if (r.status === 'รอ ผอ.กลุ่มลงนาม') {
-      s2 = 'current';
-    } else if (r.status === 'รอหัวหน้าเจ้าหน้าที่ลงนาม') {
-      s2 = 'done'; s3 = 'current';
-    } else if (r.status === 'รอผู้บังคับบัญชาอนุมัติ') {
-      s2 = 'done'; s3 = 'done'; s4 = 'current';
-    } else if (r.status === 'อนุมัติแล้ว') {
-      s2 = 'done'; s3 = 'done'; s4 = 'done';
-    } else if (r.status === 'ส่งกลับแก้ไข') {
-      if (r.chiefSignTime) { s2 = 'done'; s3 = 'rejected'; }
-      else { s2 = 'rejected'; }
-    } else if (r.status === 'ไม่อนุมัติ') {
-      s2 = 'done'; s3 = 'done'; s4 = 'rejected';
-    }
+    if (r.status === 'รอ ผอ.กลุ่มลงนาม') { s2 = 'current'; }
+    else if (r.status === 'รอหัวหน้าเจ้าหน้าที่ลงนาม') { s2 = 'done'; s3 = 'current'; }
+    else if (r.status === 'รอผู้บังคับบัญชาอนุมัติ') { s2 = 'done'; s3 = 'done'; s4 = 'current'; }
+    else if (r.status === 'อนุมัติแล้ว') { s2 = 'done'; s3 = 'done'; s4 = 'done'; }
+    else if (r.status === 'ส่งกลับแก้ไข') {
+      if (r.chiefSignTime) { s2 = 'done'; s3 = 'rejected'; } else { s2 = 'rejected'; }
+    } else if (r.status === 'ไม่อนุมัติ') { s2 = 'done'; s3 = 'done'; s4 = 'rejected'; }
 
-    const iconFor = (state, num) => {
-      if (state === 'done') return '<i class="fas fa-check"></i>';
-      if (state === 'rejected') return '<i class="fas fa-times"></i>';
-      return num;
-    };
+    const iconFor = (state, num) => state === 'done' ? '<i class="fas fa-check"></i>' : (state === 'rejected' ? '<i class="fas fa-times"></i>' : num);
 
     return `
       <div class="step-timeline">
-        <div class="step-node ${s1}">
-          <span class="step-dot"><i class="fas fa-check"></i></span>
-          <span class="step-text">1. ผู้ขอเบิก</span>
-        </div>
-        <div class="step-node ${s2}">
-          <span class="step-dot">${iconFor(s2, '2')}</span>
-          <span class="step-text">2. ผอ.กลุ่ม</span>
-        </div>
-        <div class="step-node ${s3}">
-          <span class="step-dot">${iconFor(s3, '3')}</span>
-          <span class="step-text">3. หน.เจ้าหน้าที่</span>
-        </div>
-        <div class="step-node ${s4}">
-          <span class="step-dot">${iconFor(s4, '4')}</span>
-          <span class="step-text">4. ผู้บังคับบัญชา</span>
-        </div>
+        <div class="step-node ${s1}"><span class="step-dot"><i class="fas fa-check"></i></span><span class="step-text">1. ผู้ขอเบิก</span></div>
+        <div class="step-node ${s2}"><span class="step-dot">${iconFor(s2, '2')}</span><span class="step-text">2. ผอ.กลุ่ม</span></div>
+        <div class="step-node ${s3}"><span class="step-dot">${iconFor(s3, '3')}</span><span class="step-text">3. หน.เจ้าหน้าที่</span></div>
+        <div class="step-node ${s4}"><span class="step-dot">${iconFor(s4, '4')}</span><span class="step-text">4. ผู้บังคับบัญชา</span></div>
       </div>`;
   }
 
@@ -1420,7 +1774,7 @@
       </div>`;
   }
 
-  function updateDashboard() {
+  function updateHomeSummary() {
     const totalMoney = allRequests.reduce((sum, r) => sum + Number(r.money || 0), 0);
     const approved = allRequests.filter(r => r.status === 'อนุมัติแล้ว').length;
 
@@ -1436,15 +1790,10 @@
 
   function renderPendingSignList() {
     let pending = [];
-    if (currentUser.role === 'ผอ.กลุ่ม') {
-      pending = allRequests.filter(r => r.status === 'รอ ผอ.กลุ่มลงนาม');
-    } else if (currentUser.role === 'หัวหน้าเจ้าหน้าที่') {
-      pending = allRequests.filter(r => r.status === 'รอหัวหน้าเจ้าหน้าที่ลงนาม');
-    } else if (currentUser.role === 'ผู้บังคับบัญชา') {
-      pending = allRequests.filter(r => r.status === 'รอผู้บังคับบัญชาอนุมัติ');
-    }
+    if (currentUser.role === 'ผอ.กลุ่ม') pending = allRequests.filter(r => r.status === 'รอ ผอ.กลุ่มลงนาม');
+    else if (currentUser.role === 'หัวหน้าเจ้าหน้าที่') pending = allRequests.filter(r => r.status === 'รอหัวหน้าเจ้าหน้าที่ลงนาม');
+    else if (currentUser.role === 'ผู้บังคับบัญชา') pending = allRequests.filter(r => r.status === 'รอผู้บังคับบัญชาอนุมัติ');
 
-    // อัปเดต Badge แจ้งเตือนทุกจุด
     document.getElementById('badgePendingCount').textContent = pending.length;
     const navBadge = document.getElementById('navPendingBadge');
     const homeBanner = document.getElementById('homePendingBanner');
@@ -1455,13 +1804,9 @@
       homeBanner.classList.remove('d-none');
       document.getElementById('homePendingBannerTitle').textContent = `มีเอกสารรอท่าน (${currentUser.role}) ลงนามจำนวน ${pending.length} รายการ!`;
 
-      // แจ้งเตือนเด้งชัดๆ 1 ครั้งเมื่อเข้าสู่ระบบแล้วพบงานค้าง
       if (!hasAlertedPendingOnce) {
         hasAlertedPendingOnce = true;
-        Toast.fire({
-          icon: 'warning',
-          title: `แจ้งเตือน: มีบิลน้ำมันรอท่านลงนาม ${pending.length} รายการ`
-        });
+        Toast.fire({ icon: 'warning', title: `แจ้งเตือน: มีบิลน้ำมันรอท่านลงนาม ${pending.length} รายการ` });
       }
     } else {
       navBadge.classList.add('d-none');
@@ -1507,13 +1852,9 @@
       return;
     }
 
-    const dirIdx = document.getElementById('reqTargetDirector').value;
-    const chiefIdx = document.getElementById('reqTargetChief').value;
-    const bossIdx = document.getElementById('reqTargetBoss').value;
-
-    const dirObj = registeredDirectors[dirIdx];
-    const chiefObj = registeredChiefs[chiefIdx];
-    const bossObj = registeredBosses[bossIdx];
+    const dirObj = registeredDirectors[document.getElementById('reqTargetDirector').value];
+    const chiefObj = registeredChiefs[document.getElementById('reqTargetChief').value];
+    const bossObj = registeredBosses[document.getElementById('reqTargetBoss').value];
 
     if (!dirObj || !chiefObj || !bossObj) {
       showWarnSwal('ข้อมูลสายการลงนามไม่ครบ', 'กรุณาเลือกรายชื่อ ผอ.กลุ่ม, หัวหน้าเจ้าหน้าที่ และผู้บังคับบัญชา จากฐานข้อมูลให้ครบทุกตำแหน่ง');
@@ -1521,11 +1862,8 @@
     }
 
     const payload = {
-      requesterId: currentUser.userId,
-      requesterEmail: currentUser.email || '',
-      name: currentUser.fullName,
-      position: currentUser.position,
-      workgroup: currentUser.workgroup,
+      requesterId: currentUser.userId, requesterEmail: currentUser.email || '',
+      name: currentUser.fullName, position: currentUser.position, workgroup: currentUser.workgroup,
       date: document.getElementById('reqDate').value,
       carType: document.getElementById('reqCarType').value,
       carId: document.getElementById('reqCarId').value,
@@ -1533,12 +1871,9 @@
       mile: document.getElementById('reqMile').value,
       distanceKm: document.getElementById('reqDistance').value,
       workDetail: document.getElementById('reqWorkDetail').value,
-      targetDirectorName: dirObj.name,
-      targetDirectorEmail: dirObj.email,
-      targetChiefName: chiefObj.name,
-      targetChiefEmail: chiefObj.email,
-      targetBossName: bossObj.name,
-      targetBossEmail: bossObj.email,
+      targetDirectorName: dirObj.name, targetDirectorEmail: dirObj.email,
+      targetChiefName: chiefObj.name, targetChiefEmail: chiefObj.email,
+      targetBossName: bossObj.name, targetBossEmail: bossObj.email,
       signatureBase64: document.getElementById('reqSigPad').toDataURL('image/png')
     };
 
@@ -1565,8 +1900,7 @@
           showCancelButton: true,
           confirmButtonText: '<i class="fas fa-file-pdf me-1"></i>เปิดดูแบบฟอร์ม PDF',
           cancelButtonText: 'กลับหน้าหลัก',
-          confirmButtonColor: '#FFB300',
-          cancelButtonColor: '#1E293B',
+          confirmButtonColor: '#FFB300', cancelButtonColor: '#1E293B',
           showClass: { popup: 'animate__animated animate__tada' }
         }).then(r => {
           if (r.isConfirmed && res.pdfUrl) window.open(res.pdfUrl, '_blank');
@@ -1610,12 +1944,9 @@
     const comment = document.getElementById('signComment').value;
 
     const payload = {
-      requestId: reqId,
-      role: currentUser.role,
-      signerName: currentUser.fullName,
-      signerPosition: currentUser.position,
-      decision: decision,
-      comment: comment,
+      requestId: reqId, role: currentUser.role,
+      signerName: currentUser.fullName, signerPosition: currentUser.position,
+      decision, comment,
       signatureBase64: document.getElementById('modalSigPad').toDataURL('image/png')
     };
 
@@ -1640,8 +1971,7 @@
           showCancelButton: true,
           confirmButtonText: '<i class="fas fa-file-pdf me-1"></i>เปิดดู PDF ล่าสุด',
           cancelButtonText: 'ปิด',
-          confirmButtonColor: '#FFB300',
-          cancelButtonColor: '#1E293B',
+          confirmButtonColor: '#FFB300', cancelButtonColor: '#1E293B',
           showClass: { popup: 'animate__animated animate__bounceIn' }
         }).then(r => {
           if (r.isConfirmed && res.pdfUrl) window.open(res.pdfUrl, '_blank');
