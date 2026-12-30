@@ -33,197 +33,170 @@
       padding-bottom: 92px;
     }
 
-    /* SweetAlert2 Custom Theme */
+    /* ==================== PREMIUM SWEETALERT2 THEME ==================== */
+    .swal2-container {
+      backdrop-filter: blur(6px);
+    }
     .swal2-popup {
       font-family: 'Prompt', sans-serif !important;
-      border-radius: 24px !important;
-      padding: 1.5rem !important;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2) !important;
+      border-radius: 28px !important;
+      padding: 1.65rem 1.5rem !important;
+      background: rgba(255, 255, 255, 0.96) !important;
+      border: 2px solid rgba(255, 193, 7, 0.45) !important;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25), 0 0 0 6px rgba(255, 193, 7, 0.12) !important;
     }
-    .swal2-styled.swal2-confirm, .swal2-styled.swal2-cancel {
-      border-radius: 14px !important;
+    .swal2-title {
+      font-weight: 700 !important;
+      color: #0F172A !important;
+      font-size: 1.32rem !important;
+    }
+    .swal2-styled.swal2-confirm {
+      border-radius: 16px !important;
       font-weight: 600 !important;
-      padding: 10px 22px !important;
+      padding: 11px 26px !important;
+      box-shadow: 0 8px 20px rgba(255, 179, 0, 0.35) !important;
+      transition: transform 0.18s ease, box-shadow 0.18s ease !important;
+    }
+    .swal2-styled.swal2-confirm:hover {
+      transform: translateY(-2px) !important;
+      box-shadow: 0 12px 24px rgba(255, 179, 0, 0.45) !important;
+    }
+    .swal2-styled.swal2-cancel {
+      border-radius: 16px !important;
+      font-weight: 500 !important;
+      padding: 11px 22px !important;
+    }
+    .swal2-timer-progress-bar {
+      background: linear-gradient(90deg, #FFD54F, #FF9800, #EF4444) !important;
+      height: 5px !important;
+    }
+    /* Custom Toast Glass Card */
+    .swal2-popup.swal2-toast {
+      border-radius: 18px !important;
+      padding: 0.75rem 1.1rem !important;
+      border: 1.5px solid rgba(255, 193, 7, 0.55) !important;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16) !important;
+    }
+    /* Custom Animated Loading Ring inside Swal */
+    .swal-fancy-loader {
+      width: 68px; height: 68px; margin: 4px auto 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #FFF8E1, #FFE082);
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      box-shadow: 0 8px 20px rgba(255, 193, 7, 0.35);
+    }
+    .swal-fancy-loader::before {
+      content: ''; position: absolute; inset: -5px;
+      border-radius: 50%;
+      border: 3.5px solid transparent;
+      border-top-color: #FFB300;
+      border-right-color: #1E293B;
+      animation: spinRing 0.9s linear infinite;
+    }
+    @keyframes spinRing { to { transform: rotate(360deg); } }
+
+    .swal-info-card {
+      background: linear-gradient(135deg, #FFFDF5, #F8FAFC);
+      border: 1px solid #FDE68A;
+      border-radius: 16px;
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 0.86rem;
     }
 
+    /* ==================== APP LAYOUT ==================== */
     .app-shell {
-      max-width: 980px;
-      margin: 0 auto;
-      min-height: 100vh;
-      background: var(--bg-app);
-      position: relative;
+      max-width: 980px; margin: 0 auto; min-height: 100vh;
+      background: var(--bg-app); position: relative;
       box-shadow: 0 0 40px rgba(15, 23, 42, 0.08);
     }
 
-    /* Top Yellow Hero Header */
     .hero-header {
       background: linear-gradient(135deg, #FFD54F 0%, #FFC107 55%, #FFB300 100%);
-      border-bottom-left-radius: 30px;
-      border-bottom-right-radius: 30px;
-      padding: 20px 20px 26px;
-      color: var(--brand-dark);
+      border-bottom-left-radius: 30px; border-bottom-right-radius: 30px;
+      padding: 20px 20px 26px; color: var(--brand-dark);
       box-shadow: 0 8px 24px rgba(255, 179, 0, 0.25);
     }
 
-    .logo-badge {
-      width: 48px;
-      height: 48px;
-      object-fit: contain;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
-    }
+    .logo-badge { width: 48px; height: 48px; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15)); }
 
     .avatar-pill {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      color: var(--brand-dark);
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-      cursor: pointer;
+      width: 44px; height: 44px; border-radius: 50%; background: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; color: var(--brand-dark);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1); cursor: pointer;
     }
 
     .location-bar {
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 10px 14px;
-      margin-top: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-      font-size: 0.88rem;
+      background: #ffffff; border-radius: 16px; padding: 10px 14px; margin-top: 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06); font-size: 0.88rem;
     }
 
     .pending-alert-banner {
       background: linear-gradient(135deg, #EF4444, #DC2626);
-      color: #fff;
-      border-radius: 18px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.28);
-      cursor: pointer;
+      color: #fff; border-radius: 18px; padding: 14px 16px; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.28); cursor: pointer;
       animation: pulseGlow 2.2s infinite;
     }
-    @keyframes pulseGlow {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.01); }
-    }
+    @keyframes pulseGlow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.01); } }
 
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-top: 16px;
-    }
+    .quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
     .quick-item {
-      background: #fff;
-      border-radius: 18px;
-      padding: 12px 6px;
-      text-align: center;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
-      cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-      border: 2px solid transparent;
+      background: #fff; border-radius: 18px; padding: 12px 6px; text-align: center;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease; border: 2px solid transparent;
     }
     .quick-item:hover, .quick-item.active {
-      transform: translateY(-2px);
-      border-color: var(--brand-yellow);
+      transform: translateY(-2px); border-color: var(--brand-yellow);
       box-shadow: 0 8px 18px rgba(255, 193, 7, 0.25);
     }
     .quick-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      margin: 0 auto 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.15rem;
+      width: 42px; height: 42px; border-radius: 14px; margin: 0 auto 6px;
+      display: flex; align-items: center; justify-content: center; font-size: 1.15rem;
     }
     .quick-label { font-size: 0.75rem; font-weight: 500; color: var(--brand-dark); line-height: 1.2; }
 
     .app-card {
-      background: #fff;
-      border-radius: var(--card-radius);
-      padding: 20px;
+      background: #fff; border-radius: var(--card-radius); padding: 20px;
       box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
-      border: 1px solid rgba(226, 232, 240, 0.8);
-      margin-bottom: 16px;
+      border: 1px solid rgba(226, 232, 240, 0.8); margin-bottom: 16px;
     }
 
     .summary-banner {
       background: linear-gradient(135deg, #FFC107 0%, #FF9800 100%);
-      border-radius: 20px;
-      padding: 18px 20px;
-      color: #1E293B;
-      position: relative;
-      overflow: hidden;
-      margin-bottom: 16px;
+      border-radius: 20px; padding: 18px 20px; color: #1E293B;
+      position: relative; overflow: hidden; margin-bottom: 16px;
     }
     .summary-banner::after {
-      content: '\f52f';
-      font-family: 'Font Awesome 6 Free';
-      font-weight: 900;
-      position: absolute;
-      right: -10px;
-      bottom: -18px;
-      font-size: 5.5rem;
-      opacity: 0.14;
+      content: '\f52f'; font-family: 'Font Awesome 6 Free'; font-weight: 900;
+      position: absolute; right: -10px; bottom: -18px; font-size: 5.5rem; opacity: 0.14;
     }
 
-    /* Dashboard KPI Cards */
     .kpi-card {
-      background: #fff;
-      border-radius: 18px;
-      padding: 14px 16px;
-      border: 1px solid #E2E8F0;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-      height: 100%;
+      background: #fff; border-radius: 18px; padding: 14px 16px;
+      border: 1px solid #E2E8F0; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04); height: 100%;
     }
     .kpi-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1rem;
-      margin-bottom: 8px;
+      width: 38px; height: 38px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; font-size: 1rem; margin-bottom: 8px;
     }
 
     .legal-card {
-      border-left: 4px solid var(--brand-amber);
-      background: #FFFDF5;
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
+      border-left: 4px solid var(--brand-amber); background: #FFFDF5;
+      border-radius: 14px; padding: 12px 14px; margin-bottom: 10px;
     }
 
     /* 4-Step Sequential Timeline */
     .step-timeline {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      position: relative;
-      margin: 14px 0 8px;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      position: relative; margin: 14px 0 8px;
     }
     .step-timeline::before {
-      content: '';
-      position: absolute;
-      top: 12px;
-      left: 8%;
-      right: 8%;
-      height: 3px;
-      background: #E2E8F0;
-      z-index: 1;
+      content: ''; position: absolute; top: 12px; left: 8%; right: 8%;
+      height: 3px; background: #E2E8F0; z-index: 1;
     }
     .step-node { position: relative; z-index: 2; text-align: center; flex: 1; }
     .step-dot {
@@ -259,16 +232,34 @@
       border-color: var(--brand-yellow); box-shadow: 0 0 0 4px rgba(255, 193, 7, 0.18);
     }
 
+    /* Fast Face Camera Box + Laser Scan Animation */
     .camera-wrapper {
       position: relative; width: 100%; max-width: 340px; margin: 0 auto;
       border-radius: 22px; overflow: hidden; background: #0F172A;
       aspect-ratio: 4 / 3; border: 3px solid var(--brand-yellow);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.2);
     }
     .camera-wrapper video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
     .face-guide {
       position: absolute; inset: 14% 22%;
-      border: 2.5px dashed rgba(255, 193, 7, 0.9); border-radius: 50%;
-      pointer-events: none; box-shadow: 0 0 0 999px rgba(15, 23, 42, 0.35);
+      border: 2.5px dashed rgba(255, 193, 7, 0.95); border-radius: 50%;
+      pointer-events: none; box-shadow: 0 0 0 999px rgba(15, 23, 42, 0.38);
+    }
+    .scan-laser {
+      position: absolute; left: 16%; right: 16%; height: 3px;
+      background: linear-gradient(90deg, transparent, #FFC107, #FFF, #FFC107, transparent);
+      box-shadow: 0 0 12px #FFC107;
+      animation: laserMove 1.6s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes laserMove {
+      from { top: 18%; opacity: 0.7; }
+      to { top: 80%; opacity: 1; }
+    }
+    .face-tips-box {
+      background: #FFFDF5; border: 1px dashed #F59E0B;
+      border-radius: 14px; padding: 10px 12px; text-align: left;
+      font-size: 0.76rem; color: #475569; margin-top: 8px;
     }
 
     .sig-box { border: 2px dashed #CBD5E1; border-radius: 16px; background: #FFFDF7; position: relative; touch-action: none; }
@@ -311,6 +302,12 @@
     .st-rejected { background: #FEE2E2; color: #B91C1C; }
 
     .chain-box { background: #FFFDF5; border: 1px solid #FDE68A; border-radius: 16px; padding: 14px; }
+    .chief-all-banner {
+      background: linear-gradient(135deg, #E0F2FE, #DBEAFE);
+      border: 1px solid #93C5FD; color: #1E3A8A;
+      border-radius: 16px; padding: 12px 14px; margin-bottom: 12px;
+      font-size: 0.84rem;
+    }
     .table-report th { background: #FFF8E1 !important; color: #1E293B; font-weight: 600; font-size: 0.82rem; white-space: nowrap; }
     .table-report td { font-size: 0.82rem; vertical-align: middle; }
   </style>
@@ -326,12 +323,24 @@
            alt="ตราประจำกระทรวงวัฒนธรรม" style="height: 76px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.18));" />
       <h4 class="fw-bold mt-2 mb-0">Fuel E-Sign สวจ.มหาสารคาม</h4>
       <p class="small mb-2 opacity-75">ระบบขออนุมัติบิลน้ำมัน ลงนามอิเล็กทรอนิกส์ และรายงานสรุป</p>
-      <button type="button" class="btn btn-sm btn-dark rounded-pill px-3" onclick="showLegalModal()">
-        <i class="fas fa-scale-balanced text-warning me-1"></i>ข้อกฎหมายและระเบียบที่เกี่ยวข้อง
-      </button>
+      <div class="d-flex justify-content-center gap-2 flex-wrap">
+        <button type="button" class="btn btn-sm btn-dark rounded-pill px-3" onclick="showLegalModal()">
+          <i class="fas fa-scale-balanced text-warning me-1"></i>ข้อกฎหมายที่เกี่ยวข้อง
+        </button>
+        <button type="button" class="btn btn-sm btn-light rounded-pill px-3 fw-medium" onclick="showFaceTipsModal()">
+          <i class="fas fa-bolt text-warning me-1"></i>วิธีสแกนหน้าให้ไว
+        </button>
+      </div>
     </div>
 
     <div class="app-card mx-auto w-100" style="max-width: 500px;">
+      <!-- สถานะ Preload โมเดลสแกนใบหน้า -->
+      <div id="aiPreloadBadge" class="text-center mb-2">
+        <span class="badge bg-light text-secondary rounded-pill px-3 py-1 border">
+          <i class="fas fa-spinner fa-spin text-warning me-1"></i>กำลังเตรียมระบบ AI สแกนใบหน้าแบบไวในพื้นหลัง...
+        </span>
+      </div>
+
       <div class="d-flex gap-2 mb-3 p-1 rounded-4" style="background: #F1F5F9;">
         <button class="btn flex-fill rounded-4 fw-semibold btn-yellow py-2" id="tabLoginBtn" onclick="switchAuthTab('login')">
           <i class="fas fa-right-to-bracket me-1"></i> เข้าสู่ระบบ
@@ -347,14 +356,20 @@
           <div class="camera-wrapper mb-2 d-none" id="loginCamWrap">
             <video id="loginVideo" autoplay muted playsinline></video>
             <div class="face-guide"></div>
+            <div class="scan-laser"></div>
           </div>
           <button type="button" class="btn btn-yellow w-100 mb-2" onclick="startFaceLogin()">
-            <i class="fas fa-face-smile me-2"></i>เข้าสู่ระบบด้วยการสแกนใบหน้า
+            <i class="fas fa-face-smile me-2"></i>เข้าสู่ระบบด้วยการสแกนใบหน้า (Fast Scan)
           </button>
           <button type="button" class="btn btn-outline-secondary btn-sm rounded-pill d-none" id="btnStopFaceLogin" onclick="stopAllCameras()">
             <i class="fas fa-times me-1"></i>ปิดกล้อง
           </button>
           <div id="faceLoginStatus" class="small text-muted mt-1"></div>
+
+          <div class="face-tips-box">
+            <div class="fw-bold text-dark mb-1"><i class="fas fa-bolt text-warning me-1"></i>เคล็ดลับสแกนใบหน้าให้ติดไวใน 1 วินาที:</div>
+            <div>• หันหน้าเข้าหาแสงสว่าง (หลีกเลี่ยงการย้อนแสง) • มองตรงในกรอบวงกลม • ถอดหน้ากาก/แว่นกันแดด และถือห่างประมาณ 30–40 ซม.</div>
+          </div>
         </div>
 
         <div class="text-center my-2 position-relative">
@@ -384,6 +399,7 @@
             <div class="camera-wrapper mb-2 d-none" id="regCamWrap">
               <video id="regVideo" autoplay muted playsinline></video>
               <div class="face-guide"></div>
+              <div class="scan-laser"></div>
             </div>
             <div class="d-flex gap-2 justify-content-center">
               <button type="button" class="btn btn-yellow btn-sm rounded-pill px-3" onclick="startRegCamera()">
@@ -426,7 +442,7 @@
               <select class="form-select" id="regRole" required>
                 <option value="เจ้าหน้าที่">เจ้าหน้าที่ (ผู้ขอเบิก)</option>
                 <option value="ผอ.กลุ่ม">ผอ.กลุ่ม (ลงนามขั้นที่ 2)</option>
-                <option value="หัวหน้าเจ้าหน้าที่">หัวหน้าเจ้าหน้าที่ (ลงนามขั้นที่ 3)</option>
+                <option value="หัวหน้าเจ้าหน้าที่">หัวหน้าเจ้าหน้าที่ (เซ็นได้ทุกกลุ่มงาน)</option>
                 <option value="ผู้บังคับบัญชา">ผู้บังคับบัญชา (อนุมัติขั้นที่ 4)</option>
               </select>
             </div>
@@ -661,10 +677,30 @@
 
       <!-- VIEW 3: PENDING SIGNATURES -->
       <section id="view-sign" class="d-none">
-        <div class="d-flex justify-content-between align-items-center mb-2">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
           <h6 class="fw-bold mb-0"><i class="fas fa-file-signature text-primary me-2"></i>รายการรอลงนามตามลำดับขั้น</h6>
           <span class="badge bg-warning text-dark rounded-pill" id="signRoleHint">-</span>
         </div>
+
+        <!-- แถบสิทธิ์พิเศษ + ตัวกรองกลุ่มงานสำหรับหัวหน้าเจ้าหน้าที่ -->
+        <div id="chiefAllGroupBox" class="chief-all-banner d-none">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>
+              <div class="fw-bold"><i class="fas fa-globe text-primary me-1"></i>สิทธิ์หัวหน้าเจ้าหน้าที่: ลงนามได้ทุกกลุ่มงานทั้งหมด</div>
+              <div class="small opacity-75">แสดงคำขอที่ผ่าน ผอ.กลุ่ม แล้วจากทุกกลุ่มงานในสำนักงาน</div>
+            </div>
+            <select class="form-select form-select-sm" id="chiefWorkgroupFilter" style="max-width: 240px;" onchange="renderPendingSignList()">
+              <option value="ALL">แสดงทุกกลุ่มงานทั้งหมด</option>
+              <option value="ฝ่ายบริหารทั่วไป">ฝ่ายบริหารทั่วไป</option>
+              <option value="กลุ่มยุทธศาสตร์และเฝ้าระวังทางวัฒนธรรม">กลุ่มยุทธศาสตร์และเฝ้าระวังฯ</option>
+              <option value="กลุ่มส่งเสริมศาสนา ศิลปะและวัฒนธรรม">กลุ่มส่งเสริมศาสนา ศิลปะฯ</option>
+              <option value="กลุ่มกิจการพิเศษ">กลุ่มกิจการพิเศษ</option>
+              <option value="กลุ่มพิธีการศพที่ได้รับพระราชทาน">กลุ่มพิธีการศพที่ได้รับพระราชทาน</option>
+              <option value="ผู้บริหารสำนักงาน">ผู้บริหารสำนักงาน</option>
+            </select>
+          </div>
+        </div>
+
         <div id="pendingSignList"></div>
       </section>
 
@@ -681,7 +717,6 @@
             </button>
           </div>
 
-          <!-- Filter Controls -->
           <div class="row g-2 align-items-end">
             <div class="col-md-3 col-6">
               <label class="form-label small fw-medium mb-1">รูปแบบรายงาน</label>
@@ -721,7 +756,6 @@
           <div class="small text-primary fw-medium mt-2" id="repPeriodSubtitle"></div>
         </div>
 
-        <!-- 4 KPI Cards -->
         <div class="row g-2 mb-3">
           <div class="col-6 col-md-3">
             <div class="kpi-card">
@@ -757,7 +791,6 @@
           </div>
         </div>
 
-        <!-- 2 Interactive Charts -->
         <div class="row g-3 mb-3">
           <div class="col-lg-7">
             <div class="app-card p-3 mb-0 h-100">
@@ -777,7 +810,6 @@
           </div>
         </div>
 
-        <!-- Report Table Preview -->
         <div class="app-card p-3">
           <div class="d-flex justify-content-between align-items-center mb-2">
             <h6 class="fw-bold mb-0"><i class="fas fa-table text-warning me-2"></i>ตารางรายการสรุปสำหรับพิมพ์</h6>
@@ -789,14 +821,8 @@
             <table class="table table-bordered table-hover table-report mb-0">
               <thead>
                 <tr class="text-center">
-                  <th>ลำดับ</th>
-                  <th>วันที่</th>
-                  <th>เลขที่</th>
-                  <th>ผู้ขอเบิก / กลุ่มงาน</th>
-                  <th>ทะเบียนรถ</th>
-                  <th>ระยะทาง (กม.)</th>
-                  <th>จำนวนเงิน (บาท)</th>
-                  <th>สถานะ</th>
+                  <th>ลำดับ</th><th>วันที่</th><th>เลขที่</th><th>ผู้ขอเบิก / กลุ่มงาน</th>
+                  <th>ทะเบียนรถ</th><th>ระยะทาง (กม.)</th><th>จำนวนเงิน (บาท)</th><th>สถานะ</th>
                 </tr>
               </thead>
               <tbody id="reportTableBody"></tbody>
@@ -837,27 +863,19 @@
 
           <div class="legal-card">
             <div class="fw-bold text-dark mb-1">1. พ.ร.บ. ว่าด้วยธุรกรรมทางอิเล็กทรอนิกส์ พ.ศ. 2544 และที่แก้ไขเพิ่มเติม</div>
-            <div class="small text-muted">
-              • <b>มาตรา 9 (ลายมือชื่ออิเล็กทรอนิกส์):</b> ลายมือชื่อที่วาดบนหน้าจอพร้อมระบบยืนยันตัวตนและการประทับเวลา (Timestamp) มีผลทางกฎหมายเทียบเท่าลายมือชื่อบนกระดาษ ห้ามให้ผู้อื่นลงนามแทนโดยเด็ดขาด
-            </div>
+            <div class="small text-muted">• <b>มาตรา 9 (ลายมือชื่ออิเล็กทรอนิกส์):</b> ลายมือชื่อที่วาดบนหน้าจอพร้อมระบบยืนยันตัวตนและการประทับเวลา (Timestamp) มีผลทางกฎหมายเทียบเท่าลายมือชื่อบนกระดาษ ห้ามให้ผู้อื่นลงนามแทนโดยเด็ดขาด</div>
           </div>
           <div class="legal-card">
             <div class="fw-bold text-dark mb-1">2. พ.ร.บ. การปฏิบัติราชการทางอิเล็กทรอนิกส์ พ.ศ. 2565</div>
-            <div class="small text-muted">
-              • รองรับให้หน่วยงานของรัฐจัดทำ ส่ง รับ และเก็บรักษาเอกสารทางราชการรวมถึงการอนุมัติตามลำดับขั้น (ผู้ขอ → ผอ.กลุ่ม → หัวหน้าเจ้าหน้าที่ → ผู้บังคับบัญชา) ในรูปแบบอิเล็กทรอนิกส์ได้โดยชอบด้วยกฎหมาย
-            </div>
+            <div class="small text-muted">• รองรับให้หน่วยงานของรัฐจัดทำ ส่ง รับ และเก็บรักษาเอกสารทางราชการรวมถึงการอนุมัติตามลำดับขั้น (ผู้ขอ → ผอ.กลุ่ม → หัวหน้าเจ้าหน้าที่ → ผู้บังคับบัญชา) ในรูปแบบอิเล็กทรอนิกส์ได้โดยชอบด้วยกฎหมาย</div>
           </div>
           <div class="legal-card">
             <div class="fw-bold text-dark mb-1">3. พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA)</div>
-            <div class="small text-muted">
-              • <b>มาตรา 26 (ข้อมูลชีวภาพ):</b> การสแกนใบหน้าต้องได้รับความยินยอมโดยชัดแจ้ง ระบบจัดเก็บเฉพาะค่าคณิตศาสตร์ (Face Descriptor) เพื่อเทียบยืนยันตัวตน ไม่เก็บรูปถ่ายใบหน้าลงในฐานข้อมูล
-            </div>
+            <div class="small text-muted">• <b>มาตรา 26 (ข้อมูลชีวภาพ):</b> การสแกนใบหน้าต้องได้รับความยินยอมโดยชัดแจ้ง ระบบจัดเก็บเฉพาะค่าคณิตศาสตร์ (Face Descriptor) เพื่อเทียบยืนยันตัวตน ไม่เก็บรูปถ่ายใบหน้าลงในฐานข้อมูล</div>
           </div>
           <div class="legal-card">
             <div class="fw-bold text-dark mb-1">4. ระเบียบกระทรวงการคลังฯ พ.ศ. 2562 และระเบียบสำนักนายกรัฐมนตรีว่าด้วยรถราชการ</div>
-            <div class="small text-muted">
-              • ต้องระบุทะเบียนรถ เลขไมล์ ระยะทาง และภารกิจตามความเป็นจริง และแบบฟอร์ม PDF ที่อนุมัติครบ 4 ขั้นตอนแล้ว <b>ต้องพิมพ์หรือส่งแนบคู่กับใบเสร็จรับเงิน/บิลน้ำมันฉบับจริง</b> เพื่อประกอบการเบิกจ่ายและตรวจสอบจาก สตง.
-            </div>
+            <div class="small text-muted">• ต้องระบุทะเบียนรถ เลขไมล์ ระยะทาง และภารกิจตามความเป็นจริง และแบบฟอร์ม PDF ที่อนุมัติครบ 4 ขั้นตอนแล้ว <b>ต้องพิมพ์หรือส่งแนบคู่กับใบเสร็จรับเงิน/บิลน้ำมันฉบับจริง</b> เพื่อประกอบการเบิกจ่ายและตรวจสอบจาก สตง.</div>
           </div>
         </div>
       </section>
@@ -981,44 +999,84 @@
   const THAI_MONTHS_SHORT = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
   const THAI_MONTHS_FULL = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
 
-  // ================= SWEETALERT2 HELPERS =================
+  // Fast Face Detector Options (inputSize: 224 ประมวลผลไวขึ้น 2-3 เท่าบนมือถือ)
+  const FAST_DETECTOR_OPTIONS = () => new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.45 });
+
+  // ================= PREMIUM SWEETALERT2 ENGINE =================
   const Toast = Swal.mixin({
     toast: true, position: 'top-end', showConfirmButton: false,
-    timer: 2800, timerProgressBar: true,
-    showClass: { popup: 'animate__animated animate__fadeInRight animate__faster' },
-    hideClass: { popup: 'animate__animated animate__fadeOutRight animate__faster' }
+    timer: 3000, timerProgressBar: true,
+    showClass: { popup: 'animate__animated animate__backInRight animate__faster' },
+    hideClass: { popup: 'animate__animated animate__fadeOutRight animate__faster' },
+    didOpen: (toast) => {
+      toast.addEventListener('mouseenter', Swal.stopTimer);
+      toast.addEventListener('mouseleave', Swal.resumeTimer);
+    }
   });
 
-  function showLoadingSwal(title, htmlText = 'กรุณารอสักครู่ ระบบกำลังดำเนินการ...') {
+  function showLoadingSwal(title, htmlText = 'กรุณารอสักครู่ ระบบกำลังดำเนินการ...', iconClass = 'fa-gas-pump') {
     Swal.fire({
-      title, html: `<div class="small text-muted mt-1">${htmlText}</div>`,
-      allowOutsideClick: false, allowEscapeKey: false,
-      backdrop: 'rgba(15, 23, 42, 0.55)',
-      showClass: { popup: 'animate__animated animate__zoomIn animate__faster' },
-      didOpen: () => Swal.showLoading()
+      title: '',
+      html: `
+        <div class="swal-fancy-loader">
+          <i class="fas ${iconClass} fa-xl text-dark"></i>
+        </div>
+        <div class="fw-bold fs-5 text-dark mb-1">${title}</div>
+        <div class="small text-muted">${htmlText}</div>
+      `,
+      showConfirmButton: false,
+      allowOutsideClick: false,
+      allowEscapeKey: false,
+      showClass: { popup: 'animate__animated animate__zoomIn animate__faster' }
     });
   }
 
   function showErrorSwal(title, text) {
     Swal.fire({
       icon: 'error', title, text,
-      confirmButtonText: 'รับทราบ', confirmButtonColor: '#1E293B',
-      showClass: { popup: 'animate__animated animate__headShake' }
+      confirmButtonText: '<i class="fas fa-rotate-left me-1"></i>รับทราบ',
+      confirmButtonColor: '#1E293B',
+      showClass: { popup: 'animate__animated animate__shakeX' },
+      hideClass: { popup: 'animate__animated animate__fadeOutUp animate__faster' }
     });
   }
 
   function showWarnSwal(title, text) {
     Swal.fire({
       icon: 'warning', title, text,
-      confirmButtonText: 'ตกลง', confirmButtonColor: '#FFB300',
-      showClass: { popup: 'animate__animated animate__bounceIn' }
+      confirmButtonText: '<i class="fas fa-check me-1"></i>ตกลง',
+      confirmButtonColor: '#FFB300',
+      showClass: { popup: 'animate__animated animate__rubberBand' },
+      hideClass: { popup: 'animate__animated animate__fadeOut animate__faster' }
     });
   }
 
-  function fireConfetti() {
-    if (typeof confetti === 'function') {
-      confetti({ particleCount: 80, spread: 68, origin: { y: 0.6 }, colors: ['#FFC107', '#FF9800', '#1E293B', '#16A34A'] });
-    }
+  function fireGrandConfetti() {
+    if (typeof confetti !== 'function') return;
+    const colors = ['#FFC107', '#FF9800', '#1E293B', '#16A34A', '#2563EB'];
+    confetti({ particleCount: 55, angle: 60, spread: 58, origin: { x: 0, y: 0.65 }, colors });
+    confetti({ particleCount: 55, angle: 120, spread: 58, origin: { x: 1, y: 0.65 }, colors });
+    setTimeout(() => {
+      confetti({ particleCount: 45, spread: 80, origin: { y: 0.55 }, colors });
+    }, 240);
+  }
+
+  function showFaceTipsModal() {
+    Swal.fire({
+      title: '<i class="fas fa-bolt text-warning me-2"></i>แนะนำวิธีสแกนใบหน้าให้ไวและแม่นยำ',
+      html: `
+        <div class="swal-info-card">
+          <div class="mb-2"><b>1. แสงสว่างเพียงพอ:</b> หันหน้าเข้าหาแสงไฟหรือหน้าต่าง หลีกเลี่ยงการยืนย้อนแสง</div>
+          <div class="mb-2"><b>2. ระยะห่างที่เหมาะสม:</b> ถือกล้องระดับสายตา ห่างประมาณ 30–40 ซม. ให้ใบหน้าอยู่ในกรอบวงกลม</div>
+          <div class="mb-2"><b>3. ไม่มีสิ่งบดบัง:</b> ถอดหน้ากากอนามัยและแว่นกันแดดขณะสแกน</div>
+          <div class="mb-2"><b>4. ระบบ Preload อัตโนมัติ:</b> รอให้ป้ายด้านบนขึ้น <span class="badge bg-success">พร้อมสแกนใบหน้าทันที</span> แล้วกดปุ่ม กล้องจะตรวจจับภายใน 1 วินาที</div>
+          <div class="text-muted small"><i class="fas fa-info-circle me-1"></i>หากอุปกรณ์ไม่มีกล้อง สามารถใช้ชื่อผู้ใช้และรหัสผ่านแทนได้ตลอดเวลา</div>
+        </div>
+      `,
+      confirmButtonText: '<i class="fas fa-thumbs-up me-1"></i>เข้าใจแล้ว',
+      confirmButtonColor: '#FFB300',
+      showClass: { popup: 'animate__animated animate__bounceIn' }
+    });
   }
 
   function showLegalModal() {
@@ -1058,10 +1116,12 @@
   let registeredDirectors = [];
   let registeredChiefs = [];
   let registeredBosses = [];
+  let cachedFaceProfiles = null;
   let capturedFaceDescriptor = null;
   let faceModelsLoaded = false;
+  let faceModelsPromise = null;
   let activeStream = null;
-  let faceScanInterval = null;
+  let isScanningFace = false;
   let signModalInstance = null;
   let hasAlertedPendingOnce = false;
   let barChartInstance = null;
@@ -1082,6 +1142,9 @@
     if (saved) {
       currentUser = JSON.parse(saved);
       enterMainApp();
+    } else {
+      // Preload โมเดล AI + Face Profiles ทันทีที่เปิดหน้า Login เพื่อให้สแกนได้ไวที่สุด
+      setTimeout(() => preloadFaceSystemInBackground(), 400);
     }
 
     document.getElementById('loginForm').addEventListener('submit', handlePasswordLogin);
@@ -1115,7 +1178,51 @@
     return await res.json();
   }
 
-  // ================= AUTH & FACE API =================
+  // ================= FAST FACE SCAN & BACKGROUND PRELOAD =================
+  async function preloadFaceSystemInBackground() {
+    if (typeof faceapi === 'undefined') {
+      setTimeout(preloadFaceSystemInBackground, 400);
+      return;
+    }
+    try {
+      await Promise.all([
+        ensureFaceModelsLoaded(true),
+        callGasApi('getFaceProfiles').then(r => {
+          if (r.status === 'success') cachedFaceProfiles = r.profiles;
+        }).catch(() => {})
+      ]);
+      const badge = document.getElementById('aiPreloadBadge');
+      if (badge) {
+        badge.innerHTML = '<span class="badge bg-success-subtle text-success rounded-pill px-3 py-1 border border-success-subtle"><i class="fas fa-bolt me-1"></i>พร้อมสแกนใบหน้าทันที (Fast AI Ready)</span>';
+      }
+    } catch (e) {
+      const badge = document.getElementById('aiPreloadBadge');
+      if (badge) badge.classList.add('d-none');
+    }
+  }
+
+  function ensureFaceModelsLoaded(silent = false) {
+    if (faceModelsLoaded) return Promise.resolve(true);
+    if (faceModelsPromise) return faceModelsPromise;
+
+    if (!silent) showLoadingSwal('กำลังเตรียมระบบสแกนใบหน้า...', 'โหลดโมเดล AI (Face-api.js)', 'fa-face-smile');
+
+    faceModelsPromise = Promise.all([
+      faceapi.nets.tinyFaceDetector.loadFromUri(FACE_MODEL_URL),
+      faceapi.nets.faceLandmark68Net.loadFromUri(FACE_MODEL_URL),
+      faceapi.nets.faceRecognitionNet.loadFromUri(FACE_MODEL_URL)
+    ]).then(() => {
+      faceModelsLoaded = true;
+      if (!silent) Swal.close();
+      return true;
+    }).catch(() => {
+      faceModelsPromise = null;
+      if (!silent) showErrorSwal('โหลดโมเดลไม่สำเร็จ', 'สามารถเข้าสู่ระบบด้วยชื่อผู้ใช้และรหัสผ่านแทนได้');
+      return false;
+    });
+    return faceModelsPromise;
+  }
+
   function switchAuthTab(tab) {
     stopAllCameras();
     const isLogin = tab === 'login';
@@ -1125,26 +1232,8 @@
     document.getElementById('tabRegBtn').className = !isLogin ? 'btn flex-fill rounded-4 fw-semibold btn-yellow py-2' : 'btn flex-fill rounded-4 fw-semibold text-muted py-2';
   }
 
-  async function loadFaceModels() {
-    if (faceModelsLoaded) return true;
-    showLoadingSwal('กำลังโหลดระบบสแกนใบหน้า...', 'ดาวน์โหลดโมเดล AI (Face-api.js)');
-    try {
-      await Promise.all([
-        faceapi.nets.tinyFaceDetector.loadFromUri(FACE_MODEL_URL),
-        faceapi.nets.faceLandmark68Net.loadFromUri(FACE_MODEL_URL),
-        faceapi.nets.faceRecognitionNet.loadFromUri(FACE_MODEL_URL)
-      ]);
-      faceModelsLoaded = true;
-      Swal.close();
-      return true;
-    } catch (e) {
-      showErrorSwal('โหลดโมเดลไม่สำเร็จ', 'สามารถเข้าสู่ระบบด้วยชื่อผู้ใช้และรหัสผ่านแทนได้');
-      return false;
-    }
-  }
-
   function stopAllCameras() {
-    if (faceScanInterval) { clearInterval(faceScanInterval); faceScanInterval = null; }
+    isScanningFace = false;
     if (activeStream) {
       activeStream.getTracks().forEach(t => t.stop());
       activeStream = null;
@@ -1156,14 +1245,16 @@
   }
 
   async function startRegCamera() {
-    if (!(await loadFaceModels())) return;
+    if (!(await ensureFaceModelsLoaded(false))) return;
     stopAllCameras();
     try {
-      activeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
+      activeStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'user', width: { ideal: 480 }, height: { ideal: 360 } }
+      });
       document.getElementById('regVideo').srcObject = activeStream;
       document.getElementById('regCamWrap').classList.remove('d-none');
       document.getElementById('btnCaptureFace').classList.remove('d-none');
-      document.getElementById('regFaceStatus').innerHTML = '<span class="text-primary">วางใบหน้าในกรอบแล้วกด "บันทึกใบหน้า"</span>';
+      document.getElementById('regFaceStatus').innerHTML = '<span class="text-primary fw-medium">วางใบหน้าในกรอบวงกลมแล้วกด "บันทึกใบหน้า"</span>';
     } catch (err) {
       showWarnSwal('ไม่สามารถเปิดกล้องได้', 'กรุณาอนุญาตการใช้กล้องบนเบราว์เซอร์');
     }
@@ -1172,8 +1263,8 @@
   async function captureFaceDescriptor() {
     const video = document.getElementById('regVideo');
     const statusEl = document.getElementById('regFaceStatus');
-    statusEl.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>กำลังวิเคราะห์ใบหน้า...';
-    const detection = await faceapi.detectSingleFace(video, new faceapi.TinyFaceDetectorOptions()).withFaceLandmarks().withFaceDescriptor();
+    statusEl.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i>กำลังวิเคราะห์ใบหน้าแบบไว...';
+    const detection = await faceapi.detectSingleFace(video, FAST_DETECTOR_OPTIONS()).withFaceLandmarks().withFaceDescriptor();
     if (!detection) {
       statusEl.innerHTML = '<span class="text-danger">ไม่พบใบหน้าชัดเจน กรุณามองตรงและเพิ่มแสงสว่าง</span>';
       return;
@@ -1185,60 +1276,80 @@
   }
 
   async function startFaceLogin() {
-    if (!(await loadFaceModels())) return;
+    if (!(await ensureFaceModelsLoaded(false))) return;
     stopAllCameras();
 
-    showLoadingSwal('กำลังเชื่อมต่อฐานข้อมูลใบหน้า...');
-    const res = await callGasApi('getFaceProfiles');
-    Swal.close();
-
-    if (res.status !== 'success' || !res.profiles.length) {
-      showWarnSwal('ยังไม่มีข้อมูลใบหน้าในระบบ', 'กรุณาลงทะเบียนใบหน้าก่อน หรือเข้าสู่ระบบด้วยรหัสผ่าน');
-      return;
-    }
-
-    const labeledDescriptors = res.profiles.map(p =>
-      new faceapi.LabeledFaceDescriptors(p.userId, [new Float32Array(p.descriptor)])
-    );
-    const faceMatcher = new faceapi.FaceMatcher(labeledDescriptors, 0.52);
+    const statusEl = document.getElementById('faceLoginStatus');
+    statusEl.innerHTML = '<span class="text-primary"><i class="fas fa-bolt me-1"></i>กำลังเปิดกล้องและดึงฐานข้อมูลใบหน้า...</span>';
 
     try {
-      activeStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
+      // เปิดกล้องและดึงข้อมูลใบหน้าพร้อมกัน (Parallel) เพื่อลดเวลารอ
+      const [stream, profiles] = await Promise.all([
+        navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 480 }, height: { ideal: 360 } } }),
+        cachedFaceProfiles && cachedFaceProfiles.length
+          ? Promise.resolve(cachedFaceProfiles)
+          : callGasApi('getFaceProfiles').then(r => (r.status === 'success' ? r.profiles : []))
+      ]);
+
+      cachedFaceProfiles = profiles;
+      if (!profiles || !profiles.length) {
+        stream.getTracks().forEach(t => t.stop());
+        showWarnSwal('ยังไม่มีข้อมูลใบหน้าในระบบ', 'กรุณาลงทะเบียนใบหน้าก่อน หรือเข้าสู่ระบบด้วยรหัสผ่าน');
+        statusEl.innerHTML = '';
+        return;
+      }
+
+      activeStream = stream;
       const video = document.getElementById('loginVideo');
       video.srcObject = activeStream;
       document.getElementById('loginCamWrap').classList.remove('d-none');
       document.getElementById('btnStopFaceLogin').classList.remove('d-none');
-      document.getElementById('faceLoginStatus').innerHTML = '<span class="text-primary"><i class="fas fa-spinner fa-spin me-1"></i>กำลังสแกนใบหน้า...</span>';
+      statusEl.innerHTML = '<span class="text-primary fw-medium"><i class="fas fa-spinner fa-spin me-1"></i>กำลังสแกนใบหน้าแบบไว... มองตรงที่กล้อง</span>';
 
-      faceScanInterval = setInterval(async () => {
-        const det = await faceapi.detectSingleFace(video, new faceapi.TinyFaceDetectorOptions()).withFaceLandmarks().withFaceDescriptor();
-        if (det) {
-          const match = faceMatcher.findBestMatch(det.descriptor);
-          if (match.label !== 'unknown') {
-            const matchedUser = res.profiles.find(p => p.userId === match.label);
-            if (matchedUser) {
-              stopAllCameras();
-              currentUser = {
-                userId: matchedUser.userId, username: matchedUser.username,
-                fullName: matchedUser.fullName, position: matchedUser.position,
-                workgroup: matchedUser.workgroup, role: matchedUser.role, email: matchedUser.email
-              };
-              localStorage.setItem('fuel_esign_user', JSON.stringify(currentUser));
-              fireConfetti();
-              Swal.fire({
-                icon: 'success',
-                title: `ยินดีต้อนรับคุณ ${currentUser.fullName}`,
-                text: `ยืนยันตัวตนด้วยใบหน้าสำเร็จ (${currentUser.role})`,
-                timer: 1800, showConfirmButton: false,
-                showClass: { popup: 'animate__animated animate__tada' }
-              });
-              enterMainApp();
+      const labeledDescriptors = profiles.map(p =>
+        new faceapi.LabeledFaceDescriptors(p.userId, [new Float32Array(p.descriptor)])
+      );
+      const faceMatcher = new faceapi.FaceMatcher(labeledDescriptors, 0.54);
+      isScanningFace = true;
+
+      // ใช้ Recursive Loop ทุก 250ms เพื่อความไวและไม่ซ้อนทับ
+      const scanStep = async () => {
+        if (!isScanningFace) return;
+        if (video.readyState >= 2) {
+          const det = await faceapi.detectSingleFace(video, FAST_DETECTOR_OPTIONS()).withFaceLandmarks().withFaceDescriptor();
+          if (det && isScanningFace) {
+            const match = faceMatcher.findBestMatch(det.descriptor);
+            if (match.label !== 'unknown') {
+              const matchedUser = profiles.find(p => p.userId === match.label);
+              if (matchedUser) {
+                stopAllCameras();
+                currentUser = {
+                  userId: matchedUser.userId, username: matchedUser.username,
+                  fullName: matchedUser.fullName, position: matchedUser.position,
+                  workgroup: matchedUser.workgroup, role: matchedUser.role, email: matchedUser.email
+                };
+                localStorage.setItem('fuel_esign_user', JSON.stringify(currentUser));
+                fireGrandConfetti();
+                Swal.fire({
+                  icon: 'success',
+                  title: `ยินดีต้อนรับคุณ ${currentUser.fullName}`,
+                  html: `<div class="swal-info-card text-center">ยืนยันตัวตนด้วยใบหน้าสำเร็จ<br/><span class="badge bg-warning text-dark rounded-pill mt-1">${currentUser.role} • ${currentUser.workgroup}</span></div>`,
+                  timer: 2000, showConfirmButton: false,
+                  showClass: { popup: 'animate__animated animate__tada' }
+                });
+                enterMainApp();
+                return;
+              }
             }
           }
         }
-      }, 900);
+        if (isScanningFace) setTimeout(scanStep, 250);
+      };
+      setTimeout(scanStep, 300);
+
     } catch (err) {
-      showWarnSwal('เปิดกล้องไม่สำเร็จ', 'กรุณาใช้ชื่อผู้ใช้และรหัสผ่านแทน');
+      showWarnSwal('เปิดกล้องไม่สำเร็จ', 'กรุณาอนุญาตการใช้กล้อง หรือเข้าสู่ระบบด้วยชื่อผู้ใช้และรหัสผ่านแทน');
+      statusEl.innerHTML = '';
     }
   }
 
@@ -1260,19 +1371,21 @@
       faceDescriptor: capturedFaceDescriptor
     };
 
-    showLoadingSwal('กำลังบันทึกข้อมูลและส่งอีเมลยืนยัน...', 'โปรดรอสักครู่');
+    showLoadingSwal('กำลังลงทะเบียนและส่งอีเมลยืนยัน...', 'บันทึกข้อมูลลงฐานข้อมูลกลาง สวจ.มหาสารคาม', 'fa-user-plus');
     try {
       const res = await callGasApi('registerUser', payload);
       if (res.status === 'success') {
         currentUser = res.user;
+        cachedFaceProfiles = null; // ล้างแคชเพื่อให้ดึงใหม่รอบหน้า
         localStorage.setItem('fuel_esign_user', JSON.stringify(currentUser));
         capturedFaceDescriptor = null;
         document.getElementById('registerForm').reset();
-        fireConfetti();
+        fireGrandConfetti();
         Swal.fire({
           icon: 'success', title: 'ลงทะเบียนสำเร็จ!',
-          html: `ระบบได้ส่งอีเมลยืนยันไปที่ <b>${currentUser.email}</b> เรียบร้อยแล้ว`,
-          confirmButtonText: 'เข้าสู่ระบบทันที', confirmButtonColor: '#FFB300',
+          html: `<div class="swal-info-card"><div><b>ชื่อ-สกุล:</b> ${currentUser.fullName}</div><div><b>สิทธิ์ลงนาม:</b> ${currentUser.role}</div><div><b>อีเมลยืนยันส่งไปที่:</b> ${currentUser.email}</div></div>`,
+          confirmButtonText: '<i class="fas fa-rocket me-1"></i>เริ่มใช้งานทันที',
+          confirmButtonColor: '#FFB300',
           showClass: { popup: 'animate__animated animate__bounceIn' }
         });
         enterMainApp();
@@ -1290,14 +1403,14 @@
       username: document.getElementById('loginUsername').value,
       password: document.getElementById('loginPassword').value
     };
-    showLoadingSwal('กำลังตรวจสอบสิทธิ์ผู้ใช้งาน...');
+    showLoadingSwal('กำลังตรวจสอบสิทธิ์ผู้ใช้งาน...', 'เชื่อมต่อฐานข้อมูล สวจ.มหาสารคาม', 'fa-key');
     try {
       const res = await callGasApi('loginPassword', payload);
       if (res.status === 'success') {
         currentUser = res.user;
         localStorage.setItem('fuel_esign_user', JSON.stringify(currentUser));
         Swal.close();
-        Toast.fire({ icon: 'success', title: `สวัสดีคุณ ${currentUser.fullName}` });
+        Toast.fire({ icon: 'success', title: `สวัสดีคุณ ${currentUser.fullName} (${currentUser.role})` });
         enterMainApp();
       } else {
         showErrorSwal('เข้าสู่ระบบไม่สำเร็จ', res.message);
@@ -1309,9 +1422,15 @@
 
   function logout() {
     Swal.fire({
-      title: 'ต้องการออกจากระบบ?', icon: 'question',
-      showCancelButton: true, confirmButtonText: 'ออกจากระบบ',
-      cancelButtonText: 'ยกเลิก', confirmButtonColor: '#EF4444'
+      title: 'ต้องการออกจากระบบ?',
+      html: '<div class="small text-muted">ท่านสามารถเข้าสู่ระบบใหม่ได้ทันทีด้วยใบหน้าหรือรหัสผ่าน</div>',
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonText: '<i class="fas fa-right-from-bracket me-1"></i>ออกจากระบบ',
+      cancelButtonText: 'ยกเลิก',
+      confirmButtonColor: '#EF4444',
+      cancelButtonColor: '#64748B',
+      showClass: { popup: 'animate__animated animate__zoomIn animate__faster' }
     }).then(r => {
       if (r.isConfirmed) {
         localStorage.removeItem('fuel_esign_user');
@@ -1319,6 +1438,7 @@
         hasAlertedPendingOnce = false;
         document.getElementById('mainApp').classList.add('d-none');
         document.getElementById('authScreen').classList.remove('d-none');
+        preloadFaceSystemInBackground();
         Toast.fire({ icon: 'info', title: 'ออกจากระบบเรียบร้อยแล้ว' });
       }
     });
@@ -1333,7 +1453,11 @@
     document.getElementById('hdrUserName').textContent = currentUser.fullName;
     document.getElementById('hdrUserRole').textContent = `${currentUser.role} • ${currentUser.position}`;
     document.getElementById('hdrWorkgroup').textContent = currentUser.workgroup;
-    document.getElementById('signRoleHint').textContent = `สิทธิ์ปัจจุบัน: ${currentUser.role}`;
+    document.getElementById('signRoleHint').textContent = currentUser.role === 'หัวหน้าเจ้าหน้าที่'
+      ? 'หัวหน้าเจ้าหน้าที่ (เซ็นได้ทุกกลุ่มงาน)'
+      : `สิทธิ์ปัจจุบัน: ${currentUser.role}`;
+
+    document.getElementById('chiefAllGroupBox').classList.toggle('d-none', currentUser.role !== 'หัวหน้าเจ้าหน้าที่');
 
     document.getElementById('profName').textContent = currentUser.fullName;
     document.getElementById('profPosition').textContent = currentUser.position;
@@ -1428,8 +1552,7 @@
     const month = parseInt(document.getElementById('repMonth').value, 10);
     const statusMode = document.getElementById('repStatus').value;
 
-    let title = '';
-    let subtitle = '';
+    let title = '', subtitle = '';
     if (type === 'monthly') {
       title = `รายงานสรุปการขออนุมัติเบิกจ่ายค่าน้ำมันเชื้อเพลิง ประจำเดือน${THAI_MONTHS_FULL[month - 1]} พ.ศ. ${year}`;
       subtitle = `ช่วงเวลา: เดือน${THAI_MONTHS_FULL[month - 1]} พ.ศ. ${year}`;
@@ -1452,13 +1575,9 @@
 
     filteredReportRows = allRequests.filter(r => {
       let matchTime = false;
-      if (info.type === 'monthly') {
-        matchTime = (r.yearBE === info.year && r.monthNum === info.month);
-      } else if (info.type === 'yearly') {
-        matchTime = (r.yearBE === info.year);
-      } else {
-        matchTime = (r.fiscalYearBE === info.year);
-      }
+      if (info.type === 'monthly') matchTime = (r.yearBE === info.year && r.monthNum === info.month);
+      else if (info.type === 'yearly') matchTime = (r.yearBE === info.year);
+      else matchTime = (r.fiscalYearBE === info.year);
 
       let matchStatus = true;
       if (info.statusMode === 'APPROVED') matchStatus = (r.status === 'อนุมัติแล้ว');
@@ -1467,7 +1586,6 @@
       return matchTime && matchStatus;
     });
 
-    // คำนวณ KPI
     const totalMoney = filteredReportRows.reduce((s, r) => s + Number(r.money || 0), 0);
     const totalDist = filteredReportRows.reduce((s, r) => s + Number(r.distanceKm || 0), 0);
     const approvedCount = filteredReportRows.filter(r => r.status === 'อนุมัติแล้ว').length;
@@ -1479,7 +1597,6 @@
     document.getElementById('kpiApproved').textContent = approvedCount.toLocaleString('th-TH');
     document.getElementById('kpiApprovedPct').textContent = `คิดเป็น ${pct}%`;
 
-    // วาดตาราง
     const tbody = document.getElementById('reportTableBody');
     const tfoot = document.getElementById('reportTableFoot');
     if (filteredReportRows.length === 0) {
@@ -1513,29 +1630,17 @@
   }
 
   function renderCharts(info) {
-    // 1. Bar Chart
-    let barLabels = [];
-    let barData = [];
-
+    let barLabels = [], barData = [];
     if (info.type === 'fiscal') {
-      // เรียงเดือนปีงบประมาณ: ต.ค. - ก.ย.
       const order = [10, 11, 12, 1, 2, 3, 4, 5, 6, 7, 8, 9];
       barLabels = order.map(m => THAI_MONTHS_SHORT[m - 1]);
-      barData = order.map(m =>
-        filteredReportRows.filter(r => r.monthNum === m).reduce((s, r) => s + Number(r.money || 0), 0)
-      );
+      barData = order.map(m => filteredReportRows.filter(r => r.monthNum === m).reduce((s, r) => s + Number(r.money || 0), 0));
     } else if (info.type === 'yearly') {
       barLabels = THAI_MONTHS_SHORT;
-      barData = Array.from({ length: 12 }, (_, idx) =>
-        filteredReportRows.filter(r => r.monthNum === idx + 1).reduce((s, r) => s + Number(r.money || 0), 0)
-      );
+      barData = Array.from({ length: 12 }, (_, idx) => filteredReportRows.filter(r => r.monthNum === idx + 1).reduce((s, r) => s + Number(r.money || 0), 0));
     } else {
-      // รายเดือน -> แสดงแยกตามทะเบียนรถ
       const carMap = {};
-      filteredReportRows.forEach(r => {
-        const k = r.carId || 'ไม่ระบุ';
-        carMap[k] = (carMap[k] || 0) + Number(r.money || 0);
-      });
+      filteredReportRows.forEach(r => { const k = r.carId || 'ไม่ระบุ'; carMap[k] = (carMap[k] || 0) + Number(r.money || 0); });
       barLabels = Object.keys(carMap).length ? Object.keys(carMap) : ['ไม่มีข้อมูล'];
       barData = Object.keys(carMap).length ? Object.values(carMap) : [0];
     }
@@ -1545,51 +1650,25 @@
       type: 'bar',
       data: {
         labels: barLabels,
-        datasets: [{
-          label: 'ค่าน้ำมัน (บาท)',
-          data: barData,
-          backgroundColor: '#FFC107',
-          borderColor: '#D97706',
-          borderWidth: 1,
-          borderRadius: 8
-        }]
+        datasets: [{ label: 'ค่าน้ำมัน (บาท)', data: barData, backgroundColor: '#FFC107', borderColor: '#D97706', borderWidth: 1, borderRadius: 8 }]
       },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { display: false } },
-        scales: { y: { beginAtZero: true } }
-      }
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
     });
 
-    // 2. Doughnut Chart (แยกตามกลุ่มงาน)
     const wgMap = {};
-    filteredReportRows.forEach(r => {
-      const k = r.workgroup || 'ไม่ระบุกลุ่มงาน';
-      wgMap[k] = (wgMap[k] || 0) + Number(r.money || 0);
-    });
+    filteredReportRows.forEach(r => { const k = r.workgroup || 'ไม่ระบุกลุ่มงาน'; wgMap[k] = (wgMap[k] || 0) + Number(r.money || 0); });
     const wgLabels = Object.keys(wgMap).length ? Object.keys(wgMap) : ['ไม่มีข้อมูล'];
     const wgValues = Object.keys(wgMap).length ? Object.values(wgMap) : [1];
-    const wgColors = Object.keys(wgMap).length
-      ? ['#FFC107', '#2563EB', '#16A34A', '#7C3AED', '#EA580C', '#0891B2']
-      : ['#E2E8F0'];
+    const wgColors = Object.keys(wgMap).length ? ['#FFC107', '#2563EB', '#16A34A', '#7C3AED', '#EA580C', '#0891B2'] : ['#E2E8F0'];
 
     if (doughnutChartInstance) doughnutChartInstance.destroy();
     doughnutChartInstance = new Chart(document.getElementById('chartWorkgroupDoughnut'), {
       type: 'doughnut',
-      data: {
-        labels: wgLabels,
-        datasets: [{ data: wgValues, backgroundColor: wgColors, borderWidth: 2, borderColor: '#fff' }]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { position: 'bottom', labels: { font: { family: 'Prompt', size: 11 } } } }
-      }
+      data: { labels: wgLabels, datasets: [{ data: wgValues, backgroundColor: wgColors, borderWidth: 2, borderColor: '#fff' }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { font: { family: 'Prompt', size: 11 } } } } }
     });
   }
 
-  /**
-   * สั่งพิมพ์รายงานสรุปแบบฟอร์มราชการ A4 (รายเดือน / รายปี / รายปีงบประมาณ)
-   */
   function printSummaryReport() {
     const info = getReportPeriodInfo();
     const totalMoney = filteredReportRows.reduce((s, r) => s + Number(r.money || 0), 0);
@@ -1648,32 +1727,24 @@
         <div class="no-print" style="text-align:right; margin-bottom:10px;">
           <button onclick="window.print()" style="padding:8px 18px; background:#1E293B; color:#FFC107; border:none; border-radius:8px; cursor:pointer; font-family:Sarabun; font-weight:700;">🖨️ สั่งพิมพ์รายงานนี้</button>
         </div>
-
         <div class="header">
           <img src="${LOGO_URL}" alt="Logo" />
           <div class="title">${info.title}</div>
           <div class="sub">สำนักงานวัฒนธรรมจังหวัดมหาสารคาม • ${info.subtitle}</div>
         </div>
-
         <div class="kpi-bar">
           <div class="kpi-item"><div>จำนวนคำขอทั้งหมด</div><div class="val">${filteredReportRows.length} รายการ</div></div>
           <div class="kpi-item"><div>อนุมัติสมบูรณ์แล้ว</div><div class="val">${approvedCount} รายการ</div></div>
           <div class="kpi-item"><div>ระยะทางใช้งานรวม</div><div class="val">${totalDist.toLocaleString('th-TH', { maximumFractionDigits: 1 })} กม.</div></div>
           <div class="kpi-item"><div>ยอดค่าน้ำมันรวมทั้งสิ้น</div><div class="val">${totalMoney.toLocaleString('th-TH', { minimumFractionDigits: 2 })} บาท</div></div>
         </div>
-
         <table>
           <thead>
             <tr>
-              <th style="width:4%;">ลำดับ</th>
-              <th style="width:10%;">วันที่</th>
-              <th style="width:11%;">เลขที่เอกสาร</th>
-              <th style="width:17%;">ผู้ขอเบิก / กลุ่มงาน</th>
-              <th style="width:13%;">ยานพาหนะ</th>
-              <th>รายละเอียดงาน / ภารกิจ</th>
-              <th style="width:8%;">ระยะทาง (กม.)</th>
-              <th style="width:10%;">จำนวนเงิน (บาท)</th>
-              <th style="width:10%;">สถานะ</th>
+              <th style="width:4%;">ลำดับ</th><th style="width:10%;">วันที่</th><th style="width:11%;">เลขที่เอกสาร</th>
+              <th style="width:17%;">ผู้ขอเบิก / กลุ่มงาน</th><th style="width:13%;">ยานพาหนะ</th>
+              <th>รายละเอียดงาน / ภารกิจ</th><th style="width:8%;">ระยะทาง (กม.)</th>
+              <th style="width:10%;">จำนวนเงิน (บาท)</th><th style="width:10%;">สถานะ</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
@@ -1686,7 +1757,6 @@
             </tr>
           </tfoot>
         </table>
-
         <div class="sign-section">
           <div class="sign-box">
             <div>ผู้จัดทำรายงาน</div>
@@ -1703,7 +1773,6 @@
             <div>วันที่ ........... / ........................... / ...............</div>
           </div>
         </div>
-
         <div class="print-meta">พิมพ์จากระบบ Fuel E-Sign สำนักงานวัฒนธรรมจังหวัดมหาสารคาม เมื่อวันที่ ${printDateThai}</div>
       </body>
       </html>
@@ -1724,7 +1793,6 @@
   function buildTimelineHtml(r) {
     const s1 = 'done';
     let s2 = '', s3 = '', s4 = '';
-
     if (r.status === 'รอ ผอ.กลุ่มลงนาม') { s2 = 'current'; }
     else if (r.status === 'รอหัวหน้าเจ้าหน้าที่ลงนาม') { s2 = 'done'; s3 = 'current'; }
     else if (r.status === 'รอผู้บังคับบัญชาอนุมัติ') { s2 = 'done'; s3 = 'done'; s4 = 'current'; }
@@ -1744,17 +1812,17 @@
       </div>`;
   }
 
-  function buildRequestCard(r, showSignBtn = false, isDirectToMe = false) {
+  function buildRequestCard(r, showSignBtn = false, highlightBadge = '') {
     const moneyStr = Number(r.money || 0).toLocaleString('th-TH', { minimumFractionDigits: 2 });
     return `
-      <div class="app-card p-3 ${isDirectToMe ? 'border-warning border-2' : ''}">
+      <div class="app-card p-3 ${highlightBadge ? 'border-warning border-2' : ''}">
         <div class="d-flex justify-content-between align-items-start gap-2">
           <div>
             <div class="fw-bold text-dark">
               ${r.requestId} • <span class="text-warning">${moneyStr} ฿</span>
-              ${isDirectToMe ? '<span class="badge bg-danger rounded-pill ms-1" style="font-size:0.65rem;">ถึงท่านโดยตรง</span>' : ''}
+              ${highlightBadge}
             </div>
-            <div class="small text-muted"><i class="fas fa-user me-1"></i>${r.name} (${r.workgroup})</div>
+            <div class="small text-muted"><i class="fas fa-user me-1"></i>${r.name} <span class="badge bg-light text-dark border ms-1">${r.workgroup}</span></div>
             <div class="small text-muted"><i class="fas fa-car me-1"></i>${r.carType} ทะเบียน ${r.carId} • ${r.distanceKm} กม.</div>
           </div>
           <span class="badge-status ${getStatusClass(r.status)}">${r.status}</span>
@@ -1789,24 +1857,40 @@
   }
 
   function renderPendingSignList() {
-    let pending = [];
-    if (currentUser.role === 'ผอ.กลุ่ม') pending = allRequests.filter(r => r.status === 'รอ ผอ.กลุ่มลงนาม');
-    else if (currentUser.role === 'หัวหน้าเจ้าหน้าที่') pending = allRequests.filter(r => r.status === 'รอหัวหน้าเจ้าหน้าที่ลงนาม');
-    else if (currentUser.role === 'ผู้บังคับบัญชา') pending = allRequests.filter(r => r.status === 'รอผู้บังคับบัญชาอนุมัติ');
+    let allPendingForRole = [];
+    if (currentUser.role === 'ผอ.กลุ่ม') {
+      allPendingForRole = allRequests.filter(r => r.status === 'รอ ผอ.กลุ่มลงนาม');
+    } else if (currentUser.role === 'หัวหน้าเจ้าหน้าที่') {
+      // หัวหน้าเจ้าหน้าที่เห็นและเซ็นได้ของทุกกลุ่มงานทั้งหมด
+      allPendingForRole = allRequests.filter(r => r.status === 'รอหัวหน้าเจ้าหน้าที่ลงนาม');
+    } else if (currentUser.role === 'ผู้บังคับบัญชา') {
+      allPendingForRole = allRequests.filter(r => r.status === 'รอผู้บังคับบัญชาอนุมัติ');
+    }
 
-    document.getElementById('badgePendingCount').textContent = pending.length;
+    // ตัวกรองกลุ่มงานเฉพาะมุมมองหัวหน้าเจ้าหน้าที่
+    let displayPending = allPendingForRole;
+    if (currentUser.role === 'หัวหน้าเจ้าหน้าที่') {
+      const wgFilter = document.getElementById('chiefWorkgroupFilter').value;
+      if (wgFilter && wgFilter !== 'ALL') {
+        displayPending = allPendingForRole.filter(r => r.workgroup === wgFilter);
+      }
+    }
+
+    document.getElementById('badgePendingCount').textContent = allPendingForRole.length;
     const navBadge = document.getElementById('navPendingBadge');
     const homeBanner = document.getElementById('homePendingBanner');
 
-    if (pending.length > 0) {
-      navBadge.textContent = pending.length;
+    if (allPendingForRole.length > 0) {
+      navBadge.textContent = allPendingForRole.length;
       navBadge.classList.remove('d-none');
       homeBanner.classList.remove('d-none');
-      document.getElementById('homePendingBannerTitle').textContent = `มีเอกสารรอท่าน (${currentUser.role}) ลงนามจำนวน ${pending.length} รายการ!`;
+      document.getElementById('homePendingBannerTitle').textContent = currentUser.role === 'หัวหน้าเจ้าหน้าที่'
+        ? `มีเอกสารจากทุกกลุ่มงานรอหัวหน้าเจ้าหน้าที่ลงนาม ${allPendingForRole.length} รายการ!`
+        : `มีเอกสารรอท่าน (${currentUser.role}) ลงนามจำนวน ${allPendingForRole.length} รายการ!`;
 
       if (!hasAlertedPendingOnce) {
         hasAlertedPendingOnce = true;
-        Toast.fire({ icon: 'warning', title: `แจ้งเตือน: มีบิลน้ำมันรอท่านลงนาม ${pending.length} รายการ` });
+        Toast.fire({ icon: 'warning', title: `แจ้งเตือน: มีบิลน้ำมันรอท่านลงนาม ${allPendingForRole.length} รายการ` });
       }
     } else {
       navBadge.classList.add('d-none');
@@ -1819,12 +1903,16 @@
       return;
     }
 
-    container.innerHTML = pending.length
-      ? pending.map(r => {
-          const direct = (currentUser.role === 'ผอ.กลุ่ม' && r.targetDirectorEmail === currentUser.email) ||
-                         (currentUser.role === 'หัวหน้าเจ้าหน้าที่' && r.targetChiefEmail === currentUser.email) ||
-                         (currentUser.role === 'ผู้บังคับบัญชา' && r.targetBossEmail === currentUser.email);
-          return buildRequestCard(r, true, direct);
+    container.innerHTML = displayPending.length
+      ? displayPending.map(r => {
+          let badge = '';
+          if (currentUser.role === 'หัวหน้าเจ้าหน้าที่') {
+            badge = '<span class="badge bg-primary rounded-pill ms-1" style="font-size:0.65rem;">เซ็นได้ทุกกลุ่มงาน</span>';
+          } else if ((currentUser.role === 'ผอ.กลุ่ม' && r.targetDirectorEmail === currentUser.email) ||
+                     (currentUser.role === 'ผู้บังคับบัญชา' && r.targetBossEmail === currentUser.email)) {
+            badge = '<span class="badge bg-danger rounded-pill ms-1" style="font-size:0.65rem;">ถึงท่านโดยตรง</span>';
+          }
+          return buildRequestCard(r, true, badge);
         }).join('')
       : '<div class="app-card text-center text-muted py-4"><i class="fas fa-circle-check fa-2x mb-2 text-success"></i><br/>ไม่มีรายการค้างรอลงนามในขั้นตอนของท่าน</div>';
   }
@@ -1877,7 +1965,7 @@
       signatureBase64: document.getElementById('reqSigPad').toDataURL('image/png')
     };
 
-    showLoadingSwal('กำลังบันทึกคำขอและส่งอีเมลแจ้งเตือน...', `กำลังสร้าง PDF และส่งแจ้งเตือนไปยัง ${dirObj.name} (ผอ.กลุ่ม)`);
+    showLoadingSwal('กำลังบันทึกคำขอและส่งอีเมลแจ้งเตือน...', `สร้าง PDF และแจ้งเตือนไปยัง ${dirObj.name} (ผอ.กลุ่ม)`, 'fa-paper-plane');
     try {
       const res = await callGasApi('submitRequest', payload);
       if (res.status === 'success') {
@@ -1885,16 +1973,16 @@
         document.getElementById('reqDate').value = new Date().toISOString().split('T')[0];
         clearPad('reqSigPad');
         await refreshAllData(false);
-        fireConfetti();
+        fireGrandConfetti();
 
         Swal.fire({
           icon: 'success',
           title: 'ส่งคำขอสำเร็จ (ขั้นที่ 1/4)!',
           html: `
-            <div class="small text-start bg-light rounded-3 p-3 mt-2">
+            <div class="swal-info-card mt-2">
               <div><b>เลขที่คำขอ:</b> ${res.requestId}</div>
-              <div><b>สถานะปัจจุบัน:</b> <span class="text-warning fw-bold">รอ ผอ.กลุ่มลงนาม</span></div>
-              <div><b>ส่งอีเมลแจ้งเตือนแล้วถึง:</b> ${dirObj.name}</div>
+              <div><b>สถานะปัจจุบัน:</b> <span class="badge bg-warning text-dark rounded-pill">รอ ผอ.กลุ่มลงนาม</span></div>
+              <div class="mt-1 text-success"><i class="fas fa-envelope-circle-check me-1"></i>ส่งอีเมลแจ้งเตือนถึง <b>${dirObj.name}</b> แล้ว</div>
             </div>
           `,
           showCancelButton: true,
@@ -1950,19 +2038,19 @@
       signatureBase64: document.getElementById('modalSigPad').toDataURL('image/png')
     };
 
-    showLoadingSwal('กำลังลงนามและส่งอีเมลแจ้งเตือน...', 'อัปเดตเอกสาร PDF และแจ้งผู้ลงนามลำดับถัดไป');
+    showLoadingSwal('กำลังลงนามและส่งอีเมลแจ้งเตือน...', 'อัปเดตเอกสาร PDF และแจ้งผู้ลงนามลำดับถัดไป', 'fa-file-signature');
     try {
       const res = await callGasApi('signRequest', payload);
       if (res.status === 'success') {
         signModalInstance.hide();
         await refreshAllData(false);
-        if (decision === 'approve') fireConfetti();
+        if (decision === 'approve') fireGrandConfetti();
 
         Swal.fire({
           icon: decision === 'approve' ? 'success' : 'info',
-          title: 'ลงนามเรียบร้อยแล้ว!',
+          title: decision === 'approve' ? 'ลงนามอิเล็กทรอนิกส์สำเร็จ!' : 'บันทึกการส่งกลับแก้ไขแล้ว',
           html: `
-            <div class="small text-start bg-light rounded-3 p-3 mt-2">
+            <div class="swal-info-card mt-2">
               <div><b>สถานะล่าสุด:</b> <span class="fw-bold text-primary">${res.newStatus}</span></div>
               <div><b>ความเคลื่อนไหวถัดไป:</b> ${res.nextStepMsg || '-'}</div>
               <div class="text-success mt-1"><i class="fas fa-envelope-circle-check me-1"></i>ส่งอีเมลแจ้งเตือนทุกฝ่ายที่เกี่ยวข้องเรียบร้อยแล้ว</div>
